@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stammbaumanalyse · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Stammbaumanalyse für die Einführungsphase Biologie: autosomale und X-chromosomale Erbgänge, dominant und rezessiv, Ausschlussregeln, Stammbäume auswerten. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Stammbaumanalyse</p>
+<h1><mark>Stammbaum</mark>analyse</h1>
+  <p>Ein Merkmal taucht bei den Großeltern auf, fehlt bei den Eltern und ist bei einem Enkelkind plötzlich wieder da. Warum überspringt es eine Generation? Mit einem Stammbaum lässt sich herausfinden, wie ein Merkmal vererbt wird, ganz ohne Untersuchung der Gene.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Spiele alle vier Erbgänge ab. Notiere jeweils die <strong>Genotypen</strong> der Eltern und die Wahrscheinlichkeit, dass ein Kind betroffen ist.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre mithilfe der Chromosomen, warum Söhne häufiger von einer Rot-Grün-Sehschwäche betroffen sind als Töchter.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Schreibe die vier Merksätze auf.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Begründe mit den X-Chromosomen, warum eine kranke Mutter mit gesundem Sohn den X-chromosomal-rezessiven Erbgang ausschließt.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Werte die Stammbäume 1 und 2 aus. Nenne die Personen, die den Erbgang beweisen, und gib alle Genotypen an.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 3:</strong> Bei den Stammbäumen 3, 4 und 5 bleiben mehrere Erbgänge möglich. Beurteile, welcher jeweils wahrscheinlicher ist.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 3:</strong> Person 9 aus Stammbaum 1 bekommt ein Kind mit einem Mann, der Überträger ist. Berechne die Wahrscheinlichkeit, dass das Kind betroffen ist.</li>
+      <li><span class="niveau">●●●</span> Ein Schüler sagt: „Bei einem autosomal-rezessiven Erbgang ist von vier Kindern genau eines betroffen.“ Nimm Stellung zu dieser Aussage.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Vier Erbgänge</button>
+    <button type="button" class="sec" data-teil="2">2 · Regeln verstehen</button>
+    <button type="button" class="sec" data-teil="3">3 · Stammbäume auswerten</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Von den Eltern zu den Kindern</h2>
+    <div class="knoepfe" role="group" aria-label="Erbgang wählen">
+      <button type="button" class="sec" data-erb="ad">autosomal-dominant</button>
+      <button type="button" class="sec" data-erb="ar">autosomal-rezessiv</button>
+      <button type="button" class="sec" data-erb="xd">X-chromosomal-dominant</button>
+      <button type="button" class="sec" data-erb="xr">X-chromosomal-rezessiv</button>
+    </div>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Vater und Mutter mit ihren Chromosomen und Allelen. Die Chromosomen verteilen sich auf Keimzellen und ergeben vier mögliche Kinder."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="10" step="0.05" value="0"><output id="wegWert1">Schritt 1</output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Jeder Mensch besitzt von den meisten Genen zwei <strong>Allele</strong>, eines von der Mutter und eines vom Vater. Die Kombination der Allele heißt <strong>Genotyp</strong>, das sichtbare Merkmal <strong>Phänotyp</strong>. Sind beide Allele gleich, ist die Person für dieses Gen <strong>homozygot</strong> (reinerbig), sind sie verschieden, ist sie <strong>heterozygot</strong> (mischerbig). Ein <strong>dominantes</strong> Allel setzt sich schon durch, wenn es nur einmal vorhanden ist. Man schreibt es groß, zum Beispiel A. Ein <strong>rezessives</strong> Allel a zeigt sich nur, wenn kein dominantes Allel vorhanden ist.</p>
+    <p>Liegt das Gen auf einem der Chromosomen 1 bis 22, spricht man von einem <strong>autosomalen</strong> Erbgang. Er betrifft Frauen und Männer gleich häufig. Liegt das Gen auf dem X-Chromosom, ist der Erbgang <strong>X-chromosomal</strong>. Männer haben nur ein X-Chromosom, sie sind für diese Gene <strong>hemizygot</strong>. Bei ihnen zeigt sich deshalb auch ein einzelnes rezessives Allel.</p>
+    <p>In der <strong>Meiose</strong> werden die homologen Chromosomen getrennt. Jede Keimzelle erhält nur eines der beiden Allele, und zwar mit einer Wahrscheinlichkeit von 50 %. Bei der <strong>Befruchtung</strong> entscheidet der Zufall, welche Keimzellen zusammentreffen. Personen, die ein rezessives Allel tragen, ohne betroffen zu sein, heißen <strong>Überträger</strong> oder <strong>Konduktoren</strong>.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Faustregeln und Ausschlussregeln</h2>
+    <p>Wähle eine Familie. Die Animation prüft Schritt für Schritt, welcher Erbgang zu einem Widerspruch führt.</p>
+    <div class="wahl" role="group" aria-label="Familie wählen">
+      <button type="button" class="sec" data-regel="r1">Gesunde Eltern, kranke Tochter</button>
+      <button type="button" class="sec" data-regel="r2">Kranke Eltern, gesunde Tochter</button>
+      <button type="button" class="sec" data-regel="r3">Kranke Mutter, gesunder Sohn</button>
+      <button type="button" class="sec" data-regel="r4">Kranker Vater, gesunde Tochter</button>
+    </div>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Vater, Mutter und Kind als Stammbaum. Daneben erscheinen die Chromosomen mit den angenommenen Allelen, Widersprüche werden rot markiert."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="10" step="0.05" value="0"><output id="wegWert2">Schritt 1</output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>In einem <strong>Stammbaum</strong> stehen Quadrate für Männer und Kreise für Frauen. Ausgefüllte Zeichen kennzeichnen <strong>Merkmalsträger</strong>, also betroffene Personen. Eine waagerechte Linie verbindet ein Paar, von dort führt eine senkrechte Linie zu den Kindern.</p>
+    <p>Bei der Auswertung geht man in zwei Schritten vor. Zuerst prüft man, ob das Merkmal <strong>dominant oder rezessiv</strong> vererbt wird. Haben zwei gesunde Eltern ein krankes Kind, ist der Erbgang rezessiv. Haben zwei kranke Eltern ein gesundes Kind, ist er dominant. Danach prüft man, ob das Gen <strong>autosomal oder X-chromosomal</strong> liegt. Dazu nimmt man einen X-chromosomalen Erbgang an und sucht nach einem <strong>Widerspruch</strong>.</p>
+    <p>Zwei Regeln helfen dabei besonders: Eine <strong>kranke Mutter mit einem gesunden Sohn</strong> schließt X-chromosomal-rezessiv aus. Ein <strong>kranker Vater mit einer gesunden Tochter</strong> schließt X-chromosomal-dominant aus. Ein einziger Widerspruch genügt. Findet man keinen, ist ein Erbgang aber noch nicht bewiesen, sondern nur möglich.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Stammbäume auswerten</h2>
+    <div class="knoepfe" role="group" aria-label="Stammbaum wählen">
+      <button type="button" class="sec" data-stamm="1">Stammbaum 1</button>
+      <button type="button" class="sec" data-stamm="2">Stammbaum 2</button>
+      <button type="button" class="sec" data-stamm="3">Stammbaum 3</button>
+      <button type="button" class="sec" data-stamm="4">Stammbaum 4</button>
+      <button type="button" class="sec" data-stamm="5">Stammbaum 5</button>
+      <button type="button" class="sec" data-stamm="z">Zufälliger Stammbaum</button>
+    </div>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Stammbaum einer Familie mit zwölf Personen in drei Generationen. Betroffene Personen sind orange ausgefüllt."></canvas></div>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <p><strong>Tippe alle Erbgänge an, die ausgeschlossen sind:</strong></p>
+    <div class="wahl" role="group" aria-label="Erbgänge ausschließen">
+      <button type="button" class="sec" data-hyp="ad">autosomal-dominant</button>
+      <button type="button" class="sec" data-hyp="ar">autosomal-rezessiv</button>
+      <button type="button" class="sec" data-hyp="xd">X-chromosomal-dominant</button>
+      <button type="button" class="sec" data-hyp="xr">X-chromosomal-rezessiv</button>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="pruefen3">Prüfen</button>
+      <button type="button" class="sec" id="geno3">Genotypen zeigen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <div id="erg3" aria-live="polite"></div>
+    <p>Manchmal passen am Ende mehrere Erbgänge zu einem Stammbaum. Dann wägt man ab, welcher <strong>wahrscheinlicher</strong> ist. Sind fast nur Männer betroffen, spricht das für X-chromosomal-rezessiv. Gibt ein betroffener Vater das Merkmal an alle Töchter und an keinen Sohn weiter, spricht das für X-chromosomal-dominant. Tritt das Merkmal in jeder Generation auf, ist ein dominanter Erbgang wahrscheinlicher.</p>
+    <p>Bei einem gesunden Menschen kann der Genotyp offenbleiben. Steht im Stammbaum „AA / Aa“ oder ein Fragezeichen, passen beide Möglichkeiten zu allen Verwandten. Gewissheit bringt dann nur ein <strong>Gentest</strong>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Autosomal-dominant: Aa und aa, 50 %. Autosomal-rezessiv: Aa und Aa, 25 %. X-chromosomal-dominant: X<sup>A</sup>Y und X<sup>a</sup>X<sup>a</sup>, insgesamt 50 %, nämlich alle Töchter und kein Sohn. X-chromosomal-rezessiv: X<sup>A</sup>Y und X<sup>A</sup>X<sup>a</sup>, insgesamt 25 %, nämlich keine Tochter und die Hälfte der Söhne.</li>
+      <li>Das Gen liegt auf dem X-Chromosom, das Allel für die Sehschwäche ist rezessiv. Söhne haben nur ein X-Chromosom, das sie von der Mutter erhalten. Trägt es das Allel a, sind sie betroffen, weil das Y-Chromosom kein entsprechendes Allel besitzt. Töchter haben zwei X-Chromosomen und sind nur betroffen, wenn beide das Allel a tragen.</li>
+      <li>1. Gesunde Eltern, betroffene Tochter: autosomal-rezessiv. 2. Betroffene Eltern, gesunde Tochter: autosomal-dominant. 3. Kranke Mutter, gesunder Sohn: nicht X-chromosomal-rezessiv. 4. Kranker Vater, gesunde Tochter: nicht X-chromosomal-dominant.</li>
+      <li>Bei einem X-chromosomal-rezessiven Erbgang hätte eine kranke Mutter den Genotyp X<sup>a</sup>X<sup>a</sup>. Jeder Sohn erhält sein einziges X-Chromosom von der Mutter, also immer X<sup>a</sup>. Mit dem Genotyp X<sup>a</sup>Y wäre er betroffen. Ein gesunder Sohn widerspricht dieser Annahme.</li>
+      <li>Stammbaum 1: Die Eltern 3 und 4 sind gesund, ihre Tochter 9 ist betroffen, also autosomal-rezessiv. Genotypen: 1, 2, 3 und 4: Aa, 5 und 9: aa, alle übrigen (6, 7, 8, 10, 11, 12): AA oder Aa. Stammbaum 2: Die Eltern 1 und 2 sind betroffen, ihre Tochter 6 ist gesund, also autosomal-dominant. Genotypen: 1, 2 und 4: Aa, 8 und 9: Aa, 5: AA oder Aa, 3, 6, 7, 10, 11 und 12: aa.</li>
+      <li>Stammbaum 3: Möglich sind beide rezessiven Erbgänge. X-chromosomal-rezessiv ist wahrscheinlicher, weil nur Männer betroffen sind und bei autosomal-rezessiv die Personen 3 und 7 zufällig beide Überträger sein müssten. Stammbaum 4: Möglich sind beide dominanten Erbgänge. X-chromosomal-dominant ist wahrscheinlicher, weil die Väter 1 und 7 das Merkmal an alle drei Töchter, aber an keinen ihrer beiden Söhne weitergeben. Stammbaum 5: Möglich sind beide autosomalen Erbgänge. Autosomal-dominant ist wahrscheinlicher, weil das Merkmal in jeder Generation auftritt und sonst 2 und 3 zufällig Überträger sein müssten.</li>
+      <li>Person 9 hat den Genotyp aa und gibt immer das Allel a weiter. Der Mann (Aa) gibt das Allel a mit einer Wahrscheinlichkeit von 50 % weiter. Das Kind ist also mit einer Wahrscheinlichkeit von 50 % betroffen (aa) und sonst Überträger (Aa).</li>
+      <li>Die Aussage ist falsch. Die Wahrscheinlichkeit von 25 % gilt, wenn beide Eltern Überträger sind, und zwar für jedes Kind neu, unabhängig von den Geschwistern. Von vier Kindern kann keines, eines, aber auch mehr als eines betroffen sein. Erst bei sehr vielen Kindern solcher Eltern nähert sich der Anteil einem Viertel an.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, fachliches Verfahren Analyse von Familienstammbäumen. Passende Kompetenzerwartung: Die Schülerinnen und Schüler wenden Gesetzmäßigkeiten der Vererbung auf Basis der Meiose bei der Analyse von Familienstammbäumen an.</p>
+    <p><strong>Stammbäume:</strong> Alle Familien sind erfunden. Ausschlüsse und Genotypen berechnet das Programm, indem es alle Kombinationen durchprüft. Der zufällige Stammbaum liefert deshalb beliebig viele Übungen mit sicherer Lösung. Die Genotypen gelten für den wahrscheinlicheren Erbgang, beim zufälligen Stammbaum für den Erbgang, mit dem er erzeugt wurde. Es werden immer mindestens zwei Erbgänge ausgeschlossen.</p>
+    <p><strong>Vereinfachungen:</strong> Angenommen werden ein einzelnes Gen mit zwei Allelen, vollständige Ausprägung und keine Neumutationen. In Wirklichkeit gibt es dominante Merkmale, die nicht bei allen Trägern sichtbar werden. Die X-Inaktivierung bei Frauen ist nicht berücksichtigt. Bei autosomalen Erbgängen ist beispielhaft Chromosom 7 gezeichnet, auf dem das CFTR-Gen für Mukoviszidose liegt. Das Huntington-Gen liegt auf Chromosom 4. Die Lage der Allel-Schilder entspricht nicht dem wirklichen Genort.</p>
+    <p><strong>Sprache und Sensibilität:</strong> „Krank“ und „gesund“ sind in den Regeln geläufig, für Merkmale wie die Rot-Grün-Sehschwäche passt „betroffen“ besser. Eigene Familienstammbäume der Lernenden sollten nicht verlangt werden.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Allel</dt><dd>Eine von mehreren möglichen Varianten eines Gens.</dd>
+      <dt>Autosomal</dt><dd>Das Gen liegt auf einem der Chromosomen 1 bis 22.</dd>
+      <dt>Dominant</dt><dd>Ein dominantes Allel prägt das Merkmal schon aus, wenn es nur einmal vorhanden ist.</dd>
+      <dt>Erbgang</dt><dd>Art und Weise, wie ein Merkmal vererbt wird.</dd>
+      <dt>Genotyp</dt><dd>Kombination der Allele einer Person für ein Gen.</dd>
+      <dt>Hemizygot</dt><dd>Nur ein Allel ist vorhanden, zum Beispiel bei Männern für Gene auf dem X-Chromosom.</dd>
+      <dt>Heterozygot</dt><dd>Mischerbig, die beiden Allele sind verschieden.</dd>
+      <dt>Homozygot</dt><dd>Reinerbig, die beiden Allele sind gleich.</dd>
+      <dt>Konduktorin</dt><dd>Überträgerin eines rezessiven Allels, die selbst nicht betroffen ist.</dd>
+      <dt>Merkmalsträger</dt><dd>Person, bei der das untersuchte Merkmal ausgeprägt ist.</dd>
+      <dt>Phänotyp</dt><dd>Sichtbares oder messbares Merkmal.</dd>
+      <dt>Rezessiv</dt><dd>Ein rezessives Allel zeigt sich nur, wenn kein dominantes Allel vorhanden ist.</dd>
+      <dt>Stammbaum</dt><dd>Darstellung der Verwandtschaft und des Auftretens eines Merkmals in einer Familie.</dd>
+      <dt>X-chromosomal</dt><dd>Das Gen liegt auf dem X-Chromosom.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../vererbung.js"></script>
+<script src="stammbaum.js"></script>
+</body>
+</html>

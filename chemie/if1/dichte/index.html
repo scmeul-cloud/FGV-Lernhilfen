@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dichte · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zur Dichte als Stoffeigenschaft: Würfel aus verschiedenen Stoffen wiegen und die Dichte mit ρ = m : V berechnen, Volumen unregelmäßiger Körper im Messzylinder bestimmen, Schwimmen, Schweben und Sinken in Wasser, Öl und Salzwasser. Mit Dichtetabelle, Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:24px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+.film canvas{display:block;width:100%;aspect-ratio:760/460;max-height:72vh;background:#0b1d31;touch-action:none}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen canvas{max-height:84vh}
+.stationen{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.stationen button{font-size:17px}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+[hidden]{display:none!important}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wahl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center}
+.wahl label{font-weight:600}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--ink);max-width:100%}
+table.dichte{border-collapse:collapse;background:var(--bg2);border:2px solid var(--line);margin:8px 0 18px;min-width:min(100%,420px)}
+table.dichte th,table.dichte td{padding:6px 16px;border-bottom:1px solid var(--karo);text-align:left}
+table.dichte th{font-family:var(--hand);font-size:20px;color:var(--chem);border-bottom:2px solid var(--line)}
+table.dichte td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.formel{font-size:22px;font-family:var(--hand);font-weight:700;background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);display:inline-block;padding:6px 18px;margin:0 0 14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Dichte</p>
+  <h1>Die <mark>Dichte</mark></h1>
+  <p>Warum ist ein Würfel aus Kupfer so viel schwerer als ein gleich großer Würfel aus Holz? Und warum schwimmt Eis? In drei Stationen wiegst, misst und rechnest du selbst.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Stelle in Station 1 links Fichtenholz und rechts Kupfer ein, beide mit 1 cm Kantenlänge. Vergleiche Volumen und Masse der beiden Würfel und erkläre, was der Begriff <strong>Dichte</strong> bedeutet.</li>
+      <li>Stelle auf beiden Waagen Aluminium ein und wähle nacheinander 1 cm, 2 cm und 3 cm Kantenlänge. Notiere jeweils Masse und Volumen in einer Tabelle und berechne die Dichte. Formuliere dein Ergebnis in einem Satz.</li>
+      <li>Ein Quader ist 2 cm breit, 3 cm tief und 5 cm hoch. Er wiegt 81 g. Berechne seine Dichte, bestimme mit der Dichtetabelle den Stoff und gib an, ob der Quader in Wasser schwimmt.</li>
+      <li>Ein Holzwürfel mit 4 cm Kantenlänge hat eine Masse von 44,8 g. Berechne seine Dichte und bestimme die Holzart. Gib an, wie sich der Würfel in Wasser und in Sonnenblumenöl verhält.</li>
+      <li>Bestimme in Station 2 das Volumen des unbekannten Metalls. Berechne seine Dichte und bestimme den Stoff mit der Tabelle. Beschreibe, wie man beim Ablesen des Messzylinders vorgehen muss.</li>
+      <li>Ein Eisblock in einem Hafenbecken hat eine Masse von 2,3 t und ein Volumen von 2,5 m³. Berechne die Dichte in g/cm³ und begründe, ob der Block schwimmt. Tipp: 1 t = 1 000 000 g und 1 m³ = 1 000 000 cm³.</li>
+      <li>Wirf in Station 3 einen Eiswürfel nacheinander in Wasser, Sonnenblumenöl und Salzwasser. Beschreibe jeweils deine Beobachtung und erkläre sie mit den Dichten.</li>
+      <li><strong>Versuchsplanung:</strong> In einer Kiste sind Nägel aus Eisen und Nägel aus Zink durcheinander geraten. Sie sehen fast gleich aus. Plane einen Versuch, mit dem du die beiden Sorten über ihre Dichte unterscheiden kannst. Nenne die Geräte und erkläre, wie du die Genauigkeit deiner Messung verbessern kannst.</li>
+    </ol>
+  </section>
+
+  <div class="stationen" role="group" aria-label="Station wählen">
+    <button type="button" class="sec" data-station="waage">1 · Wiegen und rechnen</button>
+    <button type="button" class="sec" data-station="zylinder">2 · Volumen im Messzylinder</button>
+    <button type="button" class="sec" data-station="becken">3 · Schwimmen, Schweben, Sinken</button>
+  </div>
+
+  <div class="film" id="film">
+    <canvas id="szene" width="760" height="460" aria-label="Laborszene zur Dichte"></canvas>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+
+  <div class="steuer">
+    <div class="gruppe" data-nur="waage">
+      <h3>Linke Waage</h3>
+      <div class="wahl">
+        <label for="links-stoff">Stoff</label>
+        <select id="links-stoff">
+          <option value="fichte" selected>Fichtenholz</option><option value="eiche">Eichenholz</option><option value="wachs">Kerzenwachs</option><option value="eis">Eis</option>
+          <option value="alu">Aluminium</option><option value="zink">Zink</option><option value="eisen">Eisen</option><option value="kupfer">Kupfer</option><option value="blei">Blei</option><option value="gold">Gold</option>
+        </select>
+        <label for="links-kante">Kante</label>
+        <select id="links-kante"><option value="1" selected>1 cm</option><option value="2">2 cm</option><option value="3">3 cm</option></select>
+      </div>
+    </div>
+    <div class="gruppe" data-nur="waage">
+      <h3>Rechte Waage</h3>
+      <div class="wahl">
+        <label for="rechts-stoff">Stoff</label>
+        <select id="rechts-stoff">
+          <option value="fichte">Fichtenholz</option><option value="eiche">Eichenholz</option><option value="wachs">Kerzenwachs</option><option value="eis">Eis</option>
+          <option value="alu">Aluminium</option><option value="zink">Zink</option><option value="eisen">Eisen</option><option value="kupfer" selected>Kupfer</option><option value="blei">Blei</option><option value="gold">Gold</option>
+        </select>
+        <label for="rechts-kante">Kante</label>
+        <select id="rechts-kante"><option value="1" selected>1 cm</option><option value="2">2 cm</option><option value="3">3 cm</option></select>
+      </div>
+    </div>
+    <div class="gruppe" data-nur="zylinder" hidden>
+      <h3>Gegenstand</h3>
+      <div class="knoepfe">
+        <select id="gegenstand" aria-label="Gegenstand wählen">
+          <option value="alu" selected>Metallklotz</option><option value="eisen">Schraube</option><option value="stein">Kieselstein</option><option value="blei">Bleigewicht</option><option value="frage">Unbekanntes Metall</option>
+        </select>
+        <button type="button" id="eintauchen">In den Messzylinder</button>
+      </div>
+    </div>
+    <div class="gruppe" data-nur="becken" hidden>
+      <h3>Flüssigkeit</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-fl="wasser">Wasser</button>
+        <button type="button" class="sec" data-fl="oel">Sonnenblumenöl</button>
+        <button type="button" class="sec" data-fl="salz">Salzwasser</button>
+      </div>
+    </div>
+    <div class="gruppe" data-nur="becken" hidden>
+      <h3>Würfel hineinwerfen (bis zu 5)</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-koerper="fichte">Fichtenholz</button>
+        <button type="button" class="sec" data-koerper="eiche">Eichenholz</button>
+        <button type="button" class="sec" data-koerper="wachs">Kerzenwachs</button>
+        <button type="button" class="sec" data-koerper="eis">Eis</button>
+        <button type="button" class="sec" data-koerper="schwebe">Schwebekörper</button>
+        <button type="button" class="sec" data-koerper="alu">Aluminium</button>
+        <button type="button" class="sec" data-koerper="kupfer">Kupfer</button>
+        <button type="button" class="sec" id="leeren">Becken leeren</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="teilchenblick" class="sec" data-nur-knopf="waage" aria-pressed="false">Teilchenblick</button>
+        <button type="button" id="rechnung" class="sec" aria-pressed="true">Rechnung zeigen</button>
+        <button type="button" id="beschriftung" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Was ist Dichte?</h2>
+    <p>Legt man einen Würfel aus <strong>Fichtenholz</strong> und einen gleich großen Würfel aus <strong>Kupfer</strong> auf eine Waage, merkt man sofort einen großen Unterschied. Beide Würfel haben dasselbe <strong>Volumen</strong>, also denselben Rauminhalt, aber der Kupferwürfel hat eine viel größere <strong>Masse</strong>. Man sagt: Kupfer hat eine größere <strong>Dichte</strong> als Holz. Die Dichte gibt an, welche Masse ein bestimmtes Volumen eines Stoffes hat. Ihr Formelzeichen ist der griechische Buchstabe <strong>ρ</strong> (sprich: rho). Man berechnet sie, indem man die Masse durch das Volumen teilt:</p>
+    <p class="formel">Dichte = Masse : Volumen &nbsp;&nbsp; ρ = m : V</p>
+    <p>Die Masse misst man in <strong>Gramm</strong> (g), das Volumen in <strong>Kubikzentimetern</strong> (cm³). Die Dichte hat deshalb die Einheit <strong>g/cm³</strong> (sprich: Gramm pro Kubikzentimeter). Ein Würfel mit 1 cm Kantenlänge hat genau 1 cm³ Volumen. Ist er aus Kupfer, wiegt er 8,96 g, also hat Kupfer die Dichte 8,96 g/cm³. Ein doppelt so langer Kupferwürfel hat 8 cm³ Volumen und eine Masse von 71,68 g. Rechnet man 71,68 g : 8 cm³, erhält man wieder 8,96 g/cm³. Die Dichte hängt also nicht davon ab, wie groß ein Gegenstand ist, sondern nur davon, aus welchem Stoff er besteht. Sie ist wie die Schmelztemperatur oder die Siedetemperatur eine <strong>Stoffeigenschaft</strong>, an der man Stoffe erkennen kann.</p>
+    <p>Mit dem <strong>Teilchenmodell</strong> lässt sich das erklären: Die Dichte eines Stoffes hängt davon ab, wie schwer seine Teilchen sind und wie dicht sie zusammen liegen. In Metallen liegen die Teilchen sehr dicht gepackt. In Holz gibt es dagegen viele kleine Hohlräume, die mit Luft gefüllt sind.</p>
+  </section>
+
+  <section>
+    <h2>Das Volumen unregelmäßiger Körper</h2>
+    <p>Bei einem Würfel oder <strong>Quader</strong> berechnet man das Volumen aus Länge, Breite und Höhe. Eine Schraube oder einen Stein kann man so aber nicht ausmessen. Hier hilft ein <strong>Messzylinder</strong>: Man füllt ihn mit Wasser und liest den Wasserstand ab. Dann taucht man den Gegenstand vollständig ein. Er <strong>verdrängt</strong> genauso viel Wasser, wie er selbst Raum einnimmt, und der Wasserstand steigt. Der Unterschied zwischen dem Wasserstand nachher und vorher ist das Volumen des Gegenstands. Dabei gilt: 1 <strong>Milliliter</strong> (ml) ist genau 1 cm³. Man liest den Wasserstand immer am tiefsten Punkt der gewölbten Wasseroberfläche ab, dem <strong>Meniskus</strong>, und schaut dabei waagerecht auf die Skala.</p>
+    <p>Auch Flüssigkeiten und Gase haben eine Dichte. Bei einer Flüssigkeit wiegt man zuerst den leeren Messzylinder, füllt dann die Flüssigkeit ein und wiegt erneut. Die Differenz ist die Masse der Flüssigkeit, das Volumen liest man an der Skala ab. Ein Gas füllt man in eine verschließbare Spritze, wiegt sie, drückt das Gas heraus und wiegt die leere Spritze noch einmal. Gase haben eine sehr kleine Dichte. Luft hat zum Beispiel nur etwa 0,0012 g/cm³.</p>
+  </section>
+
+  <section>
+    <h2>Schwimmen, Schweben, Sinken</h2>
+    <p><strong>Wasser</strong> hat die Dichte 1 g/cm³: 1 cm³ Wasser wiegt 1 g. Ob ein Körper in einer Flüssigkeit <strong>schwimmt</strong>, <strong>schwebt</strong> oder <strong>sinkt</strong>, hängt davon ab, ob seine Dichte kleiner, gleich oder größer als die Dichte der Flüssigkeit ist. Holz, Kerzenwachs und Eis haben eine kleinere Dichte als Wasser und schwimmen deshalb oben. Metalle wie Aluminium oder Kupfer haben eine größere Dichte und sinken auf den Boden. Ein Körper, dessen Dichte genau so groß ist wie die der Flüssigkeit, bleibt an jeder Stelle in der Flüssigkeit stehen: Er schwebt. Das kann man in Station 3 mit einem Eiswürfel in Sonnenblumenöl beobachten, denn beide haben die Dichte 0,92 g/cm³. In <strong>Salzwasser</strong> mit seiner größeren Dichte schwimmen sogar Körper, die in Wasser schweben würden. Deshalb kann man im Toten Meer so leicht auf dem Wasser liegen.</p>
+    <p>Wasser hat eine Besonderheit: Fast alle Stoffe haben im festen Zustand eine größere Dichte als im flüssigen Zustand. Bei Wasser ist es umgekehrt. Im Eis bilden die Wasserteilchen ein Gitter mit großen Lücken. Deshalb ist Eis weniger dicht als flüssiges Wasser und schwimmt.</p>
+  </section>
+
+  <section>
+    <h2>Dichtetabelle</h2>
+    <table class="dichte">
+      <thead><tr><th>Stoff</th><th>Dichte in g/cm³</th></tr></thead>
+      <tbody>
+        <tr><td>Gold</td><td>19,3</td></tr>
+        <tr><td>Blei</td><td>11,3</td></tr>
+        <tr><td>Kupfer</td><td>8,96</td></tr>
+        <tr><td>Eisen</td><td>7,9</td></tr>
+        <tr><td>Zink</td><td>7,1</td></tr>
+        <tr><td>Aluminium</td><td>2,7</td></tr>
+        <tr><td>Kieselstein (Quarz)</td><td>2,65</td></tr>
+        <tr><td>Salzwasser (gesättigt)</td><td>1,2</td></tr>
+        <tr><td>Wasser (flüssig, 4 °C)</td><td>1,0</td></tr>
+        <tr><td>Eis (0 °C)</td><td>0,92</td></tr>
+        <tr><td>Sonnenblumenöl</td><td>0,92</td></tr>
+        <tr><td>Kerzenwachs</td><td>0,9</td></tr>
+        <tr><td>Ethanol (Alkohol)</td><td>0,79</td></tr>
+        <tr><td>Eichenholz</td><td>0,7</td></tr>
+        <tr><td>Fichtenholz</td><td>0,5</td></tr>
+        <tr><td>Kork</td><td>0,2</td></tr>
+        <tr><td>Luft (20 °C)</td><td>0,0012</td></tr>
+      </tbody>
+    </table>
+    <p>Holz, Wachs und Gestein sind Naturstoffe. Ihre Dichte schwankt je nach Herkunft etwas, die Tabelle nennt typische Werte.</p>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Beide Würfel haben das Volumen 1 cm³. Der Holzwürfel wiegt 0,5 g, der Kupferwürfel 8,96 g. Die Dichte gibt an, welche Masse ein bestimmtes Volumen eines Stoffes hat. 1 cm³ Kupfer hat eine viel größere Masse als 1 cm³ Fichtenholz, Kupfer hat also die größere Dichte.</li>
+      <li>1 cm: m = 2,7 g, V = 1 cm³, ρ = 2,7 g/cm³. 2 cm: m = 21,6 g, V = 8 cm³, ρ = 2,7 g/cm³. 3 cm: m = 72,9 g, V = 27 cm³, ρ = 2,7 g/cm³. Ergebnis: Masse und Volumen ändern sich mit der Größe, die Dichte bleibt gleich. Sie ist eine Stoffeigenschaft.</li>
+      <li>V = 2 cm · 3 cm · 5 cm = 30 cm³. ρ = 81 g : 30 cm³ = 2,7 g/cm³. Der Stoff ist Aluminium. Da 2,7 g/cm³ größer ist als 1,0 g/cm³, sinkt der Quader in Wasser.</li>
+      <li>V = 4 cm · 4 cm · 4 cm = 64 cm³. ρ = 44,8 g : 64 cm³ = 0,7 g/cm³, also Eichenholz. Der Würfel schwimmt in Wasser (0,7 &lt; 1,0) und in Sonnenblumenöl (0,7 &lt; 0,92).</li>
+      <li>Wasserstand vorher 30 ml, nachher 38 ml, also V = 8 ml = 8 cm³. Mit m = 56,8 g folgt ρ = 56,8 g : 8 cm³ = 7,1 g/cm³. Der Stoff ist Zink. Man liest am tiefsten Punkt des Meniskus ab und hält dabei das Auge auf gleicher Höhe wie die Wasseroberfläche. Der Gegenstand muss ganz untertauchen, und es dürfen keine Luftblasen an ihm hängen.</li>
+      <li>m = 2,3 t = 2 300 000 g, V = 2,5 m³ = 2 500 000 cm³. ρ = 2 300 000 g : 2 500 000 cm³ = 0,92 g/cm³. Der Eisblock schwimmt, weil seine Dichte kleiner ist als die von Wasser (1,0 g/cm³).</li>
+      <li>In Wasser schwimmt der Eiswürfel, ein kleiner Teil ragt heraus (0,92 &lt; 1,0). In Sonnenblumenöl schwebt er, weil beide Stoffe die Dichte 0,92 g/cm³ haben. In Salzwasser schwimmt er und ragt weiter heraus als in Wasser (0,92 &lt; 1,2).</li>
+      <li>Geräte: Waage, Messzylinder mit Wasser. Durchführung: Man wiegt mehrere Nägel einer Sorte zusammen, liest den Wasserstand ab, gibt die Nägel in den Messzylinder und liest erneut ab. Aus Masse und Volumenzunahme berechnet man ρ = m : V. Eisen hat 7,9 g/cm³, Zink 7,1 g/cm³. Genauigkeit: Viele Nägel auf einmal messen, weil ein einzelner Nagel den Wasserstand kaum ändert. Einen schmalen Messzylinder mit feiner Skala nehmen, Luftblasen abschütteln, mehrmals messen und den Mittelwert bilden. Bewertung: Die Dichtebestimmung ist eindeutig, aber aufwendig. Schneller wäre ein Magnet, denn nur Eisen wird angezogen. Dabei nutzt man eine andere Stoffeigenschaft.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Station 1 eignet sich zum Einstieg: Erst gleiche Größe und verschiedene Stoffe vergleichen, dann gleiche Stoffe und verschiedene Größen. Mit „Rechnung zeigen“ aus erscheinen nur m und V, die Schüler rechnen selbst. Der Teilchenblick ist stark vereinfacht. Er zeigt nur zwei Ursachen der Dichte: die Masse der Teilchen und wie dicht sie gepackt sind. Bei Holz sind die Zellen mit Luft gezeigt, nicht die Teilchen.</p>
+    <p>Station 2 zeigt bewusst einen Messzylinder mit 1-ml-Teilung. Die Gegenstände sind nicht maßstabsgetreu gezeichnet. Der „Schwebekörper“ in Station 3 hat genau 1,0 g/cm³. Im Realversuch gelingt Schweben mit einem Ei in Salzwasser passender Konzentration oder mit einem Eiswürfel in Sonnenblumenöl (je nach Öl schwebt oder sinkt er langsam).</p>
+    <p>Fehlvorstellungen aufgreifen: „Schwere Gegenstände sinken, leichte schwimmen“ stimmt nicht, entscheidend ist die Dichte, nicht die Masse (Beispiel Eisberg, Aufgabe 6). Ebenso ist „Dichte“ im Alltag oft mit „dicht“ im Sinne von undurchlässig verwechselt. Die Aufgabe zu den Nägeln bereitet ein Praktikum vor.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Dichte (ρ)</dt><dd>Masse eines Stoffes geteilt durch sein Volumen: ρ = m : V. Einheit g/cm³. Die Dichte ist eine Stoffeigenschaft.</dd>
+      <dt>Masse (m)</dt><dd>Gibt an, wie schwer ein Körper ist. Sie wird mit der Waage bestimmt und in Gramm (g) oder Kilogramm (kg) angegeben.</dd>
+      <dt>Volumen (V)</dt><dd>Rauminhalt eines Körpers. Einheit Kubikzentimeter (cm³) oder Milliliter (ml), 1 ml = 1 cm³.</dd>
+      <dt>Kubikzentimeter</dt><dd>Volumen eines Würfels mit 1 cm Kantenlänge.</dd>
+      <dt>Stoffeigenschaft</dt><dd>Merkmal, an dem man einen Stoff erkennen kann, zum Beispiel Dichte, Schmelztemperatur oder Siedetemperatur.</dd>
+      <dt>Messzylinder</dt><dd>Hohes, schmales Glasgefäß mit Skala, mit dem man Volumina von Flüssigkeiten abliest.</dd>
+      <dt>Verdrängen</dt><dd>Ein eingetauchter Körper schiebt so viel Flüssigkeit zur Seite, wie er selbst Raum einnimmt.</dd>
+      <dt>Meniskus</dt><dd>Gewölbte Oberfläche einer Flüssigkeit in einem engen Gefäß. Abgelesen wird am tiefsten Punkt.</dd>
+      <dt>Schwimmen</dt><dd>Der Körper treibt an der Oberfläche, weil seine Dichte kleiner ist als die der Flüssigkeit.</dd>
+      <dt>Schweben</dt><dd>Der Körper bleibt in der Flüssigkeit stehen, weil seine Dichte genauso groß ist wie die der Flüssigkeit.</dd>
+      <dt>Sinken</dt><dd>Der Körper geht unter, weil seine Dichte größer ist als die der Flüssigkeit.</dd>
+      <dt>Teilchenmodell</dt><dd>Modell, nach dem alle Stoffe aus kleinsten Teilchen bestehen. Masse und Abstand der Teilchen bestimmen die Dichte.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="dichte.js"></script>
+</body>
+</html>

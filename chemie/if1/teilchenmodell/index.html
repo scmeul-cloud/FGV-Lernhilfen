@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Das Teilchenmodell · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zum Teilchenmodell für den Chemieunterricht der Klasse 7. Zoom vom Becherglas über Lupe und Lichtmikroskop bis zu den Wasserteilchen, die drei Aggregatzustände im Teilchenmodell mit ihren Übergängen, der Iodversuch zur Sublimation und Resublimation und die vier Aussagen des Teilchenmodells. Dazu Fließtext, Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:24px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+.leinwand{background:#0b1d31;padding:8px}
+.leinwand canvas{display:block;width:100%;aspect-ratio:800/480;max-height:72vh}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen canvas{max-height:82vh}
+.teile{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe[hidden]{display:none}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.regler{display:flex;align-items:center;gap:10px;width:100%;font-size:15px;color:var(--muted)}
+.regler input{flex:1}
+.weiter{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Das Teilchenmodell</p>
+  <h1>Das <mark>Teilchenmodell</mark></h1>
+  <p>Wie sieht Wasser aus, wenn man immer weiter hineinzoomt? Die Animation hat vier Teile. Wähle oben einen Teil aus.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Starte im Teil 1 die Zoomfahrt. Beschreibe, was du mit bloßem Auge, mit der Lupe und im Lichtmikroskop vom Wasser erkennst.</li>
+      <li>Erkläre, warum man vom <strong>Teilchenmodell</strong> spricht und nicht einfach ein Foto der Wasserteilchen zeigt.</li>
+      <li>Nenne die vier Aussagen des Teilchenmodells (Teil 4).</li>
+      <li>Vergleiche in Teil 2 die drei <strong>Aggregatzustände</strong> von Wasser. Lege dazu eine Tabelle mit den Spalten fest, flüssig und gasförmig an und trage Anordnung, Abstand und Bewegung der Teilchen ein.</li>
+      <li>Zeichne für jeden Aggregatzustand ein Kästchen mit Teilchen in dein Heft. Beschrifte die Pfeile zwischen den Kästchen mit den Namen der Übergänge.</li>
+      <li>Führe in Teil 3 den Iodversuch durch: Schalte den Brenner an und lege später die Eiswürfel auf das Uhrglas. Beschreibe deine Beobachtungen.</li>
+      <li>Erkläre mit dem Teilchenmodell, was beim <strong>Sublimieren</strong> und beim <strong>Resublimieren</strong> von Iod mit den Teilchen passiert.</li>
+      <li>Das Wasserbad hat nur 80 °C. Begründe, warum man in diesem Versuch kein flüssiges Iod sieht.</li>
+      <li>Ein Mitschüler sagt: „Iodteilchen sind violett und Wasserteilchen sind nass.“ Nimm Stellung zu dieser Aussage.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Animation">
+    <button type="button" class="sec" data-teil="1">1 · Zoom bis zu den Teilchen</button>
+    <button type="button" class="sec" data-teil="2">2 · Fest, flüssig, gasförmig</button>
+    <button type="button" class="sec" data-teil="3">3 · Iodversuch: Sublimation</button>
+    <button type="button" class="sec" data-teil="4">4 · Aussagen des Modells</button>
+  </div>
+
+  <div class="film" id="film">
+    <div class="leinwand">
+      <canvas id="szene" width="800" height="480" aria-label="Animation zum Teilchenmodell"></canvas>
+    </div>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+
+  <div class="steuer">
+    <div class="gruppe" data-fuer-teil="1">
+      <h3>Zoom</h3>
+      <div class="knoepfe">
+        <button type="button" id="raus" class="sec">− Herauszoomen</button>
+        <button type="button" id="rein">+ Hineinzoomen</button>
+        <button type="button" id="fahrt" class="sec" aria-pressed="false">Zoomfahrt abspielen</button>
+        <label class="regler">Auge <input type="range" id="zoom" min="0" max="3" step="0.01" value="0" aria-label="Vergrößerung"> Teilchen</label>
+      </div>
+    </div>
+    <div class="gruppe" data-fuer-teil="2" hidden>
+      <h3>Aggregatzustände</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-auswahl="">Alle</button>
+        <button type="button" class="sec" data-auswahl="fest">Fest</button>
+        <button type="button" class="sec" data-auswahl="fluessig">Flüssig</button>
+        <button type="button" class="sec" data-auswahl="gas">Gasförmig</button>
+        <button type="button" id="eigenschaften" class="sec" aria-pressed="false">Eigenschaften</button>
+        <button type="button" id="uebergaenge" class="sec" aria-pressed="false">Übergänge</button>
+      </div>
+    </div>
+    <div class="gruppe" data-fuer-teil="3" hidden>
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" id="iodBrenner">Brenner anschalten</button>
+        <button type="button" id="iodEis" class="sec" aria-pressed="false">Eiswürfel auf das Uhrglas legen</button>
+        <button type="button" id="iodNeu" class="sec">Neu starten</button>
+      </div>
+    </div>
+    <div class="gruppe" data-fuer-teil="4" hidden>
+      <h3>Aussagen</h3>
+      <div class="knoepfe">
+        <button type="button" id="weiterAussage">Nächste Aussage</button>
+        <button type="button" id="vonVorn" class="sec">Von vorn</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschriftung" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" class="sec" data-tempo="0.5">Langsam</button>
+        <button type="button" class="sec" data-tempo="1">Normal</button>
+        <button type="button" id="pause" class="sec" aria-pressed="false">Pause</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+    <div class="gruppe nur-lehrer" style="border-color:var(--rot)">
+      <h3 style="color:var(--rot)">Für den Beamer: direkt zu …</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-springen="teilchen">Wasserteilchen</button>
+        <button type="button" class="sec" data-springen="uebergaenge">Zustände mit Übergängen</button>
+        <button type="button" class="sec" data-springen="resub">Iod: Resublimation</button>
+        <button type="button" class="sec" data-springen="aussagen">Alle Aussagen</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Woraus bestehen Stoffe?</h2>
+    <p>Wasser sieht überall gleich aus, auch unter der <strong>Lupe</strong> und im <strong>Lichtmikroskop</strong>. Trotzdem nehmen Chemikerinnen und Chemiker an, dass alle <strong>Stoffe</strong> aus kleinsten <strong>Teilchen</strong> bestehen. Diese Teilchen sind so winzig, dass man sie mit keinem Lichtmikroskop sehen kann. Ein Wasserteilchen ist nur etwa 0,0000003 mm groß, und in einem einzigen Wassertropfen stecken etwa 1,7 Trilliarden davon. Weil niemand die Teilchen direkt beobachten kann, stellt man sie sich in einem <strong>Modell</strong> vor. Im <strong>Teilchenmodell</strong> zeichnet man sie als kleine Kugeln.</p>
+    <p>Das Teilchenmodell beruht auf wenigen Aussagen. Alle Stoffe bestehen aus kleinsten Teilchen. Die Teilchen eines <strong>Reinstoffes</strong> sind untereinander gleich, die Teilchen verschiedener Stoffe unterscheiden sich, zum Beispiel in ihrer Größe und ihrer Masse. Die Teilchen sind ständig in <strong>Bewegung</strong>, und je höher die <strong>Temperatur</strong> ist, desto schneller bewegen sie sich. Zwischen den Teilchen ist nichts, auch keine Luft. Diesen <strong>leeren Raum</strong> kann man sich nur schwer vorstellen, er gehört aber zum Modell dazu. Wichtig ist auch: Ein einzelnes Teilchen hat nicht die Eigenschaften des Stoffes. Ein Wasserteilchen ist weder nass noch durchsichtig, und ein Iodteilchen ist nicht violett.</p>
+    <p>Mit dem Teilchenmodell lassen sich die drei <strong>Aggregatzustände</strong> erklären. Im <strong>festen</strong> Zustand sitzen die Teilchen dicht und regelmäßig angeordnet auf festen Plätzen und schwingen nur hin und her. Im <strong>flüssigen</strong> Zustand liegen sie ebenfalls dicht beieinander, sind aber ungeordnet und gegeneinander verschiebbar. Im <strong>gasförmigen</strong> Zustand sind die Teilchen weit voneinander entfernt und bewegen sich schnell und frei durch den Raum. Die Übergänge haben eigene Namen: <strong>Schmelzen</strong> und <strong>Erstarren</strong> zwischen fest und flüssig, <strong>Verdampfen</strong> und <strong>Kondensieren</strong> zwischen flüssig und gasförmig.</p>
+    <p>Manche Stoffe überspringen den flüssigen Zustand. Das zeigt der <strong>Iodversuch</strong>. Festes <strong>Iod</strong> bildet dunkelgraue, glänzende Kristalle. Erwärmt man es in einem <strong>Wasserbad</strong> auf 80 °C, entsteht violetter <strong>Ioddampf</strong>, obwohl Iod erst bei 114 °C schmilzt. Einzelne Teilchen lösen sich direkt aus dem Kristall und werden gasförmig. Diesen Übergang von fest zu gasförmig nennt man <strong>Sublimieren</strong>. An einem mit Eiswürfeln gekühlten <strong>Uhrglas</strong> geben die Iodteilchen Energie ab, werden langsamer und lagern sich wieder geordnet aneinander. Es entstehen neue Iodkristalle. Den Übergang von gasförmig zu fest nennt man <strong>Resublimieren</strong>.</p>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Mit bloßem Auge ist das Wasser klar, durchsichtig und überall gleich. Mit der Lupe erkennt man die Glaswand und dass sich die Wasseroberfläche am Glas leicht nach oben wölbt, aber keine Bausteine. Im Lichtmikroskop sieht das Wasser weiterhin gleichmäßig aus, einzelne Teilchen sind nicht zu erkennen.</li>
+      <li>Die Teilchen sind viel zu klein, um sie mit einem Lichtmikroskop zu sehen. Man kann sie nicht fotografieren. Deshalb stellt man sie sich in einem Modell vor und zeichnet sie als Kugeln. Das Modell hilft, Beobachtungen zu erklären.</li>
+      <li>Alle Stoffe bestehen aus kleinsten Teilchen. Die Teilchen eines Stoffes sind gleich, die Teilchen verschiedener Stoffe unterscheiden sich (z. B. in Größe und Masse). Die Teilchen bewegen sich ständig, je höher die Temperatur, desto schneller. Zwischen den Teilchen ist nichts (leerer Raum).</li>
+      <li>Fest: regelmäßige Anordnung, sehr kleiner Abstand, Schwingen am Platz. Flüssig: unregelmäßige Anordnung, kleiner Abstand, gegeneinander verschiebbar. Gasförmig: unregelmäßige Anordnung, sehr großer Abstand, freie und schnelle Bewegung.</li>
+      <li>Fest → flüssig: Schmelzen, flüssig → fest: Erstarren. Flüssig → gasförmig: Verdampfen (Sieden oder Verdunsten), gasförmig → flüssig: Kondensieren. Fest → gasförmig: Sublimieren, gasförmig → fest: Resublimieren.</li>
+      <li>Nach dem Anschalten erwärmt sich das Wasserbad bis 80 °C. Über den Iodkristallen bildet sich violetter Dampf, die Menge des festen Iods unten nimmt ab. Nach dem Auflegen der Eiswürfel bilden sich an der Unterseite des Uhrglases neue dunkle Iodkristalle.</li>
+      <li>Sublimieren: Durch die Wärme schwingen die Iodteilchen im Kristall stärker. Teilchen an der Oberfläche lösen sich aus dem Verband und fliegen frei und schnell umher, das Iod wird direkt gasförmig. Resublimieren: Am kalten Uhrglas geben die Teilchen Energie ab, werden langsamer und lagern sich wieder geordnet aneinander, das Iod wird direkt fest.</li>
+      <li>Die Schmelztemperatur von Iod liegt bei 114 °C. Das Wasserbad erreicht höchstens 80 °C (Wasser siedet bei 100 °C). Das Iod wird also nie heiß genug, um zu schmelzen. Es geht direkt vom festen in den gasförmigen Zustand über.</li>
+      <li>Die Aussage ist falsch. Einzelne Teilchen haben nicht die Eigenschaften des Stoffes. Farbe, Nässe oder der Aggregatzustand entstehen erst durch sehr viele Teilchen zusammen. Im Modell werden die Teilchen nur farbig gezeichnet, damit man die Stoffe unterscheiden kann.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Die Vergrößerungsstufen und Maßstäbe sind gerundet. Zwischen Lichtmikroskop und Modell liegt ein Faktor von über 100 000, der Zoom zeigt ihn als „Gedankensprung“. Einzelne Moleküle lassen sich nur mit Rastersondenmikroskopen auf Oberflächen abbilden, nicht in flüssigem Wasser. Für Klasse 7 genügt die Aussage, dass Teilchen mit keinem Lichtmikroskop sichtbar sind.</p>
+    <p>Häufige Fehlvorstellungen: Teilchen haben die Eigenschaften des Stoffes (sie sind farbig, nass, schmelzen selbst, dehnen sich aus). Zwischen den Teilchen ist Luft. Teilchen im Eis stehen still. Die Animation greift das in den Aufgaben 2, 9 und in Teil 4 auf. Die Farben der Teilchen sind reine Darstellungsmittel.</p>
+    <p>Iodversuch: Das Modell ist vereinfacht. Die Anzahl der Teilchen ist klein, der Ioddampf ist im Vergleich zum Kristall stark übertrieben dicht, und ohne Eiswürfel prallen die Teilchen am Uhrglas ab. In der Realität scheiden sich auch ohne Kühlung schon Kristalle an kühleren Stellen ab. Sicherheit: Iod ist gesundheitsschädlich beim Einatmen und bei Hautkontakt und kann die Schilddrüse schädigen. Den Versuch nur als Lehrerversuch unter dem Abzug und nach eigener Gefährdungsbeurteilung durchführen. Iodreste im Glas mit Natriumthiosulfatlösung entfernen.</p>
+    <p>Diese Seite steht vor „Wasser erhitzen auf Teilchenebene“, wo das Modell dann im Zusammenhang mit der Erwärmungskurve angewendet wird. Diffusion folgt als eigene Animation.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Teilchen</dt><dd>Kleinster Baustein eines Stoffes. Teilchen sind so klein, dass man sie mit keinem Lichtmikroskop sehen kann.</dd>
+      <dt>Modell</dt><dd>Vereinfachte Vorstellung von etwas, das man nicht direkt beobachten kann. Ein Modell hilft, Beobachtungen zu erklären.</dd>
+      <dt>Teilchenmodell</dt><dd>Modell, nach dem alle Stoffe aus kleinsten, ständig bewegten Teilchen bestehen. Die Teilchen werden als Kugeln gezeichnet.</dd>
+      <dt>Reinstoff</dt><dd>Stoff, der nur aus einer Teilchensorte besteht, zum Beispiel reines Wasser oder Iod.</dd>
+      <dt>Leerer Raum</dt><dd>Der Raum zwischen den Teilchen. Dort ist nichts, auch keine Luft.</dd>
+      <dt>Lupe, Lichtmikroskop</dt><dd>Vergrößerungsgeräte. Eine Lupe vergrößert etwa 10-fach, ein Lichtmikroskop bis etwa 1000-fach.</dd>
+      <dt>Aggregatzustand</dt><dd>Zustandsform eines Stoffes: fest, flüssig oder gasförmig.</dd>
+      <dt>Fest</dt><dd>Die Teilchen sitzen dicht und regelmäßig auf festen Plätzen und schwingen nur.</dd>
+      <dt>Flüssig</dt><dd>Die Teilchen liegen dicht beieinander, sind aber ungeordnet und gegeneinander verschiebbar.</dd>
+      <dt>Gasförmig</dt><dd>Die Teilchen sind weit voneinander entfernt und bewegen sich schnell und frei.</dd>
+      <dt>Schmelzen, Erstarren</dt><dd>Übergang von fest zu flüssig und umgekehrt.</dd>
+      <dt>Verdampfen, Kondensieren</dt><dd>Übergang von flüssig zu gasförmig und umgekehrt.</dd>
+      <dt>Sublimieren</dt><dd>Direkter Übergang von fest zu gasförmig, ohne dass der Stoff flüssig wird.</dd>
+      <dt>Resublimieren</dt><dd>Direkter Übergang von gasförmig zu fest, zum Beispiel an einer kalten Fläche.</dd>
+      <dt>Iod</dt><dd>Dunkelgrauer, glänzender Feststoff, der beim Erwärmen einen violetten Dampf bildet. Schmelztemperatur 114 °C.</dd>
+      <dt>Wasserbad</dt><dd>Gefäß mit warmem Wasser, in dem ein anderes Gefäß gleichmäßig und höchstens bis 100 °C erwärmt wird.</dd>
+      <dt>Uhrglas</dt><dd>Flach gewölbte Glasschale, mit der man ein Becherglas abdecken kann.</dd>
+    </dl>
+  </section>
+
+  <nav class="weiter">
+    <a class="btn" href="../../index.html">← Zur Übersicht</a>
+    <a class="btn" href="../wasser-erhitzen/index.html">Weiter: Wasser erhitzen auf Teilchenebene →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="teilchen.js"></script>
+</body>
+</html>

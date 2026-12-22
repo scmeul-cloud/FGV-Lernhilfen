@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reaktionsgeschwindigkeit bestimmen · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktives Diagramm zur Bestimmung der Reaktionsgeschwindigkeit aus Messkurven für Chemie in der Einführungsphase: Steigungsdreieck an der Sekante Schritt für Schritt vorgeführt, Punkte mit dem Finger verschieben, Tangente für die Momentangeschwindigkeit. Vier Diagrammtypen: Gasvolumen, Eduktkonzentration, Massenabnahme und umgerechnete Konzentration. Mit Übungsaufgaben mit Rückmeldung, Formel, Merksätzen, Glossar und Lösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<style>
+.labor{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.labor{grid-template-columns:minmax(0,1fr)}}
+#diagramm{display:block;width:100%;height:auto;background:#fffdf3;border:2px solid var(--line);border-radius:6px;touch-action:none;user-select:none;-webkit-user-select:none}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin-bottom:16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.knoepfe button{background:var(--bg2);color:var(--ink);font-size:15px}
+.knoepfe button[aria-pressed=true]{background:var(--chem);color:#fff}
+.knoepfe button.haupt{background:var(--gelb);color:#1f2a24}
+#rechnung{background:light-dark(#fff8c4,#33301a);border:2px solid var(--line);border-radius:var(--radius);padding:10px 16px;min-height:7em}
+#rechnung p{margin:6px 0;line-height:1.5}
+#typ-text{font-size:15px;line-height:1.5;margin:10px 0 0;color:var(--muted)}
+.formel{font-size:22px;text-align:center;line-height:1.6;margin:8px 0}
+.formel small{display:block;font-size:15px;color:var(--muted)}
+.ueben{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.ueben input{font:inherit;font-size:18px;width:8em;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#ueben-frage{line-height:1.5}
+.box.merksatz{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.box.merksatz h2{margin-top:0;color:var(--ok)}
+.box.merksatz ul{margin:0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Chemie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Reaktionsgeschwindigkeit bestimmen</p>
+  <h1>Reaktionsgeschwindigkeit <mark>bestimmen</mark></h1>
+  <p class="vorzeile">Inhaltsfeld 2 · Reaktionskinetik · Einführungsphase</p>
+
+  <section class="box auftrag">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Tippe auf „Schritt für Schritt vorführen“ und schreibe die vier Schritte zur Bestimmung der <strong>mittleren Reaktionsgeschwindigkeit</strong> mit einem <strong>Steigungsdreieck</strong> in dein Heft.</li>
+      <li>Verschiebe im Volumen-Diagramm die beiden Punkte so, dass Δt immer 40 s beträgt: einmal am Anfang (0 bis 40 s), einmal in der Mitte (80 bis 120 s), einmal am Ende (180 bis 220 s). Notiere jeweils v̄ und erkläre, warum die Reaktion immer langsamer wird.</li>
+      <li>Wechsle zum Diagramm „Konzentration eines Edukts“. Begründe, warum man in der Formel ein Minuszeichen braucht.</li>
+      <li>Wechsle zur „Massenabnahme“. Erkläre, warum die Masse eines offenen Reaktionsgefäßes abnimmt, und rechne Δm in die Stoffmenge an CO<sub>2</sub> um.</li>
+      <li>Schalte auf „Tangente“ und bestimme die <strong>Momentangeschwindigkeit</strong> bei t = 0 s, 60 s und 180 s. Vergleiche mit deinen Werten aus Aufgabe 2.</li>
+      <li>Erkläre den Unterschied zwischen mittlerer Reaktionsgeschwindigkeit (<strong>Sekante</strong>) und Momentangeschwindigkeit (<strong>Tangente</strong>).</li>
+      <li>Löse mindestens fünf Übungsaufgaben im Bereich „Üben“ richtig.</li>
+      <li>Bei der Reaktion von Marmor mit Salzsäure entstehen in 30 s 12 mL CO<sub>2</sub>. Berechne die mittlere Reaktionsgeschwindigkeit in mL/s und in mmol/s (V<sub>m</sub> = 24 L/mol).</li>
+    </ol>
+  </section>
+
+  <div class="labor">
+    <div>
+      <svg id="diagramm" viewBox="0 0 800 460" role="img" aria-label="Messkurve mit verschiebbaren Punkten, Sekante oder Tangente und Steigungsdreieck"></svg>
+      <p style="font-size:15px;color:var(--muted);margin:6px 0 16px">Ziehe die roten Punkte mit dem Finger oder der Maus entlang der Kurve. Sie rasten auf volle 10 Sekunden ein.</p>
+      <div id="rechnung" aria-live="polite"></div>
+    </div>
+    <div>
+      <div class="gruppe">
+        <h3>Diagrammtyp</h3>
+        <div class="knoepfe">
+          <button type="button" data-typ="volumen" aria-pressed="true">Gasvolumen</button>
+          <button type="button" data-typ="edukt" aria-pressed="false">Eduktkonzentration</button>
+          <button type="button" data-typ="masse" aria-pressed="false">Massenabnahme</button>
+          <button type="button" data-typ="produktc" aria-pressed="false">umgerechnete Konzentration</button>
+        </div>
+        <p id="typ-text"></p>
+      </div>
+      <div class="gruppe">
+        <h3>Methode</h3>
+        <div class="knoepfe">
+          <button type="button" data-modus="sekante" aria-pressed="true">Sekante (mittlere v)</button>
+          <button type="button" data-modus="tangente" aria-pressed="false">Tangente (momentane v)</button>
+        </div>
+        <div class="knoepfe" style="margin-top:10px"><button type="button" id="vorfuehren" class="haupt">Schritt für Schritt vorführen</button></div>
+      </div>
+      <div class="gruppe">
+        <h3>Die Formel</h3>
+        <p class="formel">v̄ = Δc : Δt = (c₂ − c₁) : (t₂ − t₁)<small>für ein Produkt; für ein Edukt: v̄ = −Δc : Δt</small></p>
+        <p style="font-size:15px;margin:0;line-height:1.5">Einheit meist mol/(L·s). Misst man ein Gasvolumen, kann man auch v̄ = ΔV : Δt in mL/s angeben.</p>
+      </div>
+      <div class="gruppe">
+        <h3>Üben</h3>
+        <p id="ueben-frage">Tippe auf „Neue Aufgabe“.</p>
+        <div class="ueben">
+          <input id="ueben-wert" type="text" inputmode="decimal" placeholder="v̄ = ?" aria-label="Deine Lösung">
+          <button type="button" id="ueben-pruefen">Prüfen</button>
+          <button type="button" id="ueben-neu">Neue Aufgabe</button>
+        </div>
+        <p id="ueben-rueck" aria-live="polite" style="margin:8px 0 0"></p>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>So bestimmt man die Reaktionsgeschwindigkeit</h2>
+    <p>Die <strong>Reaktionsgeschwindigkeit</strong> gibt an, wie schnell sich die Konzentration eines Stoffes bei einer Reaktion ändert. Misst man in gleichen Zeitabständen zum Beispiel das Volumen eines entstehenden Gases, erhält man eine Messkurve. Je steiler die Kurve, desto schneller läuft die Reaktion. Die Steigung der Kurve ist also die Reaktionsgeschwindigkeit.</p>
+    <p>Die <strong>mittlere Reaktionsgeschwindigkeit</strong> in einem Zeitabschnitt bestimmt man mit einem <strong>Steigungsdreieck</strong>. Man wählt zwei Zeitpunkte t₁ und t₂, liest die zugehörigen Werte an der Kurve ab und verbindet beide Kurvenpunkte durch eine Gerade, die <strong>Sekante</strong>. Die waagerechte Seite des Dreiecks ist Δt, die senkrechte ist Δc (oder ΔV). Dann gilt v̄ = Δc : Δt. Weil die Konzentration eines <strong>Edukts</strong> abnimmt, ist Δc dort negativ. Damit die Reaktionsgeschwindigkeit positiv bleibt, setzt man ein Minuszeichen: v̄ = −Δc : Δt.</p>
+    <p>Die Geschwindigkeit in einem bestimmten Augenblick heißt <strong>Momentangeschwindigkeit</strong>. Man bestimmt sie mit einer <strong>Tangente</strong>, die die Kurve in diesem Punkt nur berührt. Ihr Steigungsdreieck kann beliebig groß gezeichnet werden. Am Anfang einer Reaktion ist die Momentangeschwindigkeit am größten (<strong>Anfangsgeschwindigkeit</strong>), danach nimmt sie ab, weil die Edukte verbraucht werden.</p>
+    <p>Nicht immer misst man direkt eine Konzentration. Je nach Versuch erhält man ein Gasvolumen, eine Massenabnahme, eine Leitfähigkeit oder eine Farbintensität. Diese Messgrößen muss man in Stoffmengen oder Konzentrationen umrechnen, zum Beispiel über das <strong>molare Volumen</strong> (n = V : V<sub>m</sub>) oder die <strong>molare Masse</strong> (n = m : M).</p>
+  </section>
+
+  <section class="box merksatz">
+    <h2>Merksätze</h2>
+    <ul>
+      <li>Mittlere Reaktionsgeschwindigkeit: <strong>v̄ = Δc : Δt</strong> (Produkt) bzw. <strong>v̄ = −Δc : Δt</strong> (Edukt). Grafisch: Steigung der Sekante, bestimmt mit einem Steigungsdreieck.</li>
+      <li>Momentangeschwindigkeit: Steigung der Tangente in einem Kurvenpunkt.</li>
+      <li>Die Reaktionsgeschwindigkeit ist am Anfang am größten und nimmt im Verlauf der Reaktion ab.</li>
+    </ul>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>1. Zwei Zeitpunkte wählen und die zugehörigen Werte ablesen. 2. Die beiden Kurvenpunkte durch eine Sekante verbinden. 3. Steigungsdreieck einzeichnen und Δt sowie ΔV (Δc) bestimmen. 4. In v̄ = ΔV : Δt einsetzen und mit Einheit angeben.</li>
+      <li>Werte im Modell (V = 48 mL · (1 − e<sup>−t/60 s</sup>)): 0 bis 40 s: ΔV ≈ 23,4 mL, v̄ ≈ 0,59 mL/s. 80 bis 120 s: ΔV ≈ 6,1 mL, v̄ ≈ 0,15 mL/s. 180 bis 220 s: ΔV ≈ 1,2 mL, v̄ ≈ 0,03 mL/s. Die Reaktion wird langsamer, weil die Edukte verbraucht werden: Es gibt weniger Teilchen, die zusammenstoßen können, und die Marmoroberfläche wird kleiner.</li>
+      <li>Die Konzentration des Edukts nimmt ab, Δc = c₂ − c₁ ist also negativ. Ohne Minuszeichen erhielte man eine negative Geschwindigkeit. Die Reaktionsgeschwindigkeit wird aber als positive Größe angegeben.</li>
+      <li>Das entstehende CO<sub>2</sub> entweicht als Gas aus dem offenen Gefäß. Die Waage zeigt dadurch eine Massenabnahme an. Beispiel: Δm = 0,061 g zwischen 0 und 60 s ergibt Δn = 0,061 g : 44 g/mol ≈ 1,4 mmol CO<sub>2</sub>.</li>
+      <li>Modellwerte: bei 0 s etwa 0,80 mL/s, bei 60 s etwa 0,29 mL/s, bei 180 s etwa 0,04 mL/s. Die mittleren Geschwindigkeiten aus Aufgabe 2 liegen jeweils zwischen den Momentangeschwindigkeiten am Anfang und am Ende des Zeitabschnitts.</li>
+      <li>Die mittlere Reaktionsgeschwindigkeit ist die durchschnittliche Geschwindigkeit in einem Zeitabschnitt (Steigung der Sekante durch zwei Kurvenpunkte). Die Momentangeschwindigkeit ist die Geschwindigkeit zu einem bestimmten Zeitpunkt (Steigung der Tangente in einem Kurvenpunkt). Je kleiner Δt gewählt wird, desto mehr nähert sich die mittlere der momentanen Geschwindigkeit an.</li>
+      <li>Individuelle Lösungen. Die Seite prüft die Eingabe mit einer Toleranz von 8 %.</li>
+      <li>v̄ = 12 mL : 30 s = 0,4 mL/s. Δn = 12 mL : 24 000 mL/mol = 0,5 mmol, also v̄ = 0,5 mmol : 30 s ≈ 0,017 mmol/s.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Alle Kurven folgen einem einfachen exponentiellen Verlauf mit der Zeitkonstante 60 s. Die abgelesenen Werte werden auf ein Zehntel Kästchen gerundet, wie beim Ablesen von Hand. Die Kurve „Gasvolumen“ passt zum Messversuch auf der Seite Spritzentechnik (0,2 g Marmor, etwa 48 mL CO<sub>2</sub>). Die Massenabnahme ergibt sich aus derselben Menge CO<sub>2</sub> (2 mmol · 44 g/mol ≈ 0,088 g, im Modell 0,096 g). Bei der umgerechneten Konzentration ist das Volumen auf 10 mL Lösung bezogen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Reaktionsgeschwindigkeit</dt><dd>Änderung der Konzentration eines Stoffes pro Zeiteinheit.</dd>
+      <dt>Mittlere Reaktionsgeschwindigkeit</dt><dd>Durchschnittliche Geschwindigkeit in einem Zeitabschnitt, v̄ = Δc : Δt.</dd>
+      <dt>Momentangeschwindigkeit</dt><dd>Reaktionsgeschwindigkeit zu einem bestimmten Zeitpunkt, Steigung der Tangente.</dd>
+      <dt>Anfangsgeschwindigkeit</dt><dd>Momentangeschwindigkeit zu Beginn der Reaktion (t = 0).</dd>
+      <dt>Steigungsdreieck</dt><dd>Rechtwinkliges Dreieck an einer Geraden, aus dem man die Änderungen Δt und Δc abliest.</dd>
+      <dt>Sekante</dt><dd>Gerade, die eine Kurve in zwei Punkten schneidet.</dd>
+      <dt>Tangente</dt><dd>Gerade, die eine Kurve in einem Punkt berührt.</dd>
+      <dt>Edukt</dt><dd>Ausgangsstoff einer Reaktion.</dd>
+      <dt>Produkt</dt><dd>Stoff, der bei einer Reaktion entsteht.</dd>
+      <dt>Molares Volumen</dt><dd>Volumen von 1 mol eines Gases, bei 20 °C und Normaldruck etwa 24 L/mol.</dd>
+      <dt>Molare Masse</dt><dd>Masse von 1 mol eines Stoffes, zum Beispiel M(CO<sub>2</sub>) = 44 g/mol.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="geschwindigkeit.js"></script>
+</body>
+</html>

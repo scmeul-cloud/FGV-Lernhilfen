@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spezifität der Enzyme · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Spezifität der Enzyme für die Einführungsphase Biologie: Substratspezifität und Schlüssel-Schloss-Prinzip mit Saccharase, Saccharose, Maltose und Lactose, induzierte Passform bei der Hexokinase, Wirkungsspezifität mit drei Enzymen für Glucose. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Spezifität der Enzyme</p>
+  <h1>Spezifität der <mark>Enzyme</mark></h1>
+  <p>Viele Menschen vertragen keine Milch, können aber Haushaltszucker problemlos essen. Beides sind Zucker, die im Darm gespalten werden müssen. Warum reicht dafür nicht ein einziges Enzym?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Teste alle drei Zucker. Lege eine Tabelle an mit den Spalten: Zucker, Bausteine, passt in das aktive Zentrum, Reaktion.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre mit dem <strong>Schlüssel-Schloss-Prinzip</strong>, warum die Saccharase nur Saccharose spaltet. Gib an, was dem Schlüssel und was dem Schloss entspricht.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Beschreibe die fünf Schritte der Reaktion an der Hexokinase in eigenen Worten.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Vergleiche das Schlüssel-Schloss-Prinzip mit der <strong>induzierten Passform</strong>. Nenne eine Gemeinsamkeit und einen Unterschied.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Notiere für jedes der drei Enzyme Substrat und Produkte.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Erkläre an diesem Beispiel den Unterschied zwischen <strong>Substratspezifität</strong> und <strong>Wirkungsspezifität</strong>.</li>
+      <li><span class="niveau">●●○</span> Menschen mit Lactoseintoleranz bilden zu wenig Lactase. Erkläre, warum ihre Saccharase das fehlende Enzym nicht ersetzen kann.</li>
+      <li><span class="niveau">●●●</span> Die Hexokinase setzt neben Glucose auch Fructose und Mannose um, aber keine Zweifachzucker. Beurteile, ob das Schlüssel-Schloss-Prinzip diesen Befund erklären kann, und begründe, welches Modell besser passt.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Schlüssel und Schloss</button>
+    <button type="button" class="sec" data-teil="2">2 · Induzierte Passform</button>
+    <button type="button" class="sec" data-teil="3">3 · Wirkungs&shy;spezifität</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Das Schlüssel-Schloss-Prinzip</h2>
+    <p>Wähle einen Zucker und beobachte, ob er in das aktive Zentrum der Saccharase passt.</p>
+    <div class="knoepfe" role="group" aria-label="Zucker wählen">
+      <button type="button" class="sec" data-zucker="Saccharose">Saccharose</button>
+      <button type="button" class="sec" data-zucker="Maltose">Maltose</button>
+      <button type="button" class="sec" data-zucker="Lactose">Lactose</button>
+    </div>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Enzym Saccharase mit einem aktiven Zentrum, dessen Form zu Glucose und Fructose passt. Ein Zweifachzucker nähert sich und passt oder passt nicht."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="10" step="0.05" value="0"><output id="wegWert1">Schritt 1</output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Haushaltszucker (<strong>Saccharose</strong>), Malzzucker (<strong>Maltose</strong>) und Milchzucker (<strong>Lactose</strong>) sind <strong>Zweifachzucker</strong>. Sie bestehen aus zwei ringförmigen Bausteinen. Im Dünndarm müssen sie gespalten werden, denn nur die einzelnen Bausteine gelangen ins Blut. In der Animation ist Glucose als Sechseck, Fructose als Fünfeck und Galactose als Sechseck mit einem Höcker dargestellt.</p>
+    <p>Das Enzym <strong>Saccharase</strong> besitzt ein <strong>aktives Zentrum</strong>, dessen Form zur Saccharose passt. Auch die Ladungen und die Stellen für <strong>Wasserstoffbrücken</strong> liegen an den richtigen Orten. Nur wenn das Substrat gebunden ist, kann es umgesetzt werden:</p>
+    <p class="formel">Saccharose + Wasser → Glucose + Fructose</p>
+    <p>Maltose und Lactose passen nicht in das aktive Zentrum der Saccharase. Für sie gibt es eigene Enzyme, die <strong>Maltase</strong> und die <strong>Lactase</strong>. Emil Fischer verglich dies 1894 mit einem Schlüssel, der nur in ein bestimmtes Schloss passt. Man spricht vom <strong>Schlüssel-Schloss-Prinzip</strong>. Die Eigenschaft, nur ein bestimmtes Substrat oder wenige ähnliche Substrate umzusetzen, heißt <strong>Substratspezifität</strong>.</p>
+    <p>Wie streng diese Auswahl ist, hängt vom Enzym ab. <strong>Urease</strong> setzt praktisch nur Harnstoff um. <strong>Lipasen</strong> spalten dagegen viele verschiedene Fette, weil sie nur eine bestimmte Bindung im Molekül erkennen. Man nennt das <strong>Gruppenspezifität</strong>.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Das Enzym passt sich an</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Das Enzym Hexokinase besteht aus zwei Hälften. Nach der Bindung von Glucose klappen sie zusammen und umschließen das Substrat."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="10" step="0.05" value="0"><output id="wegWert2">Schritt 1</output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Enzyme sind keine starren Körper. Bei manchen Enzymen passt das aktive Zentrum anfangs noch nicht genau zum Substrat. Erst wenn das Substrat bindet, ändert das Enzym seine Form, und beide passen genau zusammen. Dieses Modell heißt <strong>induzierte Passform</strong> (englisch: induced fit). Daniel Koshland stellte es 1958 vor. Man kann es mit einem Handschuh vergleichen, der sich erst an die Hand anpasst, wenn man ihn anzieht.</p>
+    <p>Ein gut untersuchtes Beispiel ist die <strong>Hexokinase</strong>. Sie bereitet Glucose in der Zelle auf den Abbau vor. Das Enzym besteht aus zwei Hälften mit einer Spalte dazwischen. Bindet Glucose, klappen die Hälften zusammen. Nun liegen Glucose und <strong>ATP</strong> genau richtig zueinander, und eine <strong>Phosphatgruppe</strong> wird übertragen. Es entstehen <strong>Glucose-6-phosphat</strong> und <strong>ADP</strong>. Weil das aktive Zentrum geschlossen ist, kann kein Wasser aus der Umgebung stören. Sonst würde ATP nutzlos mit Wasser reagieren.</p>
+    <p>Beide Modelle beschreiben, dass ein Enzym sein Substrat an der passenden Form erkennt. Das Schlüssel-Schloss-Prinzip ist einfacher und genügt oft. Die induzierte Passform berücksichtigt zusätzlich, dass Proteine beweglich sind.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Ein Substrat, drei Enzyme, drei Produkte</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Drei Enzyme nebeneinander setzen Glucose um. Die Hexokinase bildet Glucose-6-phosphat, die Glucose-Oxidase Gluconolacton und die Glucose-Isomerase Fructose."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="10" step="0.05" value="0"><output id="wegWert3">Schritt 1</output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Glucose könnte auf viele verschiedene Arten reagieren. Welche Reaktion abläuft, bestimmt das Enzym. Die <strong>Hexokinase</strong> überträgt eine Phosphatgruppe auf Glucose. Die <strong>Glucose-Oxidase</strong> lässt Glucose mit Sauerstoff reagieren, dabei entstehen Gluconolacton und Wasserstoffperoxid. Dieses Enzym steckt in vielen Teststreifen zur Messung des Blutzuckers. Die <strong>Glucose-Isomerase</strong> wandelt Glucose in Fructose um. Damit stellt man in der Lebensmittelindustrie Sirup her, der süßer schmeckt.</p>
+    <p>Jedes Enzym katalysiert also nur eine bestimmte Reaktion. Diese Eigenschaft heißt <strong>Wirkungsspezifität</strong>. Der Grund liegt wieder im aktiven Zentrum: Dort befinden sich bei jedem Enzym andere <strong>Aminosäurereste</strong>, und nur bestimmte weitere Stoffe wie ATP oder Sauerstoff können mitreagieren.</p>
+    <p>Der Name eines Enzyms verrät oft beides. Der erste Teil nennt das Substrat, der zweite die Wirkung, und die Endung ist meist <strong>-ase</strong>. Eine Glucose-Oxidase oxidiert also Glucose. Durch beide Formen der Spezifität kann eine Zelle viele tausend Reaktionen gleichzeitig ablaufen lassen, ohne dass ein Durcheinander entsteht.</p>
+    <p>Wovon es abhängt, wie schnell ein Enzym arbeitet, untersuchst du auf der Seite <a href="../enzymaktivitaet/index.html">Enzyme mit der Spritzentechnik</a>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Saccharose: Glucose und Fructose, passt, wird mit Wasser in Glucose und Fructose gespalten. Maltose: zwei Glucose-Bausteine, passt nicht, keine Reaktion. Lactose: Galactose und Glucose, passt nicht, keine Reaktion.</li>
+      <li>Das Enzym mit seinem aktiven Zentrum entspricht dem Schloss, das Substrat dem Schlüssel. Nur Saccharose hat die Form und die Ladungsverteilung, die zum aktiven Zentrum der Saccharase passt. Nur sie wird gebunden, und nur ein gebundenes Substrat kann umgesetzt werden. Maltose und Lactose haben andere Bausteine und passen deshalb nicht hinein.</li>
+      <li>1. Das Enzym ist geöffnet, das aktive Zentrum passt noch nicht genau. 2. Glucose bindet in der Spalte. 3. Die beiden Hälften klappen zusammen und umschließen die Glucose, auch ATP bindet. 4. Eine Phosphatgruppe geht vom ATP auf die Glucose über. 5. Das Enzym öffnet sich, Glucose-6-phosphat und ADP werden frei, das Enzym hat wieder seine ursprüngliche Form.</li>
+      <li>Gemeinsamkeit: In beiden Modellen müssen aktives Zentrum und Substrat zusammenpassen, damit ein Enzym-Substrat-Komplex entsteht. Unterschied: Beim Schlüssel-Schloss-Prinzip ist die passende Form schon vorher vorhanden und bleibt starr. Bei der induzierten Passform entsteht sie erst durch die Bindung des Substrats, weil sich die Form des Enzyms ändert.</li>
+      <li>Hexokinase: Glucose (mit ATP) → Glucose-6-phosphat und ADP. Glucose-Oxidase: Glucose (mit Sauerstoff) → Gluconolacton und Wasserstoffperoxid. Glucose-Isomerase: Glucose → Fructose.</li>
+      <li>Substratspezifität bedeutet, dass ein Enzym nur ein bestimmtes Substrat oder wenige ähnliche Substrate bindet, hier Glucose. Wirkungsspezifität bedeutet, dass ein Enzym mit seinem Substrat nur eine bestimmte Reaktion katalysiert. Alle drei Enzyme setzen Glucose um, jedes aber auf eine andere Weise. Deshalb entstehen drei verschiedene Produkte.</li>
+      <li>Saccharase ist substratspezifisch. Lactose besteht aus Galactose und Glucose und passt nicht in das aktive Zentrum der Saccharase. Es entsteht kein Enzym-Substrat-Komplex, die Lactose wird nicht gespalten. Sie gelangt in den Dickdarm und wird dort von Bakterien abgebaut. Das führt zu Blähungen und Durchfall.</li>
+      <li>Nach einem starren Schlüssel-Schloss-Prinzip dürfte eigentlich nur ein Substrat genau passen. Fructose und Mannose haben eine etwas andere Form als Glucose, sind ihr aber in Größe und Aufbau ähnlich. Ein bewegliches Enzym kann sich an diese ähnlichen Moleküle anpassen, die induzierte Passform erklärt den Befund also besser. Zweifachzucker sind zu groß. Mit ihnen kann sich das Enzym nicht richtig schließen. Das Schlüssel-Schloss-Prinzip ist deshalb nicht falsch, aber ein stark vereinfachtes Modell.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltlicher Schwerpunkt Enzyme. Die Seite eignet sich zur Arbeit mit Modellen: Aufgabe 4 und Aufgabe 8 verlangen einen Vergleich und eine Beurteilung der Aussagekraft.</p>
+    <p><strong>Darstellung:</strong> Die Zucker sind Symbole und keine Molekülmodelle. Fructose liegt in der Saccharose tatsächlich als Fünfring vor. Galactose unterscheidet sich von Glucose nur in der Stellung einer OH-Gruppe am vierten Kohlenstoffatom, der Höcker steht für diesen Unterschied. Der Winkel der Glucosebausteine, die Art der Bindung und die Größenverhältnisse sind nicht wiedergegeben. ATP ist im Verhältnis zu klein gezeichnet.</p>
+    <p><strong>Vereinfachungen:</strong> Beim Menschen sitzt die Saccharase zusammen mit der Isomaltase in einem Protein, das auch Maltose spalten kann. Die Aussage „Maltose passt nicht“ gilt also für das aktive Zentrum der Saccharase im Modell, nicht für das gesamte Enzym im Dünndarm. In Hefe spaltet die Invertase Saccharose. Die Hexokinase schließt sich in Wirklichkeit vor allem durch die Bindung der Glucose, die Reihenfolge der Bewegungen ist in der Animation gestreckt. Die Glucose-Isomerase heißt genauer Xylose-Isomerase, ihr natürliches Substrat ist Xylose. Die Umwandlung von Glucose in Fructose ist umkehrbar, es stellt sich ein Gleichgewicht ein.</p>
+    <p><strong>Weiterführung:</strong> Als Versuch bietet sich die Spaltung von Saccharose und Lactose durch Invertase aus Hefe mit Glucose-Teststreifen an. Der Teststreifen selbst ist ein Beispiel für beide Formen der Spezifität. Bitte vorher eine eigene Gefährdungsbeurteilung erstellen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Aktives Zentrum</dt><dd>Bereich eines Enzyms, in dem das Substrat gebunden und umgesetzt wird.</dd>
+      <dt>ATP und ADP</dt><dd>Adenosintriphosphat und Adenosindiphosphat. ATP ist ein wichtiger Energieträger der Zelle. Gibt es eine Phosphatgruppe ab, entsteht ADP.</dd>
+      <dt>Enzym-Substrat-Komplex</dt><dd>Kurzzeitige Verbindung aus Enzym und gebundenem Substrat.</dd>
+      <dt>Gruppenspezifität</dt><dd>Eigenschaft eines Enzyms, mehrere Substrate mit einer gemeinsamen Bindung oder Atomgruppe umzusetzen.</dd>
+      <dt>Hexokinase</dt><dd>Enzym, das eine Phosphatgruppe von ATP auf Glucose überträgt.</dd>
+      <dt>Induzierte Passform</dt><dd>Modell, nach dem ein Enzym seine Form bei der Bindung des Substrats verändert, sodass beide genau zusammenpassen.</dd>
+      <dt>Lactase</dt><dd>Enzym, das Milchzucker in Galactose und Glucose spaltet.</dd>
+      <dt>Lactose</dt><dd>Milchzucker, Zweifachzucker aus Galactose und Glucose.</dd>
+      <dt>Maltose</dt><dd>Malzzucker, Zweifachzucker aus zwei Glucose-Bausteinen.</dd>
+      <dt>Saccharase</dt><dd>Enzym, das Saccharose in Glucose und Fructose spaltet.</dd>
+      <dt>Saccharose</dt><dd>Haushaltszucker, Zweifachzucker aus Glucose und Fructose.</dd>
+      <dt>Schlüssel-Schloss-Prinzip</dt><dd>Modell, nach dem ein Substrat in das aktive Zentrum passt wie ein Schlüssel in ein Schloss.</dd>
+      <dt>Substrat</dt><dd>Stoff, der von einem Enzym gebunden und umgesetzt wird.</dd>
+      <dt>Substratspezifität</dt><dd>Eigenschaft eines Enzyms, nur ein bestimmtes Substrat oder wenige ähnliche Substrate umzusetzen.</dd>
+      <dt>Wirkungsspezifität</dt><dd>Eigenschaft eines Enzyms, mit seinem Substrat nur eine bestimmte Reaktion zu katalysieren.</dd>
+      <dt>Zweifachzucker</dt><dd>Zucker aus zwei verbundenen Einfachzuckern, auch Disaccharid genannt.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="spezifitaet.js"></script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+/* Gemeinsames Design der Plattform: "Laborheft"
+   Karopapier (Kästchengröße --k; Zeilenhöhen und Abstände sind Vielfache davon, damit die Schrift auf den Kästchen steht), Handschrift-Überschriften (Kalam), Fließtext in Source Sans 3,
+   Textmarker-Gelb, Chemie in gedämpftem Tintenblau, Biologie in Moosgrün. Schriften liegen lokal in assets/fonts (OFL-Lizenz). */
+@font-face{font-family:Kalam;font-weight:400;font-display:swap;src:url(fonts/kalam-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Kalam;font-weight:700;font-display:swap;src:url(fonts/kalam-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:400;font-display:swap;src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:600;font-display:swap;src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-weight:700;font-display:swap;src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2")}
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fdfcf7,#1b201d);          /* Heftpapier */
+  --karo:light-dark(#dce5ee,#29312c);        /* Karolinien */
+  --rand:light-dark(rgba(224,96,90,.65),rgba(224,96,90,.45)); /* roter Heftrand */
+  --bg2:light-dark(#ffffff,#232a26);         /* eingeklebte Zettel */
+  --ink:light-dark(#1f2a24,#e9ede6);
+  --muted:light-dark(#4b5a51,#aab5ad);
+  --line:light-dark(#1f2a24,#c9d2cb);
+  --chem:light-dark(#365a87,#93b3dc);        /* gedämpftes Tintenblau (Chemie) */
+  --bio:light-dark(#5a7a2a,#a6c66c);         /* Moosgrün (Biologie) */
+  --mathe:light-dark(#a8442a,#f0a07a);       /* Rotstift (Mathematik) */
+  --gelb:#ffe45c;                            /* Textmarker */
+  --accent:#ffe45c;
+  --marker:light-dark(#ffe45c,rgba(255,228,92,.38));
+  --rot:light-dark(#c0392b,#ff8a7a);
+  --warn:light-dark(#b3261e,#ff8a80);
+  --ok:light-dark(#1e7a46,#7ddc9a);
+  --radius:6px 12px 7px 14px;                /* leicht unregelmäßig, wie von Hand */
+  --hand:Kalam,"Comic Sans MS","Chalkboard SE",cursive;
+  --k:28px;                                  /* Kästchengröße des Karopapiers */
+  --font:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/var(--k) var(--font);overflow-x:clip;
+  background-color:var(--bg);
+  background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);
+  background-size:var(--k) var(--k);background-position:0 0;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body>*{position:relative;z-index:1}
+a{color:inherit}
+/* Überschriften und Absätze im Kästchenraster: Zeilenhöhe und Abstände immer ganze Kästchen */
+h1,h2,h3{font-family:var(--hand);font-weight:700;margin:0 0 var(--k);letter-spacing:.02em}
+h1{font-size:clamp(32px,5vw,46px);line-height:calc(2*var(--k))}
+h2{font-size:clamp(25px,3vw,30px);line-height:calc(2*var(--k));margin:var(--k) 0 0}
+h3{font-size:21px;line-height:var(--k);margin:var(--k) 0 var(--k)}
+h2+p,h2+ul,h2+ol{margin-top:0}
+p{margin:0 0 var(--k);max-width:70ch}
+ul,ol{margin:0 0 var(--k)}
+.vorzeile{font-family:var(--hand);font-size:20px;letter-spacing:.02em;color:var(--chem);margin:calc(-1*var(--k)) 0 var(--k)}
+mark{background:linear-gradient(transparent 52%,var(--marker) 52%,var(--marker) 92%,transparent 92%);color:inherit;padding:0 .08em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* Kopfzeile */
+.top{padding-top:env(safe-area-inset-top);box-shadow:0 2px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:calc(3*var(--k));flex-wrap:wrap}
+.top .home{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--hand);font-weight:700;font-size:24px;color:var(--chem);margin-right:auto}
+.top .home img{width:34px;height:34px;border-radius:8px}
+.crumbs{font-size:15px;color:var(--muted)}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.modus{display:flex;align-items:center;gap:8px}
+.modus .badge{font-family:var(--hand);font-size:17px;color:var(--muted)}
+body.lehrer .modus .badge{color:var(--rot);font-weight:700}
+
+/* Passwortabfrage: Ohne Zugang bleibt die Seite leer, app.js setzt nach der Prüfung html.offen */
+html:not(.offen) body>*:not(.zugang){display:none!important}
+.zugang{position:fixed;width:min(460px,calc(100vw - 32px));color:var(--ink);background:var(--bg2);border:2px solid var(--line);
+  border-radius:var(--radius);box-shadow:6px 6px 0 var(--chem);padding:var(--k)}
+.zugang::backdrop{background:rgba(20,30,40,.45)}
+html:not(.offen) .zugang::backdrop{background:none}
+.zugang h2{margin:0}
+.zugang p{margin:0 0 calc(var(--k)/2)}
+.zugang label{font-weight:600}
+.zugang input{display:block;width:100%;font:inherit;font-size:18px;min-height:calc(2*var(--k));padding:8px 14px;margin:4px 0 0;
+  color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:var(--radius)}
+.zugang .zugang-fehler{color:var(--warn);font-weight:600;min-height:var(--k);margin:4px 0}
+.zugang-knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.zugang form>a{display:inline-block;margin-top:var(--k);font-size:15px;color:var(--muted)}
+
+/* Knöpfe */
+button,.btn{font:inherit;font-size:16px;font-weight:600;min-height:calc(2*var(--k));padding:8px 16px;border-radius:var(--radius);
+  border:2px solid var(--line);background:var(--chem);color:#fff;cursor:pointer;touch-action:manipulation;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;justify-content:center;box-shadow:2px 2px 0 var(--line);transition:transform .1s,box-shadow .1s}
+button:active:not(:disabled){transform:translate(2px,2px);box-shadow:0 0 0 var(--line)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gelb);outline-offset:2px}
+button.ghost,.top button{background:var(--bg2);color:var(--ink)}
+button.sec{background:var(--bg2);color:var(--ink)}
+button.on{background:var(--gelb);color:#1f2a24}
+button:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+input[type=range]{accent-color:var(--chem)}
+
+/* Startseite */
+.hero{padding:var(--k) 0 0}
+.hero p{font-size:20px}
+/* Kacheln: Rahmen (2px) steckt im Innenabstand, damit Höhe und Text auf dem Raster bleiben */
+.kacheln{display:grid;grid-auto-rows:minmax(min-content,auto);grid-template-columns:repeat(auto-fill,minmax(min(100%,264px),1fr));gap:var(--k);margin:var(--k) 0 calc(2*var(--k))}
+.kachel{position:relative;display:flex;flex-direction:column;gap:0;padding:calc(var(--k) - 2px);border-radius:var(--radius);background:var(--bg2);
+  text-decoration:none;border:2px solid var(--line);min-height:calc(6*var(--k));box-shadow:4px 4px 0 var(--chem);transition:transform .15s,box-shadow .15s}
+/* Inhalt darf nie schrumpfen, die Kachel wächst mit dem Text (iPad schnitt lange Texte unten ab) */
+.kachel>*{flex:none}
+.kachel:hover,.kachel:focus-visible{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--chem)}
+.kachel .nr{font-size:14px;font-weight:700;color:var(--chem);line-height:var(--k)}
+.kachel strong{font-family:var(--hand);font-size:23px;line-height:var(--k);margin-bottom:var(--k)}
+.kachel span{color:var(--muted);font-size:15px;line-height:var(--k)}
+.kachel .status{margin-top:auto;font-family:var(--hand);font-size:17px;font-weight:700;color:var(--muted)}
+.kachel.fertig .status{color:var(--ok)}
+.kachel.fertig .status::before{content:"✓ "}
+.kachel.gross{min-height:calc(9*var(--k));padding:calc(var(--k) - 2px)}
+.kachel.gross::before{content:"";position:absolute;top:-11px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,228,92,.75);transform:rotate(-2deg)}
+.kachel.gross strong{font-size:36px;line-height:calc(2*var(--k));margin-bottom:0}
+.kachel.gross svg{width:calc(2*var(--k));height:calc(2*var(--k));margin-bottom:auto;color:var(--chem)}
+.kachel.bio{box-shadow:4px 4px 0 var(--bio)}
+.kachel.bio:hover,.kachel.bio:focus-visible{box-shadow:7px 7px 0 var(--bio)}
+.kachel.bio svg{color:var(--bio)}
+.kachel.mathe{box-shadow:4px 4px 0 var(--mathe)}
+.kachel.mathe:hover,.kachel.mathe:focus-visible{box-shadow:7px 7px 0 var(--mathe)}
+.kachel.mathe svg{color:var(--mathe)}
+.kachel.inaktiv{opacity:.8;border-style:dashed;box-shadow:none}
+.kachel.inaktiv:hover{transform:none;box-shadow:none}
+/* ausgegraute Fächer, die noch kommen */
+.kachel.grau{opacity:.55;border-style:dashed;box-shadow:none;filter:grayscale(1);cursor:default}
+.kachel.grau:hover{transform:none;box-shadow:none}
+.kachel.grau svg{color:var(--muted)}
+.kachel.grau::before{display:none}
+
+/* Lehrer-Inhalte: wie Korrekturen mit dem Rotstift */
+.nur-lehrer{display:none}
+body.lehrer .nur-lehrer{display:block}
+body.lehrer .nur-schueler{display:none}
+body.lehrer{font-size:20px}
+.box{border-radius:var(--radius);padding:calc(var(--k) - 2px);margin:var(--k) 0;background:var(--bg2);border:2px solid var(--line)}
+.box.lehrer{border-color:var(--rot);background:light-dark(#fff5f3,#2c1f1d);box-shadow:4px 4px 0 var(--rot)}
+.box.lehrer h2,.box.lehrer h3{color:var(--rot)}
+.box.lehrer>h3:first-child,.box.lehrer>h2:first-child{margin-top:0}
+
+/* Dialog */
+dialog{border:2px solid var(--line);border-radius:var(--radius);padding:24px;max-width:min(92vw,420px);background:var(--bg2);color:var(--ink);box-shadow:6px 6px 0 var(--chem)}
+dialog::backdrop{background:rgba(20,26,22,.55)}
+dialog label{display:block;font-weight:600;margin-bottom:6px}
+dialog input{font:inherit;font-size:18px;width:100%;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+dialog .reihe{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+dialog .fehler{color:var(--warn);min-height:1.5em;margin:8px 0 0;font-size:15px}
+
+/* Fußzeile */
+footer{box-shadow:0 -2px 0 var(--line);margin-top:calc(2*var(--k));padding:var(--k) 0 calc(var(--k) + env(safe-area-inset-bottom));color:var(--muted);font-size:15px}
+footer .wrap{display:flex;gap:0 var(--k);flex-wrap:wrap}
+
+/* Glossar */
+dl.glossar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:0 var(--k);margin:0 0 var(--k);background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:calc(var(--k) - 2px)}
+dl.glossar dt{font-weight:700}
+dl.glossar dd{margin:0}
+@media(max-width:600px){dl.glossar{grid-template-columns:minmax(0,1fr)}dl.glossar dd{margin-bottom:var(--k)}}
+
+ol.aufgaben>li{margin-bottom:0}
+ol.aufgaben>li::marker{font-family:var(--hand);font-weight:700;color:var(--chem)}
+@media(max-width:600px){.wrap{padding:0 calc(var(--k)/2)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Aufgaben stehen oben auf jeder Seite, vor der Animation */
+.box.auftrag{box-shadow:4px 4px 0 var(--chem)}
+.box.auftrag>h2:first-child{margin-top:0}
+.box.auftrag ol.aufgaben{margin-bottom:0}
+
+/* Inhaltsfeld-Überschriften auf den Übersichtsseiten */
+.if-stufe{font-family:var(--hand);font-size:18px;color:var(--chem);margin:0}
+
+/* Umschalter zwischen den Animationen einer Seite: groß und deutlich */
+body .umschalter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:calc(var(--k)/2);
+  margin:0 0 var(--k);padding:calc(var(--k)/2 - 2px);border:2px solid var(--chem);border-radius:var(--radius);
+  background:light-dark(#eef3f9,#1d2633);position:relative}
+body .umschalter-titel{grid-column:1/-1;font-family:var(--hand);font-weight:700;font-size:21px;line-height:var(--k);color:var(--chem);letter-spacing:.02em}
+body .umschalter>button{min-height:calc(3*var(--k));font-size:18px;line-height:var(--k);padding:calc(var(--k)/4) calc(var(--k)/2);
+  justify-content:flex-start;text-align:left;background:var(--bg2);color:var(--ink);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line)}
+body .umschalter>button .umschalter-nr{display:inline-grid;place-items:center;flex:none;width:calc(1.25*var(--k));height:calc(1.25*var(--k));
+  border-radius:50%;border:2px solid currentColor;font-weight:700}
+body .umschalter>button:is([aria-selected=true],[aria-pressed=true],.on){background:var(--chem);color:#fff;border-color:var(--chem);box-shadow:3px 3px 0 var(--line)}
+body .umschalter>button:is([aria-selected=true],[aria-pressed=true],.on)::after{content:"▼";position:absolute;right:calc(var(--k)/2);font-size:14px;opacity:.85}
+body .umschalter>button{position:relative;padding-right:calc(1.4*var(--k))}
+.kacheln.breit{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stofftrennverfahren · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animationen zu den Stofftrennverfahren für IF1 Chemie: Sedimentieren, Dekantieren, Zentrifugieren, Filtrieren mit Filtrat und Rückstand, Adsorbieren mit Aktivkohle, Extrahieren am Beispiel Tee, Eindampfen von Salzwasser, Destillieren von Rotwein, Salzwasser und Tintenwasser mit Liebigkühler, Papierchromatografie von Filzstiftfarben und Schokolinsen. Mit Teilchenlupe, Fließtext, Quiz, Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:18px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+#szene{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;background:#0b1d31}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen #szene{max-height:84vh}
+.reiter{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.reiter button{font-size:15px;padding:6px 12px}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.steuer [hidden]{display:none}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.knoepfe button{font-size:15px;padding:6px 12px}
+.regler{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin:10px 0 2px}
+.regler input{width:100%}
+.zeige{font-size:15px;padding:5px 12px;margin:0 0 6px}
+.niveau{font-family:var(--hand);color:var(--chem);font-weight:700;white-space:nowrap}
+table.uebersicht{border-collapse:collapse;width:100%;background:var(--bg2);border:2px solid var(--line);font-size:16px}
+table.uebersicht th,table.uebersicht td{border:1px solid var(--karo);padding:8px 10px;text-align:left;vertical-align:top}
+table.uebersicht th{font-family:var(--hand);font-size:19px;color:var(--chem)}
+.tabelle{overflow-x:auto}
+.quiz{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.quiz li{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:10px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center}
+.quiz select{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-height:40px}
+.quiz .rm{grid-column:1/-1;margin:0;font-weight:600;min-height:0}
+.quiz .rm:empty{display:none}
+.rm.ok{color:var(--ok)}
+.rm.falsch{color:var(--warn)}
+@media(max-width:600px){.quiz li{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Stofftrennverfahren</p>
+  <h1>Stoffgemische <mark>trennen</mark></h1>
+  <p>Schlammiges Wasser wird wieder klar, aus Meerwasser wird Salz, und ein schwarzer Filzstift steckt voller bunter Farben. Wähle ein Trennverfahren, spiele die Animation ab und beobachte in der Lupe, was mit den Teilchen passiert.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> Beobachte das Sedimentieren. Beschreibe, welche Teilchen zuerst und welche zuletzt am Boden ankommen, und nenne den Grund.</li>
+      <li><span class="niveau">●○○</span> Erkläre den Unterschied zwischen <strong>Filtrat</strong> und <strong>Rückstand</strong> am Beispiel von Sandwasser.</li>
+      <li><span class="niveau">●●○</span> Erkläre mithilfe der Teilchenlupe, warum ein Filter Sand zurückhält, gelöstes Salz aber nicht.</li>
+      <li><span class="niveau">●●○</span> Vergleiche Sedimentieren und Zentrifugieren. Nenne eine Gemeinsamkeit und einen Vorteil der Zentrifuge.</li>
+      <li><span class="niveau">●●○</span> Beim Adsorbieren mit Aktivkohle wird anschließend filtriert. Begründe, warum beide Schritte nötig sind.</li>
+      <li><span class="niveau">●○○</span> Beim Teekochen wird extrahiert. Benenne das Extraktionsmittel, den Extrakt und den Rückstand.</li>
+      <li><span class="niveau">●●○</span> Vergleiche Eindampfen und Destillieren von Salzwasser. Gib an, welcher Stoff jeweils gewonnen wird und welcher verloren geht.</li>
+      <li><span class="niveau">●●○</span> Beschrifte eine Skizze der Destillationsapparatur: Rundkolben, Siedesteinchen, Thermometer, Liebigkühler, Kühlwasser ein und aus, Vorlage, Destillat. Begründe, warum das Kühlwasser unten einströmt.</li>
+      <li><span class="niveau">●●●</span> Destilliere in der Animation Rotwein und Salzwasser. Vergleiche den Verlauf der Temperatur am Thermometer und erkläre die Unterschiede mit den Siedetemperaturen.</li>
+      <li><span class="niveau">●●○</span> Bei einer Chromatografie liegt die Startlinie versehentlich unter dem Wasserspiegel. Beschreibe, was passiert.</li>
+      <li><span class="niveau">●●○</span> Untersuche in der Animation die Farbe eines grünen Filzstifts und der braunen Schokolinse. Gib an, aus welchen Farbstoffen sie bestehen.</li>
+      <li><span class="niveau">●●●</span> Plane, wie man ein Gemenge aus Sand, Salz und Eisenspänen trennen kann. Nenne die Schritte der Reihe nach und begründe jeden Schritt mit einer Stoffeigenschaft.</li>
+    </ol>
+  </section>
+
+  <div class="reiter" id="reiter" role="group" aria-label="Trennverfahren wählen"></div>
+  <div class="film" id="film">
+    <canvas id="szene" aria-label="Animation des gewählten Trennverfahrens"></canvas>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Ablauf</h3>
+      <div class="knoepfe">
+        <button type="button" id="play">▶ Abspielen</button>
+        <button type="button" id="neu" class="sec">Neu starten</button>
+      </div>
+      <label class="regler"><span>Zeit</span><input type="range" id="zeit" min="0" max="1000" step="1" value="0" aria-label="Zeitpunkt der Animation"></label>
+    </div>
+    <div class="gruppe" id="variantenGruppe" hidden>
+      <h3 id="variantenTitel">Gemisch</h3>
+      <div class="knoepfe" id="varianten"></div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschr" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" id="lupeKnopf" class="sec" aria-pressed="true">Teilchenlupe</button>
+        <button type="button" id="tempo" class="sec">Tempo 1×</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Warum kann man Gemische trennen?</h2>
+    <p>Die meisten Stoffe aus Natur und Alltag sind <strong>Stoffgemische</strong>. Meerwasser enthält gelöstes Salz, Rotwein enthält Wasser, Alkohol und Farbstoffe, und schlammiges Wasser enthält Sand und Lehm. Die Bestandteile eines Gemisches behalten ihre eigenen <strong>Stoffeigenschaften</strong>. Genau das nutzt man aus: Ein <strong>Trennverfahren</strong> funktioniert immer dann, wenn sich die Bestandteile in einer Eigenschaft deutlich unterscheiden. Das kann die <strong>Dichte</strong> sein, die Größe der Körnchen, die <strong>Löslichkeit</strong>, die <strong>Siedetemperatur</strong> oder die Fähigkeit, an einer Oberfläche haften zu bleiben. Wer ein Gemisch trennen will, fragt sich also zuerst: Worin unterscheiden sich die Stoffe?</p>
+  </section>
+
+  <section id="t-sedimentieren">
+    <h2>1 · Sedimentieren</h2>
+    <button type="button" class="sec zeige" data-zeige="sedimentieren">Animation zeigen</button>
+    <p>Rührt man Sand und Lehm in Wasser, entsteht eine trübe <strong>Suspension</strong>. Lässt man das Gefäß ruhig stehen, sinken die festen Teilchen nach unten, weil ihre Dichte größer ist als die von Wasser. Diesen Vorgang nennt man <strong>Sedimentieren</strong> oder Absetzen lassen. Große, schwere Sandkörner sinken schnell, feine Lehmteilchen brauchen viel länger. Am Boden bildet sich ein <strong>Bodensatz</strong>, auch <strong>Sediment</strong> genannt, darüber steht klares Wasser. In Kläranlagen setzt sich so der Schlamm in großen Becken ab.</p>
+  </section>
+
+  <section id="t-dekantieren">
+    <h2>2 · Dekantieren</h2>
+    <button type="button" class="sec zeige" data-zeige="dekantieren">Animation zeigen</button>
+    <p>Nach dem Sedimentieren kann man die klare Flüssigkeit vorsichtig über dem Bodensatz abgießen. Dieses Abgießen heißt <strong>Dekantieren</strong>. Man kippt das Gefäß langsam, damit der Bodensatz nicht wieder aufgewirbelt wird. Ganz sauber gelingt das nie, ein Rest Flüssigkeit bleibt beim Bodensatz zurück. Dekantieren ist schnell und einfach, deshalb gießt man so zum Beispiel alten Rotwein vom Bodensatz ab.</p>
+  </section>
+
+  <section id="t-zentrifugieren">
+    <h2>3 · Zentrifugieren</h2>
+    <button type="button" class="sec zeige" data-zeige="zentrifugieren">Animation zeigen</button>
+    <p>Feine Teilchen sinken oft so langsam, dass das Sedimentieren Stunden dauern würde. Schneller geht es mit einer <strong>Zentrifuge</strong>. In ihr drehen sich die Proben mehrere Tausend Mal pro Minute im Kreis. Dabei werden alle Bestandteile kräftig nach außen gedrückt, viel stärker als durch die Schwerkraft allein. Bestandteile mit großer Dichte sammeln sich deshalb in wenigen Minuten am äußeren Ende, also am Boden des Röhrchens. Diesen Vorgang nennt man <strong>Zentrifugieren</strong>. Im Arztlabor trennt man so Blut in die roten <strong>Blutzellen</strong> unten und das gelbliche <strong>Blutplasma</strong> oben. In Molkereien trennt man mit Zentrifugen die Sahne von der Milch.</p>
+  </section>
+
+  <section id="t-filtrieren">
+    <h2>4 · Filtrieren</h2>
+    <button type="button" class="sec zeige" data-zeige="filtrieren">Animation zeigen</button>
+    <p>Beim <strong>Filtrieren</strong> gießt man eine Suspension durch einen <strong>Filter</strong>, zum Beispiel ein gefaltetes <strong>Filterpapier</strong> in einem <strong>Trichter</strong>. Das Filterpapier besteht aus vielen Fasern, zwischen denen sehr kleine Löcher, die <strong>Poren</strong>, liegen. Die winzigen Wasserteilchen passen hindurch, die viel größeren Sand- und Lehmkörnchen bleiben hängen. Der Filter wirkt also wie ein sehr feines Sieb und trennt nach der <strong>Teilchengröße</strong>. Was im Filter zurückbleibt, heißt <strong>Rückstand</strong>. Die klare Flüssigkeit, die hindurchläuft, heißt <strong>Filtrat</strong>. Gelöste Stoffe wie Salz oder Zucker kann man nicht abfiltrieren, denn ihre Teilchen sind so klein wie die Wasserteilchen und gelangen mit ins Filtrat. Filter begegnen dir im Alltag als Kaffeefilter, im Staubsauger oder in einer Atemschutzmaske.</p>
+  </section>
+
+  <section id="t-adsorbieren">
+    <h2>5 · Adsorbieren</h2>
+    <button type="button" class="sec zeige" data-zeige="adsorbieren">Animation zeigen</button>
+    <p>Gibt man <strong>Aktivkohle</strong> zu Wasser, das mit roter Tinte gefärbt ist, und rührt um, wird die Flüssigkeit nach dem Filtrieren farblos. Aktivkohle ist von unzähligen feinen Gängen und Löchern durchzogen. Dadurch hat schon ein Gramm Aktivkohle eine riesige <strong>Oberfläche</strong>, etwa so groß wie mehrere Tennisplätze. Die Farbstoffteilchen bleiben an dieser Oberfläche haften, die Wasserteilchen nicht. Das Anlagern von Teilchen an der Oberfläche eines Feststoffs nennt man <strong>Adsorbieren</strong>, den Stoff mit der großen Oberfläche <strong>Adsorptionsmittel</strong>. Anschließend wird die Aktivkohle mit den Farbstoffteilchen abfiltriert. Aktivkohlefilter entfernen Geruchsstoffe in Dunstabzugshauben und Schadstoffe in Wasserfiltern.</p>
+  </section>
+
+  <section id="t-extrahieren">
+    <h2>6 · Extrahieren</h2>
+    <button type="button" class="sec zeige" data-zeige="extrahieren">Animation zeigen</button>
+    <p>Hängt man einen Teebeutel in heißes Wasser, färbt sich das Wasser nach kurzer Zeit braun. Die Farb- und Aromastoffe lösen sich aus den Teeblättern heraus, die Blätter selbst bleiben im Beutel zurück. Das Herauslösen eines Stoffes aus einem Gemisch mit einem passenden <strong>Lösungsmittel</strong> nennt man <strong>Extrahieren</strong>. Das Lösungsmittel heißt dabei auch <strong>Extraktionsmittel</strong>, die entstandene Lösung <strong>Extrakt</strong>. Das Verfahren nutzt aus, dass sich die gewünschten Stoffe im Lösungsmittel lösen, die übrigen Bestandteile aber nicht. Neben Wasser verwendet man auch Alkohol oder Öl als Extraktionsmittel, zum Beispiel für Duftstoffe aus Blüten. Auch beim Kaffeekochen wird extrahiert.</p>
+  </section>
+
+  <section id="t-eindampfen">
+    <h2>7 · Eindampfen</h2>
+    <button type="button" class="sec zeige" data-zeige="eindampfen">Animation zeigen</button>
+    <p>Salzwasser ist eine <strong>Lösung</strong>. Das Salz lässt sich weder abfiltrieren noch absetzen. Erhitzt man die Lösung aber in einer <strong>Abdampfschale</strong>, verdampft das Wasser, denn seine Siedetemperatur von 100 °C ist viel niedriger als die von Salz. Die Salzteilchen bleiben zurück und lagern sich zu weißen <strong>Kristallen</strong> zusammen. Diesen Vorgang nennt man <strong>Eindampfen</strong>. Man gewinnt dabei den gelösten Feststoff, das Wasser geht als Wasserdampf in die Luft verloren. In Salzgärten am Meer verdunstet das Wasser ohne Brenner, allein durch die Wärme der Sonne. Das dauert länger, spart aber Energie.</p>
+  </section>
+
+  <section id="t-destillieren">
+    <h2>8 · Destillieren</h2>
+    <button type="button" class="sec zeige" data-zeige="destillieren">Animation zeigen</button>
+    <p>Will man nicht nur den gelösten Stoff, sondern auch die Flüssigkeit zurückgewinnen, <strong>destilliert</strong> man. Die Lösung wird in einem <strong>Rundkolben</strong> zum Sieden erhitzt. <strong>Siedesteinchen</strong> sorgen dafür, dass sie gleichmäßig siedet und nicht plötzlich herausspritzt. Der Dampf steigt nach oben, wo ein <strong>Thermometer</strong> seine Temperatur misst, und strömt dann in den <strong>Liebigkühler</strong>. Das ist ein Glasrohr, um das kaltes Wasser fließt. Dort kühlt der Dampf ab und <strong>kondensiert</strong> wieder zu einer Flüssigkeit. Sie tropft in ein Auffanggefäß, die <strong>Vorlage</strong>. Die aufgefangene Flüssigkeit heißt <strong>Destillat</strong>, was im Kolben bleibt, heißt <strong>Rückstand</strong>. Das Kühlwasser fließt von unten nach oben durch den Kühler, so bleibt der Mantel vollständig mit kaltem Wasser gefüllt.</p>
+    <p>Destilliert man <strong>Salzwasser</strong> oder <strong>Tintenwasser</strong>, zeigt das Thermometer bald 100 °C, die Siedetemperatur von Wasser. Das Destillat ist reines, farbloses Wasser, Salz und Farbstoff bleiben im Kolben zurück. So gewinnt man auf Schiffen Trinkwasser aus Meerwasser. Beim <strong>Rotwein</strong> wird das Destillieren genutzt, um zwei Flüssigkeiten zu trennen. Wein enthält Wasser und Alkohol, genauer <strong>Ethanol</strong>. Ethanol siedet schon bei 78 °C, Wasser erst bei 100 °C. Beim Erhitzen verdampft deshalb zuerst vor allem Ethanol. Das Thermometer steigt nur langsam über 78 °C, und das farblose Destillat riecht stark nach Alkohol und ist brennbar. Der rote Farbstoff bleibt im Kolben. Je weiter man destilliert, desto mehr Wasser gelangt ins Destillat und die Temperatur steigt Richtung 100 °C. Eine Destillation trennt Flüssigkeiten umso besser, je weiter ihre Siedetemperaturen auseinander liegen.</p>
+  </section>
+
+  <section id="t-chromatografie">
+    <h2>9 · Chromatografie</h2>
+    <button type="button" class="sec zeige" data-zeige="chromatografie">Animation zeigen</button>
+    <p>Mit der <strong>Chromatografie</strong> trennt man Farbstoffgemische. Auf einen Streifen Filterpapier zeichnet man mit Bleistift eine <strong>Startlinie</strong> und setzt darauf kleine Farbpunkte, zum Beispiel mit Filzstiften oder mit dem Farbüberzug von Schokolinsen. Dann stellt man das Papier in ein Gefäß mit wenig Wasser, dem <strong>Laufmittel</strong>. Die Startlinie muss dabei oberhalb des Wasserspiegels liegen. Das Wasser steigt im Papier nach oben und nimmt die Farbstoffe mit. Jeder Farbstoff löst sich unterschiedlich gut im Laufmittel und haftet unterschiedlich stark am Papier. Farbstoffe, die gut löslich sind und kaum haften, wandern weit, die anderen bleiben weiter unten. So zieht sich ein Farbpunkt zu mehreren Farbflecken auseinander. Die obere Grenze des feuchten Papiers heißt <strong>Laufmittelfront</strong>, das fertige Bild heißt <strong>Chromatogramm</strong>. Ein schwarzer Filzstift entpuppt sich dabei oft als Mischung aus Gelb, Rot und Blau. Lebensmittelkontrolle und Polizei nutzen die Chromatografie, um Stoffe nachzuweisen.</p>
+  </section>
+
+  <section>
+    <h2>Überblick</h2>
+    <div class="tabelle">
+    <table class="uebersicht">
+      <thead><tr><th>Verfahren</th><th>Was wird getrennt?</th><th>Genutzte Eigenschaft</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sedimentieren</strong></td><td>Feststoff aus einer Flüssigkeit (Suspension)</td><td>Dichte</td><td>Schlamm im Klärbecken</td></tr>
+        <tr><td><strong>Dekantieren</strong></td><td>Flüssigkeit vom Bodensatz</td><td>Dichte (nach dem Sedimentieren)</td><td>Rotwein vom Bodensatz abgießen</td></tr>
+        <tr><td><strong>Zentrifugieren</strong></td><td>Feststoff oder Tröpfchen aus einer Flüssigkeit</td><td>Dichte</td><td>Blut im Labor, Sahne aus Milch</td></tr>
+        <tr><td><strong>Filtrieren</strong></td><td>Feststoff aus einer Flüssigkeit oder einem Gas</td><td>Teilchengröße</td><td>Kaffeefilter, Staubsauger</td></tr>
+        <tr><td><strong>Adsorbieren</strong></td><td>Farb- oder Geruchsstoffe aus einer Flüssigkeit oder einem Gas</td><td>Haften an einer Oberfläche</td><td>Aktivkohlefilter</td></tr>
+        <tr><td><strong>Extrahieren</strong></td><td>löslicher Stoff aus einem Gemisch</td><td>Löslichkeit</td><td>Tee, Kaffee</td></tr>
+        <tr><td><strong>Eindampfen</strong></td><td>gelöster Feststoff aus einer Lösung</td><td>Siedetemperatur</td><td>Salz aus Meerwasser</td></tr>
+        <tr><td><strong>Destillieren</strong></td><td>Flüssigkeit aus einer Lösung oder einem Flüssigkeitsgemisch</td><td>Siedetemperatur</td><td>Trinkwasser aus Meerwasser, Alkohol aus Wein</td></tr>
+        <tr><td><strong>Chromatografie</strong></td><td>Farbstoffgemische</td><td>Löslichkeit und Haften am Papier</td><td>Filzstiftfarben, Lebensmittelfarben</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Quiz: Welches Verfahren passt?</h2>
+    <p>Wähle für jede Situation das passende Trennverfahren aus und prüfe deine Antworten.</p>
+    <ol class="quiz" id="quiz"></ol>
+    <p class="rm" id="quizErgebnis" aria-live="polite" style="font-weight:600;margin-top:10px"></p>
+    <div class="knoepfe">
+      <button type="button" id="quizPruefen">Antworten prüfen</button>
+      <button type="button" id="quizNeu" class="sec">Neu beginnen</button>
+    </div>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Zuerst sinken die großen, schweren Sandkörner zu Boden, sie bilden die unterste Schicht. Die feinen Lehmteilchen sinken viel langsamer, sie kommen zuletzt an und bilden eine Schicht oben auf dem Sand. Grund: Alle Teilchen haben eine größere Dichte als Wasser und sinken. Große Körner werden vom Wasser im Verhältnis zu ihrem Gewicht weniger gebremst als feine, deshalb sinken sie schneller.</li>
+      <li>Der Rückstand ist der Sand, der im Filterpapier zurückbleibt. Das Filtrat ist das klare Wasser, das durch das Filterpapier hindurchläuft und sich in der Vorlage sammelt.</li>
+      <li>Das Filterpapier hat sehr kleine Poren zwischen seinen Fasern. Wasserteilchen sind kleiner als die Poren und laufen hindurch. Sandkörner bestehen aus sehr vielen Teilchen und sind viel größer als die Poren, sie bleiben hängen. Gelöstes Salz liegt als einzelne, winzige Teilchen zwischen den Wasserteilchen vor. Diese passen ebenfalls durch die Poren und gelangen ins Filtrat.</li>
+      <li>Gemeinsamkeit: Beide Verfahren nutzen die größere Dichte der Feststoffteilchen, die sich unten absetzen. Vorteil der Zentrifuge: Durch die schnelle Drehung werden die Teilchen viel stärker nach außen gedrückt als durch die Schwerkraft. Die Trennung dauert deshalb nur Minuten statt Stunden, und auch sehr feine Teilchen setzen sich ab.</li>
+      <li>Beim Adsorbieren haften die Farbstoffteilchen an der Aktivkohle. Die Aktivkohle ist danach aber als feines schwarzes Pulver in der Flüssigkeit verteilt. Erst das Filtrieren trennt die Aktivkohle samt Farbstoff (Rückstand) vom farblosen Wasser (Filtrat).</li>
+      <li>Extraktionsmittel: heißes Wasser. Extrakt: der Tee, also das Wasser mit den gelösten Farb- und Aromastoffen. Rückstand: die ausgelaugten Teeblätter im Beutel.</li>
+      <li>Eindampfen: Man gewinnt das Salz, das Wasser entweicht als Wasserdampf in die Luft und geht verloren. Destillieren: Man gewinnt das Wasser als Destillat, das Salz bleibt als Rückstand im Kolben und kann ebenfalls gewonnen werden. Beim Destillieren gehen also beide Stoffe nicht verloren.</li>
+      <li>Beschriftung wie in der Animation. Das Kühlwasser strömt unten ein und oben aus, weil der Kühlmantel so vollständig mit Wasser gefüllt bleibt und keine Luftblase entsteht. Außerdem trifft das kälteste Wasser am unteren Ende auf das schon abgekühlte Destillat, der heiße Dampf oben wird von wärmerem Wasser gekühlt. So kühlt der Kühler über die ganze Länge gut.</li>
+      <li>Salzwasser: Die Temperatur steigt bis 100 °C und bleibt dort, solange Wasser siedet. Wasser ist der einzige Stoff, der verdampft. Rotwein: Die Temperatur bleibt zunächst bei etwa 78 °C bis 80 °C, weil vor allem Ethanol verdampft, dessen Siedetemperatur 78 °C beträgt. Je weniger Ethanol im Kolben ist, desto mehr Wasser verdampft mit, und die Temperatur steigt langsam bis fast 100 °C. Bei Salzwasser gibt es nur eine Siedetemperatur, bei Rotwein liegen zwei Flüssigkeiten mit verschiedenen Siedetemperaturen vor.</li>
+      <li>Die Farbstoffe lösen sich direkt im Wasser des Gefäßes und verteilen sich dort, statt im Papier nach oben zu wandern. Es entsteht kein Chromatogramm, das Wasser färbt sich.</li>
+      <li>Grüner Filzstift: Gelb (wandert weit) und Blau (bleibt weiter unten). Braune Schokolinse: Gelb, Rot und Blau. (In der Variante Filzstifte besteht Braun aus Gelb, Rot und wenig Blau, Schwarz aus Gelb, Rot und Blau.)</li>
+      <li>1. Eisenspäne mit einem Magneten herausziehen, denn nur Eisen ist magnetisch. 2. Sand und Salz in Wasser geben und umrühren: Das Salz löst sich, der Sand nicht (Löslichkeit). 3. Filtrieren: Der Sand bleibt als Rückstand im Filter (Teilchengröße), das Salzwasser ist das Filtrat. 4. Das Filtrat eindampfen: Das Wasser verdampft, das Salz bleibt zurück (Siedetemperatur). Den Sand kann man trocknen lassen.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Modell:</strong> Die Teilchenfarben sind Modellfarben. In der Lupe sind Sand- und Lehmkörner als Klumpen vieler Teilchen gezeichnet, Farbstoff-, Ethanol- und Salzteilchen vereinfacht als einzelne Kugeln. Ionen werden erst in IF6 eingeführt. Die Zeitachse ist stark gerafft: Das Sedimentieren von Lehm dauert in Wirklichkeit Stunden, das Zentrifugieren einige Minuten, die Chromatografie etwa 20 bis 30 Minuten.</p>
+    <p><strong>Destillation von Rotwein:</strong> Der Temperaturverlauf ist vereinfacht. Wein enthält etwa 12 % Ethanol, ein Ethanol-Wasser-Gemisch siedet dadurch nicht genau bei 78 °C, sondern zunächst bei etwa 85 bis 90 °C, das Thermometer im Dampf zeigt anfangs aber Werte nahe 80 °C. Das Destillat ist kein reines Ethanol, sondern ethanolreich. Die Brennprobe gelingt mit den ersten Millilitern. Die Animation zeigt die Grundidee „zuerst verdampft der Stoff mit der niedrigeren Siedetemperatur“.</p>
+    <p><strong>Chromatografie:</strong> Die Farbstoffzusammensetzungen sind typische Beispiele. Echte Filzstifte und Schokolinsen verschiedener Hersteller zeigen andere Muster, deshalb lohnt sich der Vergleich mit dem Realversuch. Wasserlösliche Filzstifte verwenden, als Laufmittel Wasser oder Wasser mit wenig Kochsalz.</p>
+    <p><strong>Sicherheit:</strong> Schutzbrille bei allen Versuchen mit Brenner. Beim Destillieren immer Siedesteinchen verwenden, nie in ein geschlossenes System erhitzen und nicht bis zur Trockne destillieren. Ethanol und das Destillat aus Rotwein sind leicht entzündlich, Brennprobe nur mit wenigen Tropfen in einer Porzellanschale. Beim Eindampfen spritzt das Salz gegen Ende, deshalb rechtzeitig die Flamme verkleinern und mit der Restwärme zu Ende eindampfen. Aktivkohlepulver staubt stark. Bitte vor dem Einsatz die aktuelle Gefährdungsbeurteilung (DGUV, D-GISS) prüfen.</p>
+    <p><strong>Einsatz:</strong> Die Seite schließt an „Reinstoffe und Stoffgemische“ und „Löslichkeit“ an. Der Zeitregler erlaubt es, an jeder Stelle anzuhalten und zu besprechen. Mit „Tempo“ läuft die Animation langsamer oder schneller. Die Aufgabe zur Trennung von Sand, Salz und Eisen eignet sich als Planungsaufgabe für ein Schülerexperiment. Die Diffusion folgt als eigene Seite.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Trennverfahren</dt><dd>Verfahren, mit dem man die Bestandteile eines Stoffgemisches voneinander trennt. Es nutzt Unterschiede in den Stoffeigenschaften.</dd>
+      <dt>Suspension</dt><dd>Heterogenes Gemisch, in dem ein Feststoff in einer Flüssigkeit verteilt ist, zum Beispiel Lehmwasser.</dd>
+      <dt>Sedimentieren</dt><dd>Absetzen lassen: Feststoffteilchen mit größerer Dichte sinken in einer Flüssigkeit zu Boden.</dd>
+      <dt>Sediment, Bodensatz</dt><dd>Feststoff, der sich am Boden eines Gefäßes abgesetzt hat.</dd>
+      <dt>Dekantieren</dt><dd>Vorsichtiges Abgießen einer Flüssigkeit von einem Bodensatz.</dd>
+      <dt>Zentrifugieren</dt><dd>Trennen durch schnelle Drehung in einer Zentrifuge. Bestandteile mit größerer Dichte sammeln sich außen, also am Boden des Röhrchens.</dd>
+      <dt>Filtrieren</dt><dd>Trennen eines Feststoffs von einer Flüssigkeit oder einem Gas mit einem Filter. Es trennt nach der Teilchengröße.</dd>
+      <dt>Filtrat</dt><dd>Flüssigkeit, die durch den Filter hindurchgelaufen ist.</dd>
+      <dt>Rückstand</dt><dd>Stoff, der beim Filtrieren im Filter oder beim Destillieren im Kolben zurückbleibt.</dd>
+      <dt>Pore</dt><dd>Sehr kleines Loch, zum Beispiel zwischen den Fasern eines Filterpapiers.</dd>
+      <dt>Adsorbieren</dt><dd>Anlagern von Teilchen an der Oberfläche eines Feststoffs, zum Beispiel von Farbstoffteilchen an Aktivkohle.</dd>
+      <dt>Aktivkohle</dt><dd>Fein gemahlene Kohle mit vielen Poren und daher einer sehr großen Oberfläche. Sie ist ein Adsorptionsmittel.</dd>
+      <dt>Extrahieren</dt><dd>Herauslösen eines Stoffes aus einem Gemisch mit einem Lösungsmittel, dem Extraktionsmittel.</dd>
+      <dt>Extrakt</dt><dd>Lösung, die beim Extrahieren entsteht, zum Beispiel Tee.</dd>
+      <dt>Eindampfen</dt><dd>Erhitzen einer Lösung, bis das Lösungsmittel verdampft ist und der gelöste Feststoff zurückbleibt.</dd>
+      <dt>Destillieren</dt><dd>Verdampfen einer Flüssigkeit und anschließendes Kondensieren des Dampfes. Es trennt Stoffe mit unterschiedlicher Siedetemperatur.</dd>
+      <dt>Destillat</dt><dd>Die beim Destillieren aufgefangene Flüssigkeit.</dd>
+      <dt>Liebigkühler</dt><dd>Glasrohr mit einem Mantel, durch den kaltes Wasser fließt. Darin kondensiert der Dampf.</dd>
+      <dt>Vorlage</dt><dd>Gefäß, in dem das Destillat aufgefangen wird.</dd>
+      <dt>Siedesteinchen</dt><dd>Kleine poröse Steinchen, die für ein ruhiges Sieden sorgen und das Herausspritzen verhindern.</dd>
+      <dt>Siedetemperatur</dt><dd>Temperatur, bei der ein Stoff siedet. Wasser siedet bei 100 °C, Ethanol bei 78 °C.</dd>
+      <dt>Kondensieren</dt><dd>Übergang vom gasförmigen in den flüssigen Zustand.</dd>
+      <dt>Ethanol</dt><dd>Der Alkohol in Wein und Bier. Er ist farblos, brennbar und siedet bei 78 °C.</dd>
+      <dt>Chromatografie</dt><dd>Trennverfahren für Farbstoffgemische. Ein Laufmittel trägt die Farbstoffe unterschiedlich weit über ein Papier.</dd>
+      <dt>Laufmittel</dt><dd>Flüssigkeit, die bei der Chromatografie im Papier nach oben steigt, zum Beispiel Wasser.</dd>
+      <dt>Startlinie</dt><dd>Mit Bleistift gezogene Linie, auf die man die Farbpunkte setzt. Sie liegt über dem Laufmittel.</dd>
+      <dt>Laufmittelfront</dt><dd>Obere Grenze, bis zu der das Laufmittel im Papier gestiegen ist.</dd>
+      <dt>Chromatogramm</dt><dd>Das fertige Papier mit den getrennten Farbflecken.</dd>
+      <dt>Dichte</dt><dd>Masse eines Stoffes pro Volumen. Sie gibt an, wie schwer ein bestimmtes Volumen eines Stoffes ist.</dd>
+      <dt>Löslichkeit</dt><dd>Größte Masse eines Stoffes, die sich bei einer bestimmten Temperatur in 100 g Wasser löst.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="trennung.js"></script>
+</body>
+</html>

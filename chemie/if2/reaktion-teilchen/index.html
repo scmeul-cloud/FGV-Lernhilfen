@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chemische Reaktion auf Teilchenebene · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zur chemischen Reaktion auf Teilchenebene für Klasse 7. Hauptversuch: Kupferoxid und Holzkohle werden im Reagenzglas über dem Teclubrenner erhitzt, es entstehen Kupfer und Kohlenstoffdioxid, das Kalkwasser trübt. Eine Lupe zeigt, wie sich die Teilchen neu verbinden. Zündtemperatur, Aktivierungsenergie und exotherme Reaktion. Transferversuch Eisen und Schwefel mit Magnetprobe. Mit Aufgaben, Lösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:24px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+.film canvas{display:block;width:100%;aspect-ratio:800/480;max-height:75vh;background:#0b1d31}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen canvas{max-height:84vh}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.vergleich{width:100%;border-collapse:collapse;background:var(--bg2);border:2px solid var(--line);margin:12px 0}
+.vergleich th,.vergleich td{border:1px solid var(--line);padding:8px 12px;text-align:left;vertical-align:top}
+.vergleich th{font-family:var(--hand);font-size:19px}
+.tabelle{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie Sek I</a> › IF2 Chemische Reaktion › Reaktion auf Teilchenebene</p>
+  <h1>Chemische Reaktion auf <mark>Teilchenebene</mark></h1>
+  <p>Wie im Unterricht erhitzt du ein Gemisch aus Kupferoxid und Holzkohle im Reagenzglas. Die Lupe zeigt dir, was dabei mit den Teilchen passiert.</p>
+  <p style="font-size:15px;color:var(--muted)">Vorher ansehen: <a href="../../if1/teilchenmodell/index.html">Das Teilchenmodell</a> · <a href="../../gasbrenner/index.html">Der Gasbrenner</a></p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Beschreibe die <strong>Ausgangsstoffe</strong> im Reagenzglas und in der Lupe. Nenne, welche Teilchen im Kupferoxid miteinander verbunden sind.</li>
+      <li>Schalte den Brenner an und beobachte das Thermometer oben links. Schalte den Brenner aus, bevor die <strong>Zündtemperatur</strong> erreicht ist. Beschreibe, was passiert, und erkläre es mit dem Begriff <strong>Aktivierungsenergie</strong>.</li>
+      <li>Starte neu und erhitze, bis das Gemisch aufglüht. Schalte dann den Brenner aus. Beschreibe deine Beobachtung und begründe, warum die Reaktion <strong>exotherm</strong> ist.</li>
+      <li>Beschreibe mithilfe der Lupe, was mit den Sauerstoffteilchen passiert. Erkläre, warum man sagt: Bei einer chemischen Reaktion werden die Teilchen neu verbunden.</li>
+      <li>Nenne die beiden <strong>Reaktionsprodukte</strong> und gib jeweils an, woran man sie im Versuch erkennt.</li>
+      <li>Formuliere das <strong>Reaktionsschema</strong> in Worten.</li>
+      <li>Im echten Versuch nimmt man das Gasableitungsrohr aus dem Kalkwasser, <em>bevor</em> man den Brenner ausschaltet. Erkläre, welche Gefahr man damit vermeidet.</li>
+      <li><strong>Transfer:</strong> Wähle den Versuch „Eisen + Schwefel“. Halte vorher und nachher den Magneten daneben. Beschreibe den Unterschied und begründe damit, dass Eisensulfid ein neuer Stoff ist und kein Gemisch.</li>
+    </ol>
+  </section>
+
+  <div class="film" id="film">
+    <canvas id="szene" width="800" height="480" aria-label="Versuchsaufbau mit Teilchenlupe"></canvas>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-versuch="kupfer" aria-pressed="true">Kupferoxid + Holzkohle</button>
+        <button type="button" class="sec" data-versuch="eisen" aria-pressed="false">Transfer: Eisen + Schwefel</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Durchführung</h3>
+      <div class="knoepfe">
+        <button type="button" id="brenner">Brenner anschalten</button>
+        <button type="button" id="magnet" class="sec" aria-pressed="false" hidden>Magnet daneben halten</button>
+        <button type="button" id="neu" class="sec">Neu starten</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ablauf</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-tempo="0.5">Langsam</button>
+        <button type="button" class="sec" data-tempo="1">Normal</button>
+        <button type="button" class="sec" data-tempo="2">Schnell</button>
+        <button type="button" id="pause" class="sec" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschriftung" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+    <div class="gruppe nur-lehrer" style="border-color:var(--rot)">
+      <h3 style="color:var(--rot)">Für den Beamer: direkt zu …</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-springen="zuenden">Kurz vor dem Zünden</button>
+        <button type="button" class="sec" data-springen="ende">Ergebnis</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Was passiert bei einer chemischen Reaktion?</h2>
+    <p>Im Unterricht füllst du ein Gemisch aus schwarzem <strong>Kupferoxid</strong> und fein zerriebener <strong>Holzkohle</strong> in ein Reagenzglas. Holzkohle besteht fast nur aus <strong>Kohlenstoff</strong>. Das Reagenzglas wird mit einem Stopfen verschlossen, durch den ein <strong>Gasableitungsrohr</strong> in ein zweites Reagenzglas mit <strong>Kalkwasser</strong> führt. Dann erhitzt du das Gemisch mit dem Teclubrenner. Zuerst passiert nichts Sichtbares. Erst wenn das Gemisch heiß genug ist, glüht es auf, und das Glühen wandert durch das ganze Gemisch, sogar wenn man den Brenner wegnimmt. Danach liegt im Reagenzglas ein <strong>rotbraunes</strong>, glänzendes Pulver, und das Kalkwasser ist trüb geworden.</p>
+    <p>Das rotbraune Pulver ist <strong>Kupfer</strong>. Die Trübung des Kalkwassers ist der <strong>Nachweis</strong> für <strong>Kohlenstoffdioxid</strong>. Aus den <strong>Ausgangsstoffen</strong> Kupferoxid und Kohlenstoff sind also neue Stoffe mit neuen <strong>Eigenschaften</strong> entstanden, die <strong>Reaktionsprodukte</strong> Kupfer und Kohlenstoffdioxid. Genau daran erkennt man eine <strong>chemische Reaktion</strong>: Es entstehen neue Stoffe, und dabei wird <strong>Energie</strong> umgesetzt. Man schreibt das als <strong>Reaktionsschema</strong> in Worten: Kupferoxid + Kohlenstoff → Kupfer + Kohlenstoffdioxid.</p>
+    <p>Die Lupe zeigt, was auf der Teilchenebene geschieht. Die Teilchen verschwinden nicht und es kommen keine neuen hinzu. Sie lösen sich aber von ihren alten Partnern und <strong>verbinden</strong> sich neu: Die Sauerstoffteilchen wandern vom Kupfer zum Kohlenstoff. Damit die Reaktion startet, muss man das Gemisch erst bis zur <strong>Zündtemperatur</strong> erhitzen. Die Energie, die man dafür hineinstecken muss, heißt <strong>Aktivierungsenergie</strong>. Ist die Reaktion einmal gestartet, gibt sie selbst Energie ab, deshalb glüht das Gemisch auch ohne Brenner weiter. Eine solche Reaktion nennt man <strong>exotherm</strong>.</p>
+
+    <div class="tabelle">
+      <table class="vergleich">
+        <thead><tr><th>Vor der Reaktion</th><th>Nach der Reaktion</th></tr></thead>
+        <tbody>
+          <tr><td>Kupferoxid: schwarzes Pulver</td><td>Kupfer: rotbraun, glänzt beim Reiben, leitet Strom</td></tr>
+          <tr><td>Holzkohle (Kohlenstoff): schwarz, leicht</td><td>Kohlenstoffdioxid: farbloses Gas, trübt Kalkwasser</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Im Reagenzglas liegt ein schwarzes Pulvergemisch aus Kupferoxid und Holzkohle. In der Lupe sind im Kupferoxid jeweils ein Kupferteilchen und ein Sauerstoffteilchen fest verbunden. Die Kohlenstoffteilchen liegen einzeln daneben.</li>
+      <li>Die Temperatur steigt, die Teilchen schwingen stärker, aber es entsteht kein neuer Stoff. Nach dem Ausschalten kühlt das Gemisch ab, ohne dass etwas passiert ist. Die Reaktion startet erst, wenn genug Energie zugeführt wurde (Zündtemperatur). Diese Startenergie nennt man Aktivierungsenergie.</li>
+      <li>Das Gemisch glüht weiter, und das Glühen wandert durch das ganze Gemisch, obwohl der Brenner aus ist. Die Reaktion gibt also selbst Energie in Form von Wärme und Licht ab. Reaktionen, die Energie an die Umgebung abgeben, heißen exotherm.</li>
+      <li>Die Sauerstoffteilchen lösen sich von den Kupferteilchen und verbinden sich mit den Kohlenstoffteilchen. Es sind nach der Reaktion dieselben Teilchen wie vorher, aber mit anderen Partnern. Dadurch entstehen neue Stoffe.</li>
+      <li>Kupfer: rotbraunes, glänzendes Pulver im Reagenzglas. Kohlenstoffdioxid: farbloses Gas, das im Kalkwasser aufperlt und es trübt (Kalkwasserprobe).</li>
+      <li>Kupferoxid + Kohlenstoff → Kupfer + Kohlenstoffdioxid (exotherm).</li>
+      <li>Kühlt das Reagenzglas ab, zieht sich das Gas darin zusammen. Steckt das Rohr noch im Kalkwasser, wird Kalkwasser in das heiße Reagenzglas gesaugt. Das Glas kann springen, und ätzendes Kalkwasser kann herausspritzen.</li>
+      <li>Vorher zieht der Magnet die Eisenteilchen aus dem Gemisch heraus, weil Eisen und Schwefel im Gemisch ihre Eigenschaften behalten. Nach der Reaktion zieht der Magnet nichts mehr heraus. Eisen und Schwefel sind fest verbunden, das Eisensulfid hat eigene, neue Eigenschaften (grauschwarz, spröde, nicht magnetisch). Es ist also ein neuer Stoff.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Bezug zum Schülerversuch:</strong> Etwa 2 g Kupfer(II)-oxid mit etwa 0,2 g fein gepulverter Holzkohle gut verreiben, in ein schwer schmelzbares Reagenzglas füllen, mit Stopfen und gewinkeltem Gasableitungsrohr in frisch filtriertes Kalkwasser leiten. Kräftig erhitzen, bis das Gemisch aufglüht, dann Brenner wegnehmen und das Durchglühen beobachten. Vor dem Ausschalten das Rohr aus dem Kalkwasser nehmen (Rücksteigen). Nach dem Abkühlen das Produkt auf ein Blatt geben: rotbraune Kupferkörnchen, beim Reiben metallischer Glanz.</p>
+    <p><strong>Sicherheit:</strong> Schutzbrille. Kalkwasser ist ätzend (GHS05), Kupfer(II)-oxid ist gesundheitsschädlich beim Verschlucken und umweltgefährlich (GHS07, GHS09), Reste in den Behälter für Schwermetallabfälle. Die Gefährdungsbeurteilung bitte in DEGINTU anlegen beziehungsweise mit der aktuellen Fassung abgleichen. Der Transferversuch Eisen und Schwefel gehört wegen möglicher Schwefeldioxidbildung in den Abzug (Massenverhältnis etwa 7 : 4, zum Beispiel 3,5 g Eisenpulver und 2 g Schwefel).</p>
+    <p><strong>Modell:</strong> Die Lupe zeigt einzelne Teilchen für Kupfer, Sauerstoff und Kohlenstoff, damit die Neuordnung sichtbar wird. Das greift dem Atommodell von Dalton (IF3) vor. In der Sprache von IF2 genügt „Teilchen verbinden sich neu“. In Wirklichkeit bilden Kupferoxid und Kupfer Gitter, und Schwefel liegt als S<sub>8</sub>-Ring vor. Die Modellfarben sind nicht die Stofffarben. Die Sauerstoffübertragung (Oxidation, Reduktion) wird in IF4 wieder aufgegriffen, die Animation lässt sich dort als Einstieg wiederverwenden.</p>
+    <p><strong>Fehlvorstellungen:</strong> „Das Kupfer war vorher schon drin und wird nur sichtbar.“ Hier hilft der Vergleich der Eigenschaften. „Der Brenner hält die Reaktion am Laufen.“ Dagegen spricht das Weiterglühen nach dem Ausschalten. Die Knöpfe „direkt zu …“ springen kurz vor das Zünden oder zum Ergebnis.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Chemische Reaktion</dt><dd>Vorgang, bei dem aus Ausgangsstoffen neue Stoffe mit neuen Eigenschaften entstehen. Dabei wird immer Energie umgesetzt.</dd>
+      <dt>Ausgangsstoffe</dt><dd>Die Stoffe, die vor der Reaktion vorliegen und miteinander reagieren.</dd>
+      <dt>Reaktionsprodukte</dt><dd>Die neuen Stoffe, die bei der Reaktion entstehen.</dd>
+      <dt>Reaktionsschema</dt><dd>Kurzschreibweise einer Reaktion: Ausgangsstoffe → Reaktionsprodukte.</dd>
+      <dt>Kupferoxid</dt><dd>Schwarzes Pulver, eine Verbindung aus Kupfer und Sauerstoff.</dd>
+      <dt>Holzkohle</dt><dd>Schwarzer, leichter Stoff, der fast nur aus Kohlenstoff besteht.</dd>
+      <dt>Kupfer</dt><dd>Rotbraunes Metall, glänzt, leitet Wärme und elektrischen Strom.</dd>
+      <dt>Kohlenstoffdioxid</dt><dd>Farbloses Gas, das Kalkwasser trübt.</dd>
+      <dt>Kalkwasser</dt><dd>Klare Lösung, die sich mit Kohlenstoffdioxid milchig trübt. Nachweismittel für Kohlenstoffdioxid.</dd>
+      <dt>Nachweis</dt><dd>Versuch, mit dem man einen bestimmten Stoff sicher erkennt.</dd>
+      <dt>Zündtemperatur</dt><dd>Temperatur, die ein Stoffgemisch mindestens erreichen muss, damit die Reaktion startet.</dd>
+      <dt>Aktivierungsenergie</dt><dd>Energie, die man zuführen muss, damit eine Reaktion startet.</dd>
+      <dt>Exotherm</dt><dd>Eine Reaktion ist exotherm, wenn sie Energie an die Umgebung abgibt, zum Beispiel als Wärme und Licht.</dd>
+      <dt>Gasableitungsrohr</dt><dd>Gebogenes Glasrohr, durch das ein entstehendes Gas in ein anderes Gefäß geleitet wird.</dd>
+      <dt>Eisensulfid</dt><dd>Grauschwarzer, spröder Stoff, der bei der Reaktion von Eisen mit Schwefel entsteht.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="reaktion.js"></script>
+</body>
+</html>

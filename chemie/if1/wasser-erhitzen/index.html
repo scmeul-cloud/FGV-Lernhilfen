@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wasser erhitzen auf Teilchenebene · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zum Erhitzen von Eis und Wasser auf Teilchenebene mit live laufender Erwärmungskurve. Man schaltet einen Teclubrenner unter einem Becherglas an und beobachtet Schmelzen, Verdunsten, Sieden und Kondensieren an einem kalten Becherglas. Dazu ein Erklärvideo, Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:24px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+.leinwand{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;background:#0b1d31;padding:8px}
+@media(max-width:700px){.leinwand{grid-template-columns:minmax(0,1fr)}}
+.leinwand canvas{display:block;width:100%;aspect-ratio:1/1;max-height:70vh}
+#kurve{aspect-ratio:420/480}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen canvas{max-height:82vh}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+video{width:100%;max-width:900px;display:block;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);background:#0b1d31}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Wasser erhitzen</p>
+  <h1>Wasser erhitzen auf <mark>Teilchenebene</mark></h1>
+  <p>Schalte den Brenner an und beobachte, was mit den Wasserteilchen passiert. Rechts zeichnet sich dabei die Erwärmungskurve.</p>
+  <p style="font-size:15px;color:var(--muted)">Vorher ansehen: <a href="../teilchenmodell/index.html">Das Teilchenmodell</a></p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Beschreibe die Anordnung und Bewegung der Teilchen im <strong>Eis</strong> bei −20 °C. Schalte dann den Brenner an und beschreibe, was sich bis 0 °C verändert.</li>
+      <li>Beobachte die Erwärmungskurve während das Eis schmilzt. Beschreibe ihren Verlauf und erkläre ihn mit dem <strong>Teilchenmodell</strong>.</li>
+      <li>Schon vor 100 °C verlassen einzelne Teilchen das Wasser. Nenne den Fachbegriff für diesen Vorgang und erkläre, warum gerade Teilchen an der Oberfläche das Wasser verlassen.</li>
+      <li>Beschreibe, woran du in der Animation das <strong>Sieden</strong> erkennst. Vergleiche den Abstand und die Geschwindigkeit der Teilchen im flüssigen und im gasförmigen Zustand.</li>
+      <li>Halte beim Sieden das kalte Becherglas über die Öffnung. Beschreibe deine Beobachtung und erkläre sie mit dem Begriff <strong>Kondensieren</strong>.</li>
+      <li>Schalte den Brenner aus. Erkläre, warum nach dem Versuch weniger Wasser im Becherglas ist als vorher.</li>
+      <li>Skizziere die Erwärmungskurve von Wasser in dein Heft und beschrifte die Abschnitte mit den Aggregatzuständen und den beiden <strong>Haltepunkten</strong>.</li>
+    </ol>
+  </section>
+
+  <div class="film" id="film">
+    <div class="leinwand">
+      <canvas id="szene" width="480" height="480" aria-label="Becherglas mit Wasserteilchen auf einem Dreifuß über einem Teclubrenner"></canvas>
+      <canvas id="kurve" width="420" height="480" aria-label="Erwärmungskurve von Wasser"></canvas>
+    </div>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" id="brenner">Brenner anschalten</button>
+        <button type="button" id="kalt" class="sec" aria-pressed="false">Kaltes Becherglas darüber halten</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ablauf</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-tempo="0.5">Langsam</button>
+        <button type="button" class="sec" data-tempo="1">Normal</button>
+        <button type="button" class="sec" data-tempo="2">Schnell</button>
+        <button type="button" id="pause" class="sec" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschriftung" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" id="neu" class="sec">Neu starten (Eis, −20 °C)</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+    <div class="gruppe nur-lehrer" style="border-color:var(--rot)">
+      <h3 style="color:var(--rot)">Für den Beamer: direkt zu …</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-springen="schmelzen">Schmelzen</button>
+        <button type="button" class="sec" data-springen="fluessig">Flüssig, Verdunsten</button>
+        <button type="button" class="sec" data-springen="sieden">Sieden</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Was passiert mit den Teilchen?</h2>
+    <p>Alle Stoffe bestehen aus kleinsten <strong>Teilchen</strong>, die sich ständig bewegen. Je höher die <strong>Temperatur</strong>, desto schneller bewegen sie sich. Im <strong>Eis</strong> sitzen die Wasserteilchen dicht und geordnet auf festen Plätzen und schwingen nur hin und her. Das ist der <strong>feste</strong> <strong>Aggregatzustand</strong>. Erwärmt man das Eis, schwingen die Teilchen immer stärker, bis bei 0 °C die feste Ordnung aufbricht: Das Eis <strong>schmilzt</strong>. Diese Temperatur heißt <strong>Schmelztemperatur</strong>. Solange noch Eis vorhanden ist, steigt die Temperatur nicht weiter, denn die zugeführte Energie wird gebraucht, um die Ordnung der Teilchen aufzubrechen.</p>
+    <p>Im <strong>flüssigen</strong> Wasser sind die Teilchen gegeneinander verschiebbar, bleiben aber dicht beieinander. Schon unter 100 °C lösen sich einzelne, besonders schnelle Teilchen von der Oberfläche. Das Wasser <strong>verdunstet</strong>. Bei 100 °C <strong>siedet</strong> das Wasser, das ist seine <strong>Siedetemperatur</strong>. Nun bilden sich im ganzen Wasser <strong>Dampfblasen</strong>, die Teilchen lösen sich voneinander und entweichen als <strong>Wasserdampf</strong>. Im <strong>gasförmigen</strong> Zustand fliegen die Teilchen weit voneinander entfernt und schnell durch den Raum. Treffen sie auf eine kalte Fläche, geben sie Energie ab und werden wieder flüssig: Sie <strong>kondensieren</strong>.</p>
+    <p>Trägt man die Temperatur gegen die Zeit auf, erhält man die <strong>Erwärmungskurve</strong>. Steigt sie, werden die Teilchen schneller. Verläuft sie waagerecht, ändert sich der Aggregatzustand. Diese waagerechten Abschnitte nennt man <strong>Haltepunkte</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Erklärvideo</h2>
+    <video controls playsinline preload="metadata" poster="video-vorschau.jpg">
+      <source src="wasser-erhitzen.mp4" type="video/mp4">
+      Dein Browser kann dieses Video nicht abspielen.
+    </video>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Im Eis sitzen die Teilchen dicht und regelmäßig angeordnet auf festen Plätzen und schwingen nur leicht. Beim Erwärmen steigt die Temperatur, die Teilchen schwingen immer stärker, bleiben aber auf ihren Plätzen.</li>
+      <li>Bei 0 °C verläuft die Kurve waagerecht (Haltepunkt), obwohl weiter Energie zugeführt wird. Die Energie wird gebraucht, um die feste Ordnung der Teilchen aufzubrechen, nicht um die Teilchen schneller zu machen. Erst wenn alles Eis geschmolzen ist, steigt die Temperatur wieder.</li>
+      <li>Verdunsten. Die Teilchen bewegen sich unterschiedlich schnell. Besonders schnelle Teilchen an der Oberfläche haben genug Energie, um sich von den anderen Teilchen zu lösen, und werden nicht mehr von Teilchen über ihnen festgehalten.</li>
+      <li>Im ganzen Wasser bilden sich Dampfblasen, viele Teilchen verlassen das Wasser, die Temperatur bleibt bei 100 °C stehen. Im flüssigen Zustand liegen die Teilchen dicht beieinander und bewegen sich langsamer. Im gasförmigen Zustand sind sie weit voneinander entfernt und sehr schnell.</li>
+      <li>Am kalten Becherglas bilden sich Tropfen, die zurück in das Becherglas fallen. Die Gasteilchen geben am kalten Glas Energie ab, werden langsamer und lagern sich wieder aneinander: Sie kondensieren und werden flüssig.</li>
+      <li>Ein Teil der Wasserteilchen ist als Wasserdampf in die Raumluft entwichen und kommt nicht zurück. Die Masse der Teilchen bleibt erhalten, sie verteilen sich nur im Raum.</li>
+      <li>Abschnitte: fest (Temperatur steigt bis 0 °C), Haltepunkt Schmelzen bei 0 °C (fest und flüssig), flüssig (Temperatur steigt bis 100 °C), Haltepunkt Sieden bei 100 °C (flüssig und gasförmig).</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Das Modell ist bewusst vereinfacht. Die Zeitabschnitte sind so gewählt, dass die Haltepunkte gut sichtbar sind. In Wirklichkeit dauert das Verdampfen viel länger als das Schmelzen (Verdampfungswärme etwa siebenmal so groß wie die Schmelzwärme). Gasteilchen wären im Verhältnis zu ihrer Größe viel weiter voneinander entfernt, als die Szene zeigen kann. Die gestrichelte Linie ist eine gedachte Grenze, an der die Gasteilchen abprallen, damit sie im Bild bleiben.</p>
+    <p>Fehlvorstellung aufgreifen: Der sichtbare „Dampf“ über kochendem Wasser sind bereits wieder kondensierte Tröpfchen. Wasserdampf selbst ist unsichtbar. Ebenso enthalten die Dampfblasen keine Luft, sondern gasförmiges Wasser.</p>
+    <p>Die Knöpfe „direkt zu …“ springen im Zeitraffer zu einer Phase, damit man im Unterrichtsgespräch nicht warten muss. Mit „Langsam“ und „Pause“ lassen sich einzelne Vorgänge in Ruhe besprechen. Die Animation passt zu IF1 (Aggregatzustände, Teilchenmodell) und lässt sich später mit der Destillation verbinden.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Teilchenmodell</dt><dd>Modell, nach dem alle Stoffe aus kleinsten, ständig bewegten Teilchen bestehen.</dd>
+      <dt>Aggregatzustand</dt><dd>Zustandsform eines Stoffes: fest, flüssig oder gasförmig.</dd>
+      <dt>Fest</dt><dd>Die Teilchen sitzen dicht und geordnet auf festen Plätzen und schwingen nur.</dd>
+      <dt>Flüssig</dt><dd>Die Teilchen liegen dicht beieinander, sind aber gegeneinander verschiebbar.</dd>
+      <dt>Gasförmig</dt><dd>Die Teilchen sind weit voneinander entfernt und bewegen sich schnell und frei.</dd>
+      <dt>Schmelzen</dt><dd>Übergang von fest zu flüssig. Bei Wasser liegt die Schmelztemperatur bei 0 °C.</dd>
+      <dt>Verdunsten</dt><dd>Übergang von flüssig zu gasförmig unterhalb der Siedetemperatur, nur an der Oberfläche.</dd>
+      <dt>Sieden</dt><dd>Übergang von flüssig zu gasförmig im ganzen Stoff, mit Dampfblasen. Bei Wasser liegt die Siedetemperatur bei 100 °C.</dd>
+      <dt>Wasserdampf</dt><dd>Wasser im gasförmigen Zustand. Er ist unsichtbar.</dd>
+      <dt>Kondensieren</dt><dd>Übergang von gasförmig zu flüssig, zum Beispiel an einer kalten Fläche.</dd>
+      <dt>Erwärmungskurve</dt><dd>Diagramm, das zeigt, wie sich die Temperatur eines Stoffes beim Erwärmen mit der Zeit ändert.</dd>
+      <dt>Haltepunkt</dt><dd>Waagerechter Abschnitt der Erwärmungskurve. Hier ändert sich der Aggregatzustand, die Temperatur bleibt gleich.</dd>
+      <dt>Teclubrenner</dt><dd>Gasbrenner, bei dem die Luftzufuhr mit einer Rändelscheibe eingestellt wird.</dd>
+      <dt>Drahtnetz, Dreifuß</dt><dd>Gestell und Netz, auf dem ein Becherglas über dem Brenner steht. Das Netz verteilt die Wärme.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="wasser.js"></script>
+</body>
+</html>

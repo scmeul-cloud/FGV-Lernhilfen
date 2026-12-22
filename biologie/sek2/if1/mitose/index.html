@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mitose · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Mitose für die Einführungsphase Biologie: Quetschpräparat der Wurzelspitze der Küchenzwiebel mit Karminessigsäure, Bau der Chromosomen mit Chromatid und Zentromer, Phasen der Mitose bei tierischer Zelle und Pflanzenzelle als Animation, Phasen im Präparat bestimmen und Mitoseindex berechnen. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+<style>.tabelle td{text-align:center}.tabelle th{text-align:center}.tabelle tr>th:first-child{text-align:left}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Mitose</p>
+  <h1>Die <mark>Mitose</mark></h1>
+  <p>Stellt man eine Küchenzwiebel auf ein Glas Wasser, wachsen ihre Wurzeln innerhalb weniger Tage mehrere Zentimeter. Dafür braucht die Pflanze ständig neue Zellen. Was geschieht in der Wurzelspitze, damit jede neue Zelle die vollständige Erbinformation erhält?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Beschreibe in eigenen Worten, wie ein Quetschpräparat der Wurzelspitze hergestellt wird. Gib bei jedem Schritt an, wozu er dient.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Betrachte das Präparat bei 400-facher Vergrößerung oder dein eigenes Präparat. Zeichne zwei Zellen, die sich deutlich unterscheiden, und beschreibe den Unterschied.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Zeichne ein Zwei-Chromatid-Chromosom und beschrifte Chromatiden, Zentromer, kurzen und langen Arm.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Erkläre, warum sich die Chromosomen vor der Teilung verdichten müssen.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Zeichne Prophase, Metaphase, Anaphase und Telophase und schreibe zu jeder Phase zwei Sätze.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Vergleiche die Teilung einer tierischen Zelle mit der einer Pflanzenzelle. Nenne zwei Unterschiede und eine Begründung für die unterschiedliche Zytokinese.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Bestimme die Phasen aller 30 Zellen und berechne den Mitoseindex.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Nimm an, der Zellzyklus dieser Zellen dauert 20 Stunden. Schätze ab, wie lange Interphase und Prophase dauern. Nenne eine Voraussetzung, die dafür erfüllt sein muss.</li>
+      <li><span class="niveau">●●●</span> Das Gift der Herbstzeitlosen, <strong>Colchicin</strong>, verhindert den Aufbau der Spindelfasern. Stelle eine begründete Vermutung auf, welche Phasen man in einem damit behandelten Präparat häufig findet und welche fehlen.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Präparat herstellen</button>
+    <button type="button" class="sec" data-teil="2">2 · Bau der Chromosomen</button>
+    <button type="button" class="sec" data-teil="3">3 · Phasen der Mitose</button>
+    <button type="button" class="sec" data-teil="4">4 · Phasen wiederfinden</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Von der Zwiebel zum Quetschpräparat</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Fünf Schritte vom Abschneiden der Wurzelspitze über das Färben mit Karminessigsäure und das Quetschen bis zum Blick durch das Mikroskop."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="12" step="0.02" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Teilungen findet man dort, wo ein Organismus wächst. Bei Pflanzen ist das zum Beispiel das <strong>Bildungsgewebe</strong> (Meristem) direkt hinter der Wurzelspitze. Man schneidet die äußersten 3 bis 5 Millimeter einer jungen Zwiebelwurzel ab und legt sie in <strong>Karminessigsäure</strong>.</p>
+    <p>Die Karminessigsäure erfüllt mehrere Aufgaben. Die Essigsäure tötet die Zellen ab, sodass jede in ihrer Phase stehen bleibt. Diesen Vorgang nennt man <strong>Fixierung</strong>. Außerdem lockert sie den Zusammenhalt der Zellen. Der Farbstoff <strong>Karmin</strong> lagert sich vor allem an die Chromosomen an und färbt sie dunkelrot. Vorsichtiges Erwärmen beschleunigt alle diese Schritte.</p>
+    <p>Eine Wurzelspitze besteht aus vielen Zellschichten und ist zu dick zum Mikroskopieren. Deshalb drückt man sie unter dem Deckglas platt. Im <strong>Quetschpräparat</strong> liegen die Zellen nebeneinander in einer einzigen Schicht.</p>
+    <p>Bei schwacher Vergrößerung erkennt man nur ein Muster aus kleinen Kästchen mit dunklen Punkten, den Zellkernen. Erst bei 400-facher Vergrößerung wird sichtbar, dass nicht alle Zellen gleich aussehen. Bei den meisten ist der Zellkern rund. In einigen erkennt man statt des Zellkerns einzelne Fäden, Streifen oder zwei getrennte Gruppen.</p>
+    <p><strong>Sicherheit:</strong> Karminessigsäure ist stark ätzend. Trage Schutzbrille und Schutzhandschuhe, arbeite unter dem Abzug und lass die Flüssigkeit nicht sieden.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Vom Faden zur Transportform</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Ein Chromatinfaden im Zellkern wird verdoppelt, verdichtet sich zum Zwei-Chromatid-Chromosom und trennt sich in zwei Ein-Chromatid-Chromosomen."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="10" step="0.02" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Ein <strong>Chromosom</strong> besteht aus DNA und Proteinen. Die DNA ist um kugelförmige Proteine gewickelt, die <strong>Histone</strong>. Diese Verbindung heißt <strong>Chromatin</strong>. Zwischen den Teilungen ist das Chromatin locker, damit die Zelle die Erbinformation ablesen kann. Die Fäden sind so dünn, dass man sie im Lichtmikroskop nicht einzeln erkennt.</p>
+    <p>Vor der Teilung wurde die DNA in der S-Phase verdoppelt. Zu Beginn der Mitose verdichten sich die Fäden sehr stark. Jetzt sieht man ein <strong>Zwei-Chromatid-Chromosom</strong>: zwei genetisch gleiche <strong>Schwesterchromatiden</strong>, die am <strong>Zentromer</strong> zusammenhängen. Das Zentromer teilt jedes Chromatid in einen kurzen und einen langen Arm.</p>
+    <p>Werden die Schwesterchromatiden getrennt, zählt jedes als eigenes Chromosom. Es ist dann ein <strong>Ein-Chromatid-Chromosom</strong>. In jedem Chromatid steckt genau ein DNA-Doppelstrang.</p>
+    <p>Die DNA einer menschlichen Zelle ist insgesamt etwa zwei Meter lang, der Zellkern misst aber nur wenige Tausendstel Millimeter. Als lockere Fäden würden sich die Chromosomen bei der Verteilung verheddern und zerreißen. In der kompakten <strong>Transportform</strong> lassen sie sich sicher bewegen.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Eine Zelle teilt ihren Zellkern</h2>
+    <div class="knoepfe" role="group" aria-label="Zellart wählen">
+      <button type="button" class="sec" data-zellart="tier">Tierische Zelle</button>
+      <button type="button" class="sec" data-zellart="pflanze">Pflanzenzelle (Zwiebel)</button>
+    </div>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Mitose einer Modellzelle mit vier Chromosomen von der Interphase über Prophase, Metaphase, Anaphase und Telophase bis zur Zytokinese."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="10" step="0.02" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Die <strong>Mitose</strong> ist die Teilung des Zellkerns. Sie läuft ohne Unterbrechung ab. Zur Beschreibung gliedert man sie in vier Phasen.</p>
+    <p>In der <strong>Prophase</strong> verdichten sich die Chromosomen und werden sichtbar. Zwischen den Zellpolen entsteht der <strong>Spindelapparat</strong> aus feinen Proteinfasern. Die Kernhülle zerfällt. In der <strong>Metaphase</strong> haben Spindelfasern von beiden Polen aus jedes Chromosom am Zentromer gebunden. Alle Chromosomen liegen in der Mitte zwischen den Polen, in der <strong>Äquatorialebene</strong>.</p>
+    <p>In der <strong>Anaphase</strong> lösen sich die Schwesterchromatiden voneinander. Die Spindelfasern verkürzen sich und ziehen sie zu entgegengesetzten Polen. Die Arme hängen dabei nach hinten. In der <strong>Telophase</strong> bildet sich um jede Gruppe eine neue Kernhülle, und die Chromosomen lockern sich wieder auf. Es gibt nun zwei Zellkerne mit genau gleicher Erbinformation.</p>
+    <p>Meist beginnt noch während der Telophase die <strong>Zytokinese</strong>, die Teilung des Zellplasmas. Eine tierische Zelle schnürt sich von außen nach innen durch. Eine Pflanzenzelle ist von einer festen Zellwand umgeben und kann sich nicht einschnüren. Bei ihr sammeln sich in der Mitte Bläschen, die zu einer <strong>Zellplatte</strong> verschmelzen. Sie wächst von innen nach außen und wird zur neuen Zellwand.</p>
+    <p>Durch die Mitose entstehen aus einer Zelle zwei genetisch gleiche Tochterzellen. So wachsen Lebewesen, und so ersetzen sie abgestorbene Zellen. Welche Vorgänge zwischen zwei Teilungen ablaufen, zeigt die Seite <a href="../zellzyklus/index.html">Zellzyklus</a>.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Finde die Phasen im Präparat</h2>
+    <p>Tippe eine Zelle an, betrachte sie rechts in der Vergrößerung und wähle die passende Phase.</p>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" style="cursor:pointer;touch-action:manipulation" aria-label="Gezeichneter Ausschnitt eines Quetschpräparats mit 30 rot gefärbten Zellen in verschiedenen Phasen. Rechts die markierte Zelle vergrößert und die Zählung."></canvas></div>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe" role="group" aria-label="Phase zuordnen">
+      <button type="button" data-phase="I">Interphase</button>
+      <button type="button" data-phase="P">Prophase</button>
+      <button type="button" data-phase="M">Metaphase</button>
+      <button type="button" data-phase="A">Anaphase</button>
+      <button type="button" data-phase="T">Telophase</button>
+    </div>
+    <div class="knoepfe">
+      <button type="button" class="sec" id="neu4">Neu beginnen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+      <span class="nur-lehrer"><button type="button" class="sec" id="aufloesen">Alle Zellen auflösen</button></span>
+    </div>
+    <div class="tabelle"><table>
+      <tr><th>Phase</th><th>Interphase</th><th>Prophase</th><th>Metaphase</th><th>Anaphase</th><th>Telophase</th><th>Summe</th></tr>
+      <tr><th>Zahl der Zellen</th><td id="nI">0</td><td id="nP">0</td><td id="nM">0</td><td id="nA">0</td><td id="nT">0</td><td id="nS">0</td></tr>
+    </table></div>
+    <p>In einem Präparat sieht man keine Bewegung. Die Zellen wurden beim Färben abgetötet und zeigen jeweils die Phase, in der sie sich gerade befanden. Aus vielen Momentaufnahmen lässt sich trotzdem der Ablauf der Mitose erschließen.</p>
+    <p>Auch über die Dauer der Phasen verrät das Präparat etwas: Je länger eine Phase dauert, desto mehr Zellen findet man in ihr. Der <strong>Mitoseindex</strong> gibt an, welcher Anteil der Zellen sich gerade in der Mitose befindet:</p>
+    <p class="formel">Mitoseindex = Zellen in der Mitose : alle gezählten Zellen · 100 %</p>
+    <p>In schnell wachsendem Gewebe ist der Mitoseindex hoch, in ausgewachsenem Gewebe nahezu null. In der Medizin nutzt man ihn, um zu beurteilen, wie schnell ein Tumor wächst.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>1. Abschneiden der Wurzelspitze: Hier liegt das Bildungsgewebe mit vielen sich teilenden Zellen. 2. Erwärmen in Karminessigsäure: fixiert die Zellen, lockert das Gewebe und färbt die Chromosomen. 3. Übertragen auf den Objektträger mit Tropfen und Deckglas: Das Objekt liegt in Flüssigkeit, Luftblasen werden vermieden. 4. Quetschen mit Filterpapier: Die Zellen werden zu einer Schicht verteilt, überschüssige Flüssigkeit wird aufgesaugt. 5. Mikroskopieren mit steigender Vergrößerung: Erst ein Überblick, dann einzelne Zellen.</li>
+      <li>Individuelle Zeichnungen. Beispiel: Die erste Zelle hat einen runden, gleichmäßig gefärbten Zellkern. In der zweiten Zelle fehlt der runde Zellkern, stattdessen liegen dunkle, fadenförmige Strukturen als Streifen in der Zellmitte.</li>
+      <li>Zeichnung mit zwei nebeneinanderliegenden Chromatiden, die an der Einschnürung (Zentromer) verbunden sind. Der Abschnitt vom Zentromer zum näheren Ende ist der kurze Arm, der andere der lange Arm.</li>
+      <li>Lockere Chromatinfäden sind sehr lang und dünn. Bei der Verteilung würden sie sich verheddern und reißen, Erbinformation ginge verloren oder würde falsch verteilt. Verdichtete Chromosomen sind kurz, stabil und können von den Spindelfasern als Ganzes bewegt werden.</li>
+      <li>Prophase: Die Chromosomen verdichten sich und werden sichtbar. Der Spindelapparat entsteht, die Kernhülle zerfällt. Metaphase: Alle Zwei-Chromatid-Chromosomen liegen in der Äquatorialebene. Spindelfasern beider Pole sind am Zentromer angeheftet. Anaphase: Die Schwesterchromatiden trennen sich. Sie werden zu entgegengesetzten Polen gezogen. Telophase: Um beide Gruppen bilden sich neue Kernhüllen. Die Chromosomen lockern sich auf, der Spindelapparat wird abgebaut.</li>
+      <li>Unterschied 1: Die tierische Zelle schnürt sich von außen nach innen ein, in der Pflanzenzelle wächst eine Zellplatte von innen nach außen. Unterschied 2: Bei der tierischen Zelle gehen die Spindelfasern von Centrosomen aus, bei der Zwiebelzelle fehlen sie. Begründung: Die feste Zellwand lässt keine Einschnürung zu, außerdem muss zwischen den Tochterzellen eine neue Zellwand entstehen.</li>
+      <li>Interphase 20, Prophase 4, Metaphase 2, Anaphase 2, Telophase 2, zusammen 30 Zellen. In der Mitose befinden sich 4 + 2 + 2 + 2 = 10 Zellen. Mitoseindex = 10 : 30 · 100 % ≈ 33 %.</li>
+      <li>Interphase: 20 : 30 · 20 h ≈ 13,3 Stunden. Prophase: 4 : 30 · 20 h ≈ 2,7 Stunden. Voraussetzung: Die Zellen teilen sich unabhängig voneinander und befinden sich zufällig verteilt in allen Phasen, außerdem nehmen alle Zellen am Zellzyklus teil. 30 Zellen sind für eine zuverlässige Schätzung zu wenig, und dieser Ausschnitt enthält besonders viele Teilungen. Die tatsächliche Dauer der Mitose ist kürzer.</li>
+      <li>Die Chromosomen verdichten sich, und die Kernhülle zerfällt. Ohne Spindelfasern können sich die Chromosomen aber nicht in der Äquatorialebene anordnen und nicht getrennt werden. Der Kontrollpunkt in der Mitose hält den Zyklus an. Man findet deshalb viele Zellen mit verdichteten Zwei-Chromatid-Chromosomen, die ungeordnet in der Zelle liegen (Zustand zwischen Prophase und Metaphase). Anaphase und Telophase fehlen. Diesen Effekt nutzt man, um Chromosomen für ein Karyogramm zu gewinnen.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltliche Schwerpunkte Mitose, Zytokinese, Mikroskopie. Der vorgesehene Weg ist: Präparat herstellen und offene Fragen sammeln (Teil 1), Bau der Chromosomen (Teil 2), Phasen (Teil 3), dann zurück zum Präparat (Teil 4).</p>
+    <p><strong>Sicherheit:</strong> Karminessigsäure enthält je nach Ansatz etwa 45 bis 50 % Essigsäure und verursacht schwere Verätzungen der Haut und schwere Augenschäden (H314, Signalwort Gefahr). Schutzbrille, geeignete Schutzhandschuhe und Abzug sind nötig. Maßgeblich sind das Etikett des verwendeten Produkts und die eigene Gefährdungsbeurteilung, die vor dem Versuch erstellt werden muss.</p>
+    <p><strong>Tipps zum Versuch:</strong> Zwiebeln aus dem Supermarkt sind manchmal mit keimhemmenden Stoffen behandelt, Steckzwiebeln treiben zuverlässiger aus. Die Wurzeln brauchen einige Tage und sollten 1 bis 3 cm lang sein. Morgens geschnittene Spitzen enthalten oft mehr Teilungen. Beim Quetschen kein seitlicher Druck, sonst bricht das Deckglas. Verdunstete Flüssigkeit vom Rand her ersetzen. Ein Fertigpräparat als Reserve ist sinnvoll, weil nicht jedes Präparat Teilungsstadien zeigt.</p>
+    <p><strong>Zum Präparat auf dieser Seite:</strong> Es ist gezeichnet. Der Ausschnitt in Teil 4 enthält mit 33 % absichtlich mehr Teilungen als ein echtes Präparat, damit jede Phase vorkommt. Im echten Präparat der Zwiebelwurzel liegt der Mitoseindex deutlich niedriger, oft bei etwa 5 bis 15 %. Die Küchenzwiebel hat 2n = 16 Chromosomen. Im Lehrermodus löst der Knopf unter der Animation alle Zellen auf.</p>
+    <p><strong>Vereinfachungen:</strong> Die Modellzelle hat 2n = 4 Chromosomen, die wirkliche Zwiebelzelle 16. Die Prometaphase ist der Prophase zugeordnet. Mitochondrien sind nur angedeutet, weitere Organellen fehlen. In Teil 2 ist die Verdichtung schematisch, die genaue Faltung oberhalb der Nukleosomen wird noch erforscht. In Teil 1 sind Größenverhältnisse nicht maßstäblich.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Anaphase</dt><dd>Phase der Mitose, in der die Schwesterchromatiden zu den Polen wandern.</dd>
+      <dt>Äquatorialebene</dt><dd>Ebene in der Mitte zwischen den Zellpolen, in der sich die Chromosomen in der Metaphase anordnen.</dd>
+      <dt>Bildungsgewebe</dt><dd>Gewebe aus teilungsfähigen Pflanzenzellen, auch Meristem genannt.</dd>
+      <dt>Centrosom</dt><dd>Struktur in tierischen Zellen, von der die Spindelfasern ausgehen.</dd>
+      <dt>Chromatid</dt><dd>Längshälfte eines verdoppelten Chromosoms. Es enthält einen DNA-Doppelstrang.</dd>
+      <dt>Chromatin</dt><dd>DNA zusammen mit ihren Proteinen, in der Interphase locker verteilt.</dd>
+      <dt>Chromosom</dt><dd>Träger der Erbinformation aus DNA und Proteinen.</dd>
+      <dt>Fixierung</dt><dd>Abtöten und Haltbarmachen von Zellen, sodass ihr Zustand erhalten bleibt.</dd>
+      <dt>Histone</dt><dd>Proteine, um die die DNA gewickelt ist.</dd>
+      <dt>Karminessigsäure</dt><dd>Lösung des roten Farbstoffs Karmin in Essigsäure zum Fixieren und Färben von Chromosomen.</dd>
+      <dt>Metaphase</dt><dd>Phase der Mitose, in der alle Chromosomen in der Äquatorialebene liegen.</dd>
+      <dt>Mitoseindex</dt><dd>Anteil der Zellen in der Mitose an allen gezählten Zellen.</dd>
+      <dt>Prophase</dt><dd>Erste Phase der Mitose. Die Chromosomen verdichten sich, der Spindelapparat entsteht, die Kernhülle zerfällt.</dd>
+      <dt>Quetschpräparat</dt><dd>Mikroskopisches Präparat, bei dem weiches Gewebe zu einer dünnen Schicht zerdrückt wird.</dd>
+      <dt>Schwesterchromatiden</dt><dd>Die beiden genetisch gleichen Chromatiden eines Chromosoms.</dd>
+      <dt>Spindelapparat</dt><dd>Proteinfasern, die die Chromosomen bei der Teilung bewegen.</dd>
+      <dt>Telophase</dt><dd>Letzte Phase der Mitose, in der zwei neue Zellkerne entstehen.</dd>
+      <dt>Transportform</dt><dd>Stark verdichtete Form der Chromosomen während der Teilung.</dd>
+      <dt>Zellplatte</dt><dd>Anlage der neuen Zellwand bei der Teilung von Pflanzenzellen.</dd>
+      <dt>Zentromer</dt><dd>Einschnürung, an der die Schwesterchromatiden verbunden sind und die Spindelfasern ansetzen.</dd>
+      <dt>Zytokinese</dt><dd>Teilung des Zellplasmas.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../zellteilung.js"></script>
+<script src="mitose.js"></script>
+</body>
+</html>

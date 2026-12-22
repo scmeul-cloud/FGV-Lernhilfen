@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sicher experimentieren · Interaktive Übungen</title>
+<meta name="claude:search" content="Sicherheitsbelehrung für den Chemieunterricht: Fehlersuchbild mit acht Verstößen gegen die Laborregeln, interaktiver Raumplan des Chemieraums mit Not-Aus, Augendusche, Notdusche, Feuerlöscher, Löschdecke und Fluchtweg, Zuordnungsspiel zu den neun GHS-Gefahrenpiktogrammen. Mit Aufgaben, Glossar, Lehrerlösungen und druckbarer Belehrungsliste.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.reiter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.reiter button{background:var(--bg2);color:var(--ink)}
+.reiter button[aria-selected=true]{background:var(--chem);color:#fff}
+.foto{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:18px 0}
+.foto::before,.foto::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.foto::before{left:-26px;transform:rotate(-35deg)}
+.foto::after{right:-26px;transform:rotate(35deg)}
+.foto svg{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.foto:fullscreen{border:0;outline:0;box-shadow:none;display:flex;align-items:center;background:#0b2038}
+.foto:fullscreen::before,.foto:fullscreen::after{display:none}
+.foto:fullscreen svg{max-height:100vh}
+#fb-svg{cursor:crosshair}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px;margin:14px 0}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.meldung{border-radius:var(--radius);padding:12px 16px;border:2px solid var(--line);background:light-dark(#fff8c4,#33301a);min-height:3.2em;box-shadow:3px 3px 0 var(--line)}
+.meldung strong{font-family:var(--hand);font-size:20px;margin-right:.3em}
+.meldung.warn{border-color:var(--warn);background:light-dark(#fdecea,#3a1614)}
+.meldung.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#10301b)}
+.zaehler{font-family:var(--hand);font-size:21px;font-weight:700;color:var(--chem)}
+#fb-liste li,#fb-loesung li{margin:6px 0}
+.kringel{animation:kringel .4s ease-out}
+@keyframes kringel{from{stroke-width:14;opacity:0}to{stroke-width:5;opacity:1}}
+.tipp{fill:rgba(255,228,92,.18);stroke:#ffe45c;stroke-width:4;stroke-dasharray:10 8}
+.flackern{animation:flack .18s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flack{from{transform:scaleY(1)}to{transform:scaleY(1.07)}}
+.dampf{animation:dampf 2s infinite ease-in-out}
+@keyframes dampf{50%{opacity:.35;transform:translateY(-4px)}}
+.hotspot{cursor:pointer}
+.hotspot:focus{outline:none}
+.hotspot:focus-visible rect:first-child,.hotspot.aktiv rect:first-child{stroke:#ffe45c;stroke-width:5}
+.hotspot.gefunden rect:first-child{stroke:#3fcf7f;stroke-width:5}
+/* Piktogramme */
+.ghs-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin:14px 0}
+.ghs-feld{flex-direction:column;background:var(--bg2);color:var(--ink);padding:10px 8px;min-height:190px;justify-content:flex-start;gap:4px;font-weight:400}
+.ghs-feld svg,.ghs-feld .ghs-bild{width:96px;height:96px}
+.ghs-bild{display:block;width:96px;height:96px}
+.ghs-nr{font-size:13px;color:var(--muted);font-weight:700}
+.ghs-ziel{font-size:14px;line-height:1.3;color:var(--ok);font-weight:600;min-height:2.6em}
+.ghs-feld.fertig{border-color:var(--ok);box-shadow:3px 3px 0 var(--ok)}
+.ghs-karten{display:flex;flex-wrap:wrap;gap:8px;padding:12px;background:var(--bg2);border:2px dashed var(--line);border-radius:var(--radius);min-height:60px}
+.karte{background:#fffbe6;color:#1f2a24;font-size:15px;padding:6px 12px;min-height:40px;box-shadow:2px 2px 0 var(--line);font-weight:400}
+.karte strong{font-weight:600}
+.karte.gewaehlt{background:var(--gelb);outline:3px solid var(--chem)}
+.wackeln{animation:wackeln .35s}
+@keyframes wackeln{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+table.uebersicht{border-collapse:collapse;width:100%;background:var(--bg2);border:2px solid var(--line);font-size:16px}
+table.uebersicht th,table.uebersicht td{border:1px solid var(--karo);padding:6px 10px;text-align:left;vertical-align:middle}
+table.uebersicht th{font-family:var(--hand);font-size:19px;color:var(--chem)}
+table.uebersicht td.mini svg{width:52px;height:52px;display:block}
+.tabelle{overflow-x:auto}
+.regeln{columns:2 320px;column-gap:28px;padding-left:1.4em}
+.regeln li{break-inside:avoid;margin-bottom:8px}
+.belehrung table{border-collapse:collapse;width:100%;font-size:16px}
+.belehrung td,.belehrung th{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.belehrung .linie{height:34px}
+@media print{
+  body{background:#fff}
+  body::before,header,footer,.reiter,.knoepfe,.foto{display:none!important}
+  body.druck-belehrung main>*:not(#belehrung){display:none!important}
+  body.druck-belehrung #belehrung{display:block!important;box-shadow:none;border:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../index.html"><img src="../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../index.html">Start</a> › <a href="../index.html">Chemie</a> › Sicher experimentieren</p>
+  <h1>Sicher <mark>experimentieren</mark></h1>
+  <p>Bevor du im Chemieraum deinen ersten Versuch machst, musst du wissen, wie man sicher arbeitet. Finde im Bild die Fehler, erkunde den Chemieraum und lerne die Gefahrenzeichen kennen.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Finde im Bild „Fehler finden“ alle acht Fehler. Schreibe zu jedem Fehler die Regel auf, die verletzt wird.</li>
+      <li>Begründe, warum man im Chemieraum nicht essen und trinken darf.</li>
+      <li>Beschreibe, wie man richtig an einem Stoff riecht, und erkläre, warum man es so macht.</li>
+      <li>Spiele das Suchspiel im Raumplan. Zeichne danach einen Plan eures echten Chemieraums und trage alle Sicherheitseinrichtungen ein.</li>
+      <li>Deine Mitschülerin bekommt beim Versuch Spritzer ins Auge. Beschreibe, was du tust und was sie tun muss.</li>
+      <li>Ordne die neun Gefahrenpiktogramme ihren Bedeutungen zu. Nenne zu drei Piktogrammen einen Stoff aus dem Alltag.</li>
+      <li>Auf einer Flasche Brennspiritus siehst du eine Flamme in einer roten Raute und das Wort „Gefahr“. Erkläre, was das Etikett dir sagt und was du beim Umgang beachtest.</li>
+    </ol>
+  </section>
+
+  <div class="reiter" role="tablist" aria-label="Teil wählen">
+    <button type="button" role="tab" id="tab-fehler" aria-selected="true">Fehler finden</button>
+    <button type="button" role="tab" id="tab-raum" aria-selected="false">Der Chemieraum</button>
+    <button type="button" role="tab" id="tab-ghs" aria-selected="false">Gefahrenzeichen</button>
+  </div>
+
+  <!-- 1. Fehlersuchbild -->
+  <section id="teil-fehler">
+    <p><a class="btn" href="labor-3d.html">Neu: Fehlersuchbild in 3D ausprobieren (Probe)</a></p>
+    <div id="fb-meldung" class="meldung" aria-live="polite"></div>
+    <div class="foto" id="fb-foto">
+      <svg id="fb-svg" viewBox="0 0 960 540" role="img" aria-label="Laborszene mit vier Schülerinnen und Schülern an einem Labortisch. Im Bild sind acht Fehler versteckt."></svg>
+    </div>
+    <div class="knoepfe">
+      <span class="zaehler" id="fb-zaehler"></span>
+      <button type="button" class="sec" id="fb-tipp">Tipp</button>
+      <button type="button" class="sec" id="fb-neu">Neu starten</button>
+      <button type="button" class="sec" data-vollbild="#fb-foto">Vollbild</button>
+    </div>
+    <div class="gruppe">
+      <h3>Gefundene Fehler und die passenden Regeln</h3>
+      <ol id="fb-liste"></ol>
+    </div>
+    <div class="box lehrer nur-lehrer">
+      <h3>Lösung: alle 8 Fehler</h3>
+      <ol id="fb-loesung"></ol>
+      <p>Positiv im Bild und gut für das Gespräch: Die anderen drei tragen eine Schutzbrille, die Brenner stehen auf feuerfesten Unterlagen, das Mädchen rechts hat die Haare zusammengebunden.</p>
+    </div>
+  </section>
+
+  <!-- 2. Chemieraum -->
+  <section id="teil-raum" hidden>
+    <div class="knoepfe" style="margin-bottom:12px">
+      <button type="button" class="sec" id="raum-erkunden" aria-pressed="true">Erkunden</button>
+      <button type="button" class="sec" id="raum-suchen" aria-pressed="false">Suchspiel</button>
+    </div>
+    <div id="raum-info" class="meldung" aria-live="polite"></div>
+    <div class="foto" id="raum-foto">
+      <svg id="raum-svg" viewBox="0 0 960 620" role="img" aria-label="Raumplan eines Chemieraums von oben mit Sicherheitseinrichtungen"></svg>
+    </div>
+    <div class="knoepfe"><button type="button" class="sec" data-vollbild="#raum-foto">Vollbild</button></div>
+    <div class="box lehrer nur-lehrer">
+      <h3>Hinweis</h3>
+      <p>Der Raumplan ist ein Musterraum. Besprechen Sie mit der Klasse, wo die Einrichtungen in Ihrem Fachraum tatsächlich hängen. Eine gute Hausaufgabe ist ein eigener Raumplan des echten Chemieraums mit allen Sicherheitseinrichtungen.</p>
+    </div>
+  </section>
+
+  <!-- 3. Gefahrenpiktogramme -->
+  <section id="teil-ghs" hidden>
+    <div id="ghs-meldung" class="meldung" aria-live="polite"></div>
+    <div class="ghs-raster" id="ghs-raster"></div>
+    <h3>Bedeutungen</h3>
+    <div class="ghs-karten" id="ghs-karten"></div>
+    <div class="knoepfe" style="margin-top:12px"><button type="button" class="sec" id="ghs-neu">Neu mischen</button></div>
+    <div class="box lehrer nur-lehrer">
+      <h3>Lösung: Übersicht der Gefahrenpiktogramme</h3>
+      <div class="tabelle"><table class="uebersicht">
+        <thead><tr><th>Bild</th><th>Name</th><th>Bedeutung</th><th>Beispiele</th></tr></thead>
+        <tbody id="ghs-tabelle"></tbody>
+      </table></div>
+      <p style="margin-top:10px">Die Piktogramme sind hier vereinfacht nachgezeichnet. Die Beispiele sind Auswahlbeispiele: Viele Stoffe tragen mehrere Piktogramme, etwa Benzin (GHS02, GHS07, GHS08, GHS09). Für die konkrete Gefährdungsbeurteilung gilt das Sicherheitsdatenblatt bzw. die Stoffdatenbank (z. B. D-GISS, GESTIS).</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sicher arbeiten im Chemieraum</h2>
+    <p>Im Chemieraum arbeitest du mit Feuer, mit Glas und mit Stoffen, die gefährlich sein können. Damit niemand verletzt wird, gelten hier besondere <strong>Laborregeln</strong>. Die wichtigste Regel lautet: Experimentiert wird nur, wenn die Lehrkraft es erlaubt, und nur so, wie es in der <strong>Versuchsanleitung</strong> steht. Lies die Anleitung deshalb vor dem Versuch vollständig durch. Bei jedem Versuch trägst du eine <strong>Schutzbrille</strong>, und zwar vom Aufbau bis zum Aufräumen. Lange Haare werden zusammengebunden, Schals und weite Ärmel gehören nicht in die Nähe der Flamme. Taschen und Jacken bleiben außerhalb des Arbeitsbereichs, damit die Gänge und der <strong>Fluchtweg</strong> frei sind. Im Chemieraum wird weder gegessen noch getrunken, denn Reste von Chemikalien könnten über die Hände in den Mund gelangen.</p>
+    <p>Mit Chemikalien geht man vorsichtig um. Man nimmt nur so wenig, wie in der Anleitung steht. Man berührt sie nicht mit den Fingern und probiert sie nie. An einem Stoff riecht man nicht direkt über der Öffnung, sondern man <strong>fächelt</strong> sich den Geruch mit der Hand zu. Jedes Gefäß muss beschriftet sein, und Chemikalien kommen nie in Getränkeflaschen. Erhitzt du eine Flüssigkeit im <strong>Reagenzglas</strong>, zeigt die Öffnung zur Wand und nie auf eine Person. Ein brennender <strong>Gasbrenner</strong> wird nie allein gelassen. Reste von Chemikalien gehören nicht in den Ausguss, sondern in die <strong>Entsorgungsbehälter</strong>.</p>
+    <p>Gefährliche Stoffe erkennst du an den <strong>Gefahrenpiktogrammen</strong>. Das sind weiße Rauten mit rotem Rand und einem schwarzen Bild. Weltweit gelten dieselben neun Zeichen, man nennt das System <strong>GHS</strong>. Auf dem Etikett steht außerdem ein <strong>Signalwort</strong>: „Gefahr“ warnt vor einer großen Gefahr, „Achtung“ vor einer geringeren. Kurze Sätze auf dem Etikett beschreiben die Gefahr (<strong>H-Sätze</strong>) und sagen, wie man sich schützt (<strong>P-Sätze</strong>).</p>
+    <p>Trotz aller Vorsicht kann etwas passieren. Dann gilt: Ruhe bewahren und sofort die Lehrkraft informieren, auch bei kleinen Verletzungen. Gelangt ein Stoff ins Auge, spült man das Auge sofort mindestens zehn Minuten mit der <strong>Augendusche</strong>. Brennende Kleidung löscht man mit der <strong>Notdusche</strong>. Kleine Brände auf dem Tisch erstickt man mit der <strong>Löschdecke</strong>, größere bekämpft die Lehrkraft mit dem <strong>Feuerlöscher</strong>. Mit dem <strong>Not-Aus-Schalter</strong> lassen sich Gas und Strom im ganzen Raum auf einmal abschalten.</p>
+
+    <h3>Die Laborregeln auf einen Blick</h3>
+    <ol class="regeln">
+      <li>Experimentiere nur mit Erlaubnis der Lehrkraft und genau nach Anleitung.</li>
+      <li>Lies die Versuchsanleitung vor dem Versuch vollständig durch.</li>
+      <li>Trage beim Experimentieren immer die Schutzbrille.</li>
+      <li>Binde lange Haare zusammen. Lege Schals ab.</li>
+      <li>Taschen und Jacken gehören nicht an den Arbeitsplatz und nicht in den Gang.</li>
+      <li>Im Chemieraum wird nicht gegessen und nicht getrunken.</li>
+      <li>Fasse Chemikalien nicht an und probiere sie nie. Gerüche fächelst du dir zu.</li>
+      <li>Beschrifte jedes Gefäß. Chemikalien kommen nie in Getränkeflaschen.</li>
+      <li>Richte die Öffnung eines Reagenzglases nie auf Personen.</li>
+      <li>Lass einen brennenden Gasbrenner nie unbeaufsichtigt.</li>
+      <li>Entsorge Reste nur so, wie es die Lehrkraft sagt.</li>
+      <li>Melde jeden Unfall und jede Verletzung sofort der Lehrkraft.</li>
+      <li>Räume nach dem Versuch auf und wasche dir die Hände.</li>
+    </ol>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Offene lange Haare über der Flamme (Haare zusammenbinden). Keine Schutzbrille (immer Schutzbrille tragen). Reagenzglasöffnung zeigt auf den Nachbarn (Öffnung zur Wand). Essen am Labortisch (nicht essen und trinken). Chemikalie in einer Getränkeflasche ohne Etikett (Gefäße beschriften, keine Lebensmittelgefäße). Brenner brennt unbeaufsichtigt (nie allein lassen). Schultasche im Gang (Gänge und Fluchtwege frei halten). Direkt am Kolben riechen (zufächeln).</li>
+      <li>An Händen, Tisch und Geräten können Reste von Chemikalien haften. Beim Essen oder Trinken gelangen sie in den Mund. Außerdem könnten Lebensmittel selbst verunreinigt werden.</li>
+      <li>Man hält das Gefäß mit etwas Abstand vor sich und fächelt sich mit der Hand vorsichtig etwas Luft über der Öffnung zur Nase. So atmet man nur eine kleine Menge ein. Manche Gase reizen die Atemwege oder sind giftig.</li>
+      <li>Individuelle Lösung. Im Plan sollten mindestens Not-Aus, Augendusche, Notdusche, Feuerlöscher, Löschdecke, Erste-Hilfe-Kasten, Fluchtweg und Abzug eingetragen sein.</li>
+      <li>Sofort die Lehrkraft rufen. Die Mitschülerin spült das Auge sofort an der Augendusche mindestens zehn Minuten lang und hält dabei das Auge mit den Fingern offen. Ich helfe ihr zur Augendusche. Danach muss ein Arzt das Auge untersuchen.</li>
+      <li>Siehe Tabelle beim Spiel „Gefahrenzeichen“. Beispiele aus dem Alltag: Flamme bei Brennspiritus oder Feuerzeuggas, Ätzwirkung bei Rohrreiniger oder Entkalker, Ausrufezeichen bei manchen Reinigern, Gasflasche bei der Sprudlerflasche (Kohlenstoffdioxid).</li>
+      <li>Die Flamme (GHS02) zeigt: Brennspiritus ist leicht entzündbar. Das Signalwort „Gefahr“ bedeutet eine große Gefahr. Brennspiritus darf nie in die Nähe einer offenen Flamme kommen. Die Flasche wird nach dem Gebrauch sofort verschlossen, nur kleine Mengen werden verwendet.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer belehrung" id="belehrung">
+    <h2>Belehrungsliste zum Ausdrucken</h2>
+    <p>Sicherheitsbelehrung im Fach Chemie, Klasse ______ , Datum ____________ , Lehrkraft ______________________</p>
+    <p>Folgende Punkte wurden besprochen:</p>
+    <ul>
+      <li>Laborregeln (siehe Liste oben, alle 13 Punkte)</li>
+      <li>Schutzbrille: Ausgabe, Tragepflicht, Reinigung</li>
+      <li>Umgang mit dem Gasbrenner und dem Gashahn (Brenner-Führerschein)</li>
+      <li>Lage und Benutzung von Not-Aus, Augendusche, Notdusche, Löschdecke, Feuerlöscher, Erste-Hilfe-Kasten</li>
+      <li>Fluchtweg und Sammelplatz, Verhalten bei Alarm</li>
+      <li>Gefahrenpiktogramme und Signalwörter</li>
+      <li>Entsorgung von Chemikalienresten</li>
+      <li>Meldepflicht bei Unfällen und Verletzungen</li>
+    </ul>
+    <p>Mit meiner Unterschrift bestätige ich, dass ich an der Sicherheitsbelehrung teilgenommen habe und die Regeln einhalten werde.</p>
+    <table>
+      <thead><tr><th style="width:8%">Nr.</th><th>Name</th><th style="width:40%">Unterschrift</th></tr></thead>
+      <tbody>
+        <tr class="linie"><td>1</td><td></td><td></td></tr><tr class="linie"><td>2</td><td></td><td></td></tr><tr class="linie"><td>3</td><td></td><td></td></tr><tr class="linie"><td>4</td><td></td><td></td></tr><tr class="linie"><td>5</td><td></td><td></td></tr><tr class="linie"><td>6</td><td></td><td></td></tr><tr class="linie"><td>7</td><td></td><td></td></tr><tr class="linie"><td>8</td><td></td><td></td></tr><tr class="linie"><td>9</td><td></td><td></td></tr><tr class="linie"><td>10</td><td></td><td></td></tr><tr class="linie"><td>11</td><td></td><td></td></tr><tr class="linie"><td>12</td><td></td><td></td></tr><tr class="linie"><td>13</td><td></td><td></td></tr><tr class="linie"><td>14</td><td></td><td></td></tr><tr class="linie"><td>15</td><td></td><td></td></tr>
+        <tr class="linie"><td>16</td><td></td><td></td></tr><tr class="linie"><td>17</td><td></td><td></td></tr><tr class="linie"><td>18</td><td></td><td></td></tr><tr class="linie"><td>19</td><td></td><td></td></tr><tr class="linie"><td>20</td><td></td><td></td></tr><tr class="linie"><td>21</td><td></td><td></td></tr><tr class="linie"><td>22</td><td></td><td></td></tr><tr class="linie"><td>23</td><td></td><td></td></tr><tr class="linie"><td>24</td><td></td><td></td></tr><tr class="linie"><td>25</td><td></td><td></td></tr><tr class="linie"><td>26</td><td></td><td></td></tr><tr class="linie"><td>27</td><td></td><td></td></tr><tr class="linie"><td>28</td><td></td><td></td></tr><tr class="linie"><td>29</td><td></td><td></td></tr><tr class="linie"><td>30</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="knoepfe" style="margin-top:14px"><button type="button" id="drucken">Belehrungsliste drucken</button></div>
+    <p style="margin-top:12px;font-size:15px">Hinweis: Die Sicherheitsbelehrung ist nach der RiSU (Richtlinie zur Sicherheit im Unterricht) zu Beginn jedes Schulhalbjahres durchzuführen und zu dokumentieren. Passen Sie die Liste an die Regeln und die Ausstattung Ihrer Schule an.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Laborregeln</dt><dd>Verhaltensregeln für den Chemieraum, die Unfälle verhindern sollen.</dd>
+      <dt>Versuchsanleitung</dt><dd>Beschreibung, welche Geräte und Stoffe man braucht und wie der Versuch Schritt für Schritt abläuft.</dd>
+      <dt>Schutzbrille</dt><dd>Brille aus Kunststoff, die die Augen vor Spritzern und Splittern schützt.</dd>
+      <dt>Fächeln</dt><dd>Mit der Hand vorsichtig Luft von einem Gefäß zur Nase bewegen, um einen Geruch wahrzunehmen.</dd>
+      <dt>Reagenzglas</dt><dd>Dünnes Glasröhrchen, in dem man kleine Stoffmengen mischt oder erhitzt.</dd>
+      <dt>Gasbrenner</dt><dd>Gerät, in dem Erdgas mit Luft verbrannt wird, um Stoffe zu erhitzen.</dd>
+      <dt>Entsorgungsbehälter</dt><dd>Beschriftete Sammelgefäße für Chemikalienreste, die nicht in den Ausguss dürfen.</dd>
+      <dt>Gefahrenpiktogramm</dt><dd>Weiße Raute mit rotem Rand und schwarzem Bild, die vor einer bestimmten Gefahr eines Stoffes warnt.</dd>
+      <dt>GHS</dt><dd>Abkürzung für „Global harmonisiertes System“: weltweit einheitliche Kennzeichnung gefährlicher Stoffe.</dd>
+      <dt>Signalwort</dt><dd>„Gefahr“ (große Gefahr) oder „Achtung“ (geringere Gefahr) auf dem Etikett.</dd>
+      <dt>H-Sätze, P-Sätze</dt><dd>Kurze Sätze auf dem Etikett: H-Sätze nennen die Gefahr, P-Sätze sagen, wie man sich schützt.</dd>
+      <dt>Augendusche</dt><dd>Wasserbrause am Waschbecken, mit der man ein Auge sofort ausspült.</dd>
+      <dt>Notdusche</dt><dd>Große Dusche im Chemieraum, mit der man brennende Kleidung löscht oder Chemikalien vom Körper spült.</dd>
+      <dt>Löschdecke</dt><dd>Feuerfeste Decke, mit der man kleine Brände erstickt.</dd>
+      <dt>Feuerlöscher</dt><dd>Gerät zum Löschen größerer Brände.</dd>
+      <dt>Not-Aus-Schalter</dt><dd>Roter Pilzknopf auf gelbem Grund, der Gas und Strom im Raum sofort abschaltet.</dd>
+      <dt>Abzug</dt><dd>Abgeschlossener Arbeitsplatz mit Lüfter, der giftige Gase nach draußen absaugt.</dd>
+      <dt>Fluchtweg</dt><dd>Gekennzeichneter Weg aus dem Raum, der immer frei bleiben muss.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+<script src="sicherheit.js"></script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+GHS-Piktogramme GHS01 bis GHS09 nach dem Global Harmonisierten System der Vereinten Nationen (UNECE).
+Die Grafiken sind gemeinfrei (Public Domain, wie auf Wikimedia Commons ausgewiesen) und stammen aus dem npm-Paket @ghs-hazard-pictograms/assets.

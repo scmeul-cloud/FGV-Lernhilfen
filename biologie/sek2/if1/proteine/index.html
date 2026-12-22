@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proteine: vom Baustein zum Hämoglobin · Interaktive Übungen</title>
+<meta name="claude:search" content="Animation in sechs Stufen zum Aufbau der Proteine für Biologie in der Einführungsphase: Aminosäuren mit Amino- und Carboxygruppe, Peptidbindung durch Kondensation, Primärstruktur am Anfang der β-Kette des Hämoglobins, Sekundärstruktur mit α-Helix und β-Faltblatt, Tertiärstruktur mit Bindungsarten und Häm-Gruppe, Quartärstruktur aus vier Untereinheiten. Mit Aufgaben, Merksätzen, Glossar und Lösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<style>
+.buehne{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--bio);margin:6px 0 12px}
+.buehne:fullscreen{border:0;outline:0;display:flex;align-items:center}
+#szene{display:block;width:100%;height:auto}
+.steuer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.steuer button{background:var(--bg2);color:var(--ink)}
+.steuer button#spielen{background:var(--bio);color:#fff}
+.steuer input[type=range]{flex:1 1 220px;height:44px;accent-color:var(--bio)}
+.erklaerung{background:var(--bg2);border:2px solid var(--bio);border-radius:var(--radius);padding:14px 18px;margin-bottom:var(--k);min-height:8em}
+.erklaerung strong:first-child{display:block;font-family:var(--hand);font-size:22px;color:var(--bio)}
+.legende-as{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-bottom:18px}
+.legende-as i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.35)}
+.box.merksatz{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.box.merksatz h2{margin-top:0;color:var(--ok)}
+.box.merksatz ul{margin:0}
+.box.auftrag{box-shadow:4px 4px 0 var(--bio)}
+body .umschalter{border-color:var(--bio)}
+body .umschalter-titel{color:var(--bio)}
+body .umschalter>button:is([aria-selected=true]){background:var(--bio);border-color:var(--bio)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Proteine</p>
+  <h1>Proteine: vom Baustein zum <mark>Hämoglobin</mark></h1>
+  <p class="vorzeile" style="color:var(--bio)">Inhaltsfeld 1 · Zellbiologie · Einführungsphase</p>
+
+  <section class="box auftrag">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Zeichne die allgemeine Strukturformel einer <strong>Aminosäure</strong> und beschrifte <strong>Aminogruppe</strong>, <strong>Carboxygruppe</strong>, Cα-Atom und <strong>Rest</strong>.</li>
+      <li>Formuliere die Reaktionsgleichung für die Bildung eines Dipeptids aus Glycin und Alanin mit Strukturformeln. Markiere die <strong>Peptidbindung</strong> und benenne den Reaktionstyp.</li>
+      <li>Erkläre, warum die Primärstruktur für die Funktion eines Proteins entscheidend ist. Nutze das Beispiel der Sichelzellanämie (Position 6 der β-Kette).</li>
+      <li>Vergleiche <strong>α-Helix</strong> und <strong>β-Faltblatt</strong> in einer Tabelle (Form, beteiligte Atomgruppen, Art der Bindung).</li>
+      <li>Ordne die vier Bindungsarten der <strong>Tertiärstruktur</strong> nach ihrer Stärke und gib jeweils an, welche Reste beteiligt sind.</li>
+      <li>Begründe, warum unpolare Aminosäuren meist im Inneren eines gefalteten Proteins liegen und polare an seiner Oberfläche.</li>
+      <li>Beschreibe den Aufbau des Hämoglobins auf allen vier Strukturebenen.</li>
+      <li>Beim Kochen eines Eis wird das Eiweiß fest. Erkläre mithilfe der Strukturebenen, was dabei mit den Proteinen passiert und welche Ebene erhalten bleibt.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="tablist" aria-label="Strukturebene">
+    <button type="button" role="tab" data-stufe="0" aria-selected="true">Aminosäuren</button>
+    <button type="button" role="tab" data-stufe="1" aria-selected="false">Peptidbindung</button>
+    <button type="button" role="tab" data-stufe="2" aria-selected="false">Primärstruktur</button>
+    <button type="button" role="tab" data-stufe="3" aria-selected="false">Sekundärstruktur</button>
+    <button type="button" role="tab" data-stufe="4" aria-selected="false">Tertiärstruktur</button>
+    <button type="button" role="tab" data-stufe="5" aria-selected="false">Quartärstruktur</button>
+  </div>
+
+  <div class="buehne" id="buehne"><svg id="szene" viewBox="0 0 1000 520" role="img" aria-label="Animation zum Aufbau eines Proteins von der Aminosäure bis zum Hämoglobin"></svg></div>
+  <div class="steuer">
+    <button type="button" id="zurueck">◀ Zurück</button>
+    <button type="button" id="spielen">Abspielen</button>
+    <button type="button" id="weiter">Weiter ▶</button>
+    <button type="button" id="alles">Alles abspielen</button>
+    <input type="range" id="regler" min="0" max="1000" value="0" aria-label="Fortschritt der Stufe">
+    <button type="button" data-vollbild="#buehne">Vollbild</button>
+  </div>
+  <div class="legende-as"><span><i style="background:#f2c94c"></i>unpolarer Rest</span><span><i style="background:#6fcf97"></i>polarer Rest</span><span><i style="background:#eb5757"></i>saurer Rest</span><span><i style="background:#56ccf2"></i>basischer Rest</span><span><i style="background:#c0392b"></i>Häm-Gruppe</span></div>
+  <div class="erklaerung" id="erklaerung" aria-live="polite"></div>
+
+  <section>
+    <h2>Der Aufbau der Proteine</h2>
+    <p><strong>Proteine</strong> (Eiweiße) erfüllen in der Zelle sehr viele Aufgaben: Als <strong>Enzyme</strong> beschleunigen sie Reaktionen, als Transportproteine wie das <strong>Hämoglobin</strong> befördern sie Stoffe, andere geben der Zelle Halt. Alle Proteine sind aus nur 20 verschiedenen <strong>Aminosäuren</strong> aufgebaut. Jede Aminosäure besitzt am zentralen <strong>Cα-Atom</strong> eine <strong>Aminogruppe</strong>, eine <strong>Carboxygruppe</strong>, ein Wasserstoffatom und einen <strong>Rest</strong>. Nach den Eigenschaften ihrer Reste unterscheidet man unpolare, polare, saure und basische Aminosäuren.</p>
+    <p>Am <strong>Ribosom</strong> werden die Aminosäuren in der Reihenfolge verknüpft, die die <strong>mRNA</strong> vorgibt. Dabei reagiert die Carboxygruppe einer Aminosäure mit der Aminogruppe der nächsten unter Abspaltung von Wasser. Diese Reaktion heißt <strong>Kondensation</strong>, die entstehende Bindung <strong>Peptidbindung</strong>. Die Reihenfolge der Aminosäuren ist die <strong>Primärstruktur</strong>. Kurze Ketten heißen Peptide, lange Ketten Polypeptide oder Proteine.</p>
+    <p>Abschnitte der Kette falten sich zu regelmäßigen Formen, der <strong>Sekundärstruktur</strong>. Bei der <strong>α-Helix</strong> windet sich die Kette wie eine Schraube, beim <strong>β-Faltblatt</strong> liegen gestreckte Abschnitte nebeneinander. Beide werden durch <strong>Wasserstoffbrücken</strong> zwischen den C=O- und N–H-Gruppen des Rückgrats zusammengehalten. Die gesamte räumliche Faltung einer Kette ist die <strong>Tertiärstruktur</strong>. Sie entsteht durch Wechselwirkungen zwischen den Resten: <strong>hydrophobe Wechselwirkungen</strong>, Wasserstoffbrücken, <strong>Ionenbindungen</strong> und <strong>Disulfidbrücken</strong>. Unpolare Reste sammeln sich dabei im Inneren, polare und geladene liegen außen im Kontakt mit dem Wasser. Bei der Faltung helfen <strong>Chaperone</strong>. Lagern sich mehrere Ketten zusammen, spricht man von der <strong>Quartärstruktur</strong>.</p>
+    <p>Das <strong>Hämoglobin</strong> der roten Blutkörperchen zeigt alle vier Ebenen: Es besteht aus zwei α-Ketten mit je 141 und zwei β-Ketten mit je 146 Aminosäuren. Jede Kette faltet sich aus acht α-Helices zu einer Tasche, in der eine <strong>Häm-Gruppe</strong> mit einem Eisen-Ion (Fe<sup>2+</sup>) sitzt. Jedes Häm kann ein Sauerstoffmolekül binden, ein Hämoglobin also bis zu vier.</p>
+  </section>
+
+  <section class="box merksatz">
+    <h2>Merksätze</h2>
+    <ul>
+      <li>Proteine sind Ketten aus Aminosäuren, die über <strong>Peptidbindungen</strong> verknüpft sind. Die Peptidbindung entsteht durch <strong>Kondensation</strong>.</li>
+      <li><strong>Primärstruktur:</strong> Reihenfolge der Aminosäuren. <strong>Sekundärstruktur:</strong> α-Helix und β-Faltblatt durch Wasserstoffbrücken im Rückgrat. <strong>Tertiärstruktur:</strong> räumliche Faltung einer Kette durch Wechselwirkungen der Reste. <strong>Quartärstruktur:</strong> Zusammenschluss mehrerer Ketten.</li>
+      <li>Die Raumstruktur bestimmt die Funktion eines Proteins, und die Raumstruktur ergibt sich aus der Primärstruktur.</li>
+    </ul>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Zentrales Cα-Atom mit vier Bindungspartnern: Aminogruppe –NH<sub>2</sub>, Carboxygruppe –COOH, Wasserstoffatom –H und Rest –R. (In wässriger Lösung bei pH 7 liegen die Gruppen als –NH<sub>3</sub><sup>+</sup> und –COO<sup>−</sup> vor.)</li>
+      <li>H<sub>2</sub>N–CH<sub>2</sub>–COOH + H<sub>2</sub>N–CH(CH<sub>3</sub>)–COOH → H<sub>2</sub>N–CH<sub>2</sub>–CO–NH–CH(CH<sub>3</sub>)–COOH + H<sub>2</sub>O. Die Peptidbindung ist die Gruppe –CO–NH– zwischen den beiden Bausteinen. Reaktionstyp: Kondensation.</li>
+      <li>Die Reihenfolge der Aminosäuren legt fest, welche Reste an welcher Stelle sitzen, und damit, wie sich die Kette faltet. Bei der Sichelzellanämie ist an Position 6 der β-Kette die saure, polare Glutaminsäure durch das unpolare Valin ersetzt. Dadurch entsteht an der Oberfläche eine unpolare Stelle, über die sich sauerstoffarme Hämoglobinmoleküle zu langen Fasern zusammenlagern. Die roten Blutkörperchen verformen sich sichelförmig und verstopfen Kapillaren.</li>
+      <li>α-Helix: schraubenförmig, 3,6 Aminosäuren pro Windung, Wasserstoffbrücken innerhalb eines Abschnitts zwischen der C=O-Gruppe von Aminosäure n und der N–H-Gruppe von Aminosäure n + 4, Reste zeigen nach außen. β-Faltblatt: gestreckte Abschnitte liegen nebeneinander (parallel oder antiparallel), Wasserstoffbrücken zwischen C=O- und N–H-Gruppen benachbarter Stränge, Reste zeigen abwechselnd nach oben und unten. Gemeinsam: Wasserstoffbrücken nur zwischen Atomen des Rückgrats.</li>
+      <li>Von stark nach schwach: Disulfidbrücke (kovalente Bindung zwischen zwei Cysteinen), Ionenbindung (zwischen sauren und basischen Resten), Wasserstoffbrücke (zwischen polaren Resten), hydrophobe Wechselwirkungen (zwischen unpolaren Resten; einzeln schwach, durch ihre große Zahl aber sehr wichtig für die Faltung).</li>
+      <li>Proteine liegen in der wässrigen Umgebung der Zelle. Polare und geladene Reste können mit Wassermolekülen Wasserstoffbrücken bzw. Ion-Dipol-Wechselwirkungen eingehen, sie liegen deshalb günstig außen. Unpolare Reste können das nicht. Sie lagern sich im Inneren zusammen, wo sie vom Wasser abgeschirmt sind (hydrophober Effekt).</li>
+      <li>Primärstruktur: α-Kette mit 141, β-Kette mit 146 Aminosäuren in festgelegter Reihenfolge. Sekundärstruktur: überwiegend α-Helices (etwa 75 %), kein β-Faltblatt. Tertiärstruktur: Jede Kette faltet sich aus acht Helices (A bis H) zu einer Globinfaltung mit einer Tasche für die Häm-Gruppe. Quartärstruktur: zwei α- und zwei β-Untereinheiten (α<sub>2</sub>β<sub>2</sub>), zusammengehalten durch nicht-kovalente Wechselwirkungen. Jedes der vier Häm bindet ein O<sub>2</sub>.</li>
+      <li>Durch die Hitze bewegen sich die Moleküle so stark, dass die schwachen Wechselwirkungen (Wasserstoffbrücken, Ionenbindungen, hydrophobe Wechselwirkungen) aufbrechen. Quartär-, Tertiär- und Sekundärstruktur gehen verloren, die Ketten entfalten sich und verklumpen miteinander. Das Protein ist <strong>denaturiert</strong>. Die Primärstruktur bleibt erhalten, weil die Peptidbindungen kovalent und stabil sind.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Die Animation ist ein Modell. Die Sequenz in Stufe 3 ist der tatsächliche Anfang der β-Kette des menschlichen Hämoglobins A (ohne das Start-Methionin, das nach der Translation abgespalten wird). Die Lage der acht Helices in Stufe 5 ist zweidimensional vereinfacht.</p>
+    <p>Die Peptidbindung wird am Ribosom geknüpft. Die katalytische Aktivität (Peptidyltransferase) geht dabei von der rRNA aus, das Ribosom ist also ein <strong>Ribozym</strong> und kein Protein-Enzym im engeren Sinn. Chaperone sind Faltungshelfer ohne katalytische Funktion im eigentlichen Sinn, die Protein-Disulfid-Isomerase ist dagegen ein Enzym, das Disulfidbrücken knüpft und umlagert. Hämoglobin selbst besitzt keine Disulfidbrücken. Sie sind in Stufe 5 als allgemeine Bindungsart gezeigt.</p>
+    <p>Übergang zu den nächsten Themen: Die Denaturierung (Aufgabe 8) bereitet die Temperaturabhängigkeit der Enzymaktivität vor, die Quartärstruktur des Hämoglobins kann später bei der kooperativen Sauerstoffbindung und beim Fließgleichgewicht in Zellen aufgegriffen werden.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Protein</dt><dd>Großes Molekül aus einer oder mehreren Ketten von Aminosäuren.</dd>
+      <dt>Aminosäure</dt><dd>Baustein der Proteine mit Aminogruppe, Carboxygruppe, Wasserstoffatom und Rest am zentralen Cα-Atom.</dd>
+      <dt>Aminogruppe</dt><dd>Funktionelle Gruppe –NH<sub>2</sub>.</dd>
+      <dt>Carboxygruppe</dt><dd>Funktionelle Gruppe –COOH.</dd>
+      <dt>Rest (Seitenkette)</dt><dd>Teil der Aminosäure, in dem sich die 20 Aminosäuren unterscheiden. Er bestimmt ihre Eigenschaften.</dd>
+      <dt>Kondensation</dt><dd>Reaktion, bei der zwei Moleküle unter Abspaltung von Wasser verknüpft werden.</dd>
+      <dt>Peptidbindung</dt><dd>Bindung –CO–NH– zwischen der Carboxygruppe einer und der Aminogruppe der nächsten Aminosäure.</dd>
+      <dt>N-Terminus, C-Terminus</dt><dd>Anfang der Kette mit freier Aminogruppe und Ende mit freier Carboxygruppe.</dd>
+      <dt>Ribosom</dt><dd>Zellbestandteil, an dem die Aminosäuren nach der Bauanleitung der mRNA verknüpft werden.</dd>
+      <dt>Primärstruktur</dt><dd>Reihenfolge der Aminosäuren in der Kette.</dd>
+      <dt>Sekundärstruktur</dt><dd>Regelmäßige Faltung von Kettenabschnitten durch Wasserstoffbrücken im Rückgrat.</dd>
+      <dt>α-Helix</dt><dd>Schraubenförmige Sekundärstruktur mit 3,6 Aminosäuren pro Windung.</dd>
+      <dt>β-Faltblatt</dt><dd>Sekundärstruktur aus nebeneinanderliegenden, gestreckten Kettenabschnitten.</dd>
+      <dt>Tertiärstruktur</dt><dd>Räumliche Gesamtform einer Kette, stabilisiert durch Wechselwirkungen der Reste.</dd>
+      <dt>Quartärstruktur</dt><dd>Zusammenschluss mehrerer Ketten (Untereinheiten) zu einem Protein.</dd>
+      <dt>Wasserstoffbrücke</dt><dd>Anziehung zwischen einem positiv polarisierten H-Atom und einem freien Elektronenpaar eines O- oder N-Atoms.</dd>
+      <dt>Hydrophobe Wechselwirkung</dt><dd>Zusammenlagerung unpolarer Reste im Inneren des Proteins, weg vom Wasser.</dd>
+      <dt>Ionenbindung</dt><dd>Anziehung zwischen negativ geladenen (sauren) und positiv geladenen (basischen) Resten.</dd>
+      <dt>Disulfidbrücke</dt><dd>Kovalente Bindung –S–S– zwischen den Resten zweier Cysteine.</dd>
+      <dt>Chaperon</dt><dd>Hilfsprotein, das die richtige Faltung neuer Proteinketten unterstützt.</dd>
+      <dt>Hämoglobin</dt><dd>Roter Blutfarbstoff aus vier Untereinheiten, der Sauerstoff transportiert.</dd>
+      <dt>Häm-Gruppe</dt><dd>Ringförmiges Molekül mit einem Eisen-Ion, das Sauerstoff bindet.</dd>
+      <dt>Denaturierung</dt><dd>Zerstörung der Raumstruktur eines Proteins, zum Beispiel durch Hitze. Die Primärstruktur bleibt erhalten.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="proteine.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meiose · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Meiose für die Einführungsphase Biologie: Reduktionsteilung und Äquationsteilung als Animation, homologe Chromosomen, Crossing-over, Rekombination durch zufällige Anordnung, Vergleich von Mitose und Meiose mit DNA-Menge. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+<style>.zeit{grid-template-columns:auto minmax(0,1fr) 7em}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Meiose</p>
+  <h1>Die <mark>Meiose</mark></h1>
+  <p>Jeder Mensch hat 46 Chromosomen in seinen Körperzellen, die Eltern ebenso. Bei der Befruchtung verschmelzen zwei Zellen. Warum hat ein Kind trotzdem nicht 92 Chromosomen? Und warum gleichen sich Geschwister nicht vollständig?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Lege eine Tabelle zu den Phasen der Meiose an. Notiere jeweils, was mit den Chromosomen geschieht.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Gib für die Ausgangszelle, für die Zellen nach Meiose I und nach Meiose II an: Zahl der Chromosomen, Chromatiden je Chromosom und DNA-Menge.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre die Begriffe <strong>Reduktionsteilung</strong> und <strong>Äquationsteilung</strong>.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Zeichne beide Anordnungen der Metaphase I und die Kombinationen, die daraus entstehen.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Berechne die Zahl der möglichen Kombinationen für 3 und für 23 Chromosomenpaare. Das Crossing-over bleibt dabei unberücksichtigt.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Vergleiche Mitose und Meiose in einer Tabelle: Ort, Zahl der Teilungen, Zahl der Tochterzellen, Chromosomensatz, Erbinformation, Bedeutung.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Begründe, welcher Teil der Meiose einer Mitose ähnelt und worin trotzdem ein Unterschied besteht.</li>
+      <li><span class="niveau">●●●</span> Blattläuse vermehren sich im Sommer ungeschlechtlich und im Herbst geschlechtlich. Beurteile Vorteile beider Fortpflanzungsarten und gehe dabei auf Mitose, Meiose und Rekombination ein. Hinweis: Bei der ungeschlechtlichen Vermehrung gleicht die Erbinformation der Nachkommen weitgehend der des Muttertiers.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Ablauf der Meiose</button>
+    <button type="button" class="sec" data-teil="2">2 · Rekombination</button>
+    <button type="button" class="sec" data-teil="3">3 · Mitose und Meiose im Vergleich</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Zwei Teilungen, vier Zellen</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Meiose einer Modellzelle mit zwei Chromosomenpaaren. In der ersten Teilung werden homologe Chromosomen getrennt, in der zweiten die Schwesterchromatiden. Es entstehen vier Zellen."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="14" step="0.02" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Körperzellen enthalten von jedem Chromosom zwei Exemplare, eines von der Mutter und eines vom Vater. Solche Paare heißen <strong>homologe Chromosomen</strong>. Sie tragen die gleichen Gene in der gleichen Reihenfolge, die Varianten dieser Gene können sich aber unterscheiden. Zellen mit zwei Chromosomensätzen nennt man <strong>diploid</strong> (2n). Beim Menschen ist 2n = 46.</p>
+    <p>Eizellen und Spermienzellen sind <strong>Keimzellen</strong>. Sie besitzen nur einen Chromosomensatz und sind <strong>haploid</strong> (n = 23). Bei der Befruchtung entsteht daraus wieder eine diploide Zelle. Die Teilung, bei der der Chromosomensatz halbiert wird, heißt <strong>Meiose</strong>. Sie findet beim Menschen nur in den Eierstöcken und Hoden statt.</p>
+    <p>Vor der Meiose wird die DNA einmal verdoppelt. In der <strong>Prophase I</strong> verdichten sich die Chromosomen, und homologe Chromosomen legen sich eng aneinander. Nicht-Schwesterchromatiden können sich überkreuzen und Stücke austauschen, das <strong>Crossing-over</strong>. In der <strong>Metaphase I</strong> liegen die Paare in der Äquatorialebene. In der <strong>Anaphase I</strong> werden die homologen Chromosomen voneinander getrennt. Weil sich dabei der Chromosomensatz halbiert, heißt die Meiose I <strong>Reduktionsteilung</strong>.</p>
+    <p>Danach folgt ohne weitere Verdopplung der DNA die Meiose II. Sie läuft ähnlich ab wie eine Mitose: Die Chromosomen ordnen sich einzeln in der Äquatorialebene an, und die Schwesterchromatiden werden getrennt. Die Zahl der Chromosomen je Zelle bleibt gleich, deshalb spricht man von der <strong>Äquationsteilung</strong>. Am Ende liegen vier haploide Zellen vor. Beim Mann reifen alle vier zu Spermienzellen, bei der Frau entstehen eine große Eizelle und kleine <strong>Polkörperchen</strong>, die zugrunde gehen.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Der Zufall mischt mit</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Zwei Anordnungen der Chromosomenpaare in der Metaphase I führen zu vier verschiedenen Kombinationen in den Keimzellen."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="10" step="0.02" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Wie sich die Chromosomenpaare in der Metaphase I anordnen, ist zufällig. Ob das mütterliche Chromosom eines Paares links oder rechts liegt, hängt nicht davon ab, wie die anderen Paare liegen. Schon bei zwei Paaren gibt es zwei Anordnungen und damit vier verschiedene Kombinationen in den Keimzellen.</p>
+    <p class="formel">Zahl der Kombinationen = 2ⁿ</p>
+    <p>Dabei ist n die Zahl der Chromosomenpaare. Diese Neukombination der Erbinformation heißt <strong>Rekombination</strong>. Zur Zufallsverteilung der Chromosomen kommt das <strong>Crossing-over</strong> hinzu, das auch innerhalb eines Chromosoms mütterliche und väterliche Abschnitte neu zusammenstellt. In dieser Animation ist es weggelassen, damit die Verteilung leichter zu erkennen ist.</p>
+    <p>Mehr dazu findest du auf der Seite „Rekombination und Karyogramm“ in der <a href="../../../sek2.html">Übersicht</a>.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Was ist gleich, was ist anders?</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Links läuft eine Mitose ab, rechts gleichzeitig eine Meiose. Darunter zeigt je ein Diagramm die DNA-Menge je Zellkern."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="12" step="0.02" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Mitose und Meiose beginnen gleich: Die DNA wurde verdoppelt, jedes Chromosom besteht aus zwei Chromatiden. Der entscheidende Unterschied zeigt sich in der ersten Metaphase. In der <strong>Mitose</strong> ordnen sich alle Chromosomen unabhängig voneinander an, und ihre Schwesterchromatiden werden getrennt. In der <strong>Meiose I</strong> liegen homologe Chromosomen als Paare vor, und die ganzen Chromosomen werden getrennt.</p>
+    <p>Die Mitose liefert zwei genetisch gleiche diploide Zellen. Sie dient dem Wachstum, dem Ersatz von Zellen und der ungeschlechtlichen Vermehrung. Die Meiose liefert vier genetisch verschiedene haploide Zellen. Sie sorgt dafür, dass die Zahl der Chromosomen von Generation zu Generation gleich bleibt und dass Nachkommen unterschiedlich sind. Den Ablauf der Mitose findest du auf der Seite <a href="../mitose/index.html">Mitose</a>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Prophase I: Verdichtung, Paarung der homologen Chromosomen, Crossing-over. Metaphase I: Chromosomenpaare liegen in der Äquatorialebene. Anaphase I: Homologe Chromosomen wandern zu entgegengesetzten Polen. Telophase I: Zwei haploide Zellen mit Zwei-Chromatid-Chromosomen entstehen. Prophase II: Ein neuer Spindelapparat entsteht. Metaphase II: Die Chromosomen liegen einzeln in der Äquatorialebene. Anaphase II: Die Schwesterchromatiden werden getrennt. Telophase II: Vier haploide Zellen mit Ein-Chromatid-Chromosomen entstehen.</li>
+      <li>Ausgangszelle nach der Replikation: 4 Chromosomen, je 2 Chromatiden, 4C. Nach Meiose I: 2 Chromosomen je Zelle, je 2 Chromatiden, 2C. Nach Meiose II: 2 Chromosomen je Zelle, je 1 Chromatid, 1C. Beim Menschen entsprechend 46, 23 und 23 Chromosomen.</li>
+      <li>In der Reduktionsteilung (Meiose I) werden homologe Chromosomen getrennt. Der Chromosomensatz wird dabei von 2n auf n verringert (reduziert). In der Äquationsteilung (Meiose II) werden Schwesterchromatiden getrennt. Der Chromosomensatz bleibt haploid, die Zahl der Chromosomen je Zelle ändert sich nicht, nur die DNA-Menge halbiert sich.</li>
+      <li>Anordnung A: beide roten Chromosomen auf einer Seite, beide blauen auf der anderen. Es entstehen die Kombinationen lang rot und kurz rot sowie lang blau und kurz blau. Anordnung B: lang rot und kurz blau auf einer Seite, lang blau und kurz rot auf der anderen. Es entstehen genau diese beiden Kombinationen.</li>
+      <li>3 Paare: 2³ = 8 Kombinationen. 23 Paare: 2²³ = 8 388 608, also etwa 8,4 Millionen Kombinationen für die Keimzellen eines einzigen Menschen.</li>
+      <li>Ort: Mitose in Körperzellen, Meiose in Eierstöcken und Hoden. Zahl der Teilungen: eine, zwei. Zahl der Tochterzellen: zwei, vier. Chromosomensatz: bleibt erhalten (2n bleibt 2n), wird halbiert (aus 2n wird n). Erbinformation: gleich, verschieden. Bedeutung: Wachstum, Zellersatz und ungeschlechtliche Vermehrung, Bildung von Keimzellen und Rekombination.</li>
+      <li>Die Meiose II ähnelt der Mitose, denn in beiden Fällen ordnen sich Zwei-Chromatid-Chromosomen einzeln an und die Schwesterchromatiden werden getrennt. Unterschied: Die Zellen der Meiose II sind haploid, vorher hat keine Replikation stattgefunden, und die Schwesterchromatiden sind nach einem Crossing-over nicht mehr vollständig gleich.</li>
+      <li>Die ungeschlechtliche Vermehrung kommt ohne Partner und ohne Rekombination aus. Die Nachkommen sind genetisch nahezu gleich. Bei günstigen und gleichbleibenden Bedingungen, etwa viel Nahrung im Sommer, entstehen sehr schnell viele gut angepasste Tiere. Bei der geschlechtlichen Fortpflanzung entstehen Keimzellen durch Meiose. Zufällige Verteilung, Crossing-over und Befruchtung führen zu genetisch verschiedenen Nachkommen. Ändern sich die Bedingungen oder treten Krankheiten auf, überleben eher einige von ihnen. Der Wechsel verbindet beide Vorteile. Die Beurteilung soll beide Seiten gewichten.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltliche Schwerpunkte Meiose und Rekombination. Zufällige Verteilung und Crossing-over werden hier eingeführt und auf der Seite zu Rekombination und Karyogramm vertieft.</p>
+    <p><strong>Darstellung:</strong> Modellzelle mit 2n = 4. Rot steht für die Chromosomen von der Mutter, blau für die vom Vater. Homologe Chromosomen haben die gleiche Länge und die gleiche Lage des Zentromers. Das Crossing-over ist nur beim langen Paar und nur einmal gezeigt. Tatsächlich findet in der Regel bei jedem Paar mindestens ein Crossing-over statt, beim Menschen insgesamt meist einige Dutzend je Meiose.</p>
+    <p><strong>Vereinfachungen:</strong> Die Unterphasen der Prophase I sind zusammengefasst. In der Telophase I werden keine Kernhüllen gezeigt, je nach Art können sie sich kurzzeitig bilden. Centrosomen sind wie in tierischen Zellen gezeichnet, in menschlichen Eizellen fehlen sie. Die ungleiche Teilung bei der Eizellbildung und die Haltephasen (Prophase I und Metaphase II) erwähnt der Text nur knapp oder gar nicht, sie eignen sich als Ergänzung bei der Entstehung von Trisomien.</p>
+    <p><strong>DNA-Menge:</strong> Die Diagramme zeigen den Wert je Zellkern oder, solange die Kernhülle fehlt, je Pol. In der ersten Anaphase sinkt er deshalb schon auf 2C, bevor die Zellen getrennt sind.</p>
+    <p><strong>Häufige Fehlvorstellung:</strong> Viele Lernende zählen Chromatiden statt Chromosomen und meinen, die Meiose II sei die Reduktionsteilung. Hier hilft das Zählen der Zentromere im Kasten „Je Zellkern oder Pol“ in Teil 1.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Äquationsteilung</dt><dd>Zweite Teilung der Meiose, bei der die Schwesterchromatiden getrennt werden.</dd>
+      <dt>Chiasma</dt><dd>Sichtbare Überkreuzung zweier Chromatiden homologer Chromosomen.</dd>
+      <dt>Chromosomensatz</dt><dd>Gesamtheit der verschiedenen Chromosomen einer Zelle, einfach mit n bezeichnet.</dd>
+      <dt>Crossing-over</dt><dd>Austausch von Stücken zwischen Chromatiden homologer Chromosomen in der Prophase I.</dd>
+      <dt>Diploid</dt><dd>Mit zwei Chromosomensätzen (2n).</dd>
+      <dt>Haploid</dt><dd>Mit einem Chromosomensatz (n).</dd>
+      <dt>Homologe Chromosomen</dt><dd>Zwei Chromosomen mit den gleichen Genen, eines von der Mutter und eines vom Vater.</dd>
+      <dt>Keimzelle</dt><dd>Eizelle oder Spermienzelle, auch Gamet genannt.</dd>
+      <dt>Meiose</dt><dd>Bildung haploider Zellen durch zwei aufeinanderfolgende Teilungen nach einer einzigen Replikation.</dd>
+      <dt>Polkörperchen</dt><dd>Kleine Zellen, die bei der Bildung der Eizelle entstehen und zugrunde gehen.</dd>
+      <dt>Reduktionsteilung</dt><dd>Erste Teilung der Meiose, bei der homologe Chromosomen getrennt werden und der Chromosomensatz halbiert wird.</dd>
+      <dt>Rekombination</dt><dd>Neukombination der Erbinformation durch zufällige Verteilung der Chromosomen und Crossing-over.</dd>
+      <dt>Replikation</dt><dd>Verdopplung der DNA.</dd>
+      <dt>Schwesterchromatiden</dt><dd>Die beiden Chromatiden eines Chromosoms.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../zellteilung.js"></script>
+<script src="meiose.js"></script>
+</body>
+</html>

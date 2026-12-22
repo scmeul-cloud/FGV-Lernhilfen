@@ -1,0 +1,42 @@
+/* Gemeinsames Aussehen der Seiten zu den Einflussfaktoren */
+.faktoren-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 var(--k)}
+.faktoren-nav a{font-family:var(--hand);font-weight:700;font-size:19px;text-decoration:none;padding:4px 14px;border:2px solid var(--line);border-radius:var(--radius);background:var(--bg2)}
+.faktoren-nav a[aria-current=page]{background:var(--chem);color:#fff;border-color:var(--chem)}
+.anleitung{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-bottom:var(--k)}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.gruppe ul{margin:0;padding-left:1.2em}
+.box.sicherheit{border-color:var(--warn);background:light-dark(#fff5f3,#2c1f1d)}
+.box.sicherheit h3{margin-top:0;color:var(--warn)}
+.box.sicherheit p{margin:0}
+ol.schritte>li{margin-bottom:6px}
+.tabelle-wrap{overflow-x:auto;max-height:340px;overflow-y:auto;margin-bottom:var(--k);border:2px solid var(--line);border-radius:6px;background:var(--bg2)}
+table.mess{border-collapse:collapse;width:100%;font-size:15px}
+table.mess th,table.mess td{border:1px solid var(--karo);padding:2px 10px;text-align:center;min-width:5em;line-height:1.6}
+table.mess th{position:sticky;top:0;background:var(--bg2);line-height:1.3}
+.gleichung{font-weight:600;line-height:1.9}
+.k-meldung{border-radius:var(--radius);padding:12px 16px;border:2px solid var(--line);background:light-dark(#fff8c4,#33301a);min-height:3.2em;box-shadow:3px 3px 0 var(--line);margin-bottom:18px}
+.k-meldung strong{font-family:var(--hand);font-size:20px;display:block}
+.buehne{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:6px 0 12px}
+.buehne:fullscreen{border:0;outline:0;display:flex;align-items:center}
+#kasten{display:block;width:100%;aspect-ratio:900/460;height:auto}
+.legende-teilchen{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin-bottom:18px}
+.legende-teilchen i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.35)}
+.legende-teilchen i.blase{background:rgba(255,255,255,.4);border:2px solid #365a87}
+.legende-teilchen i.ring{background:transparent;border:3px solid #e0b800}
+.legende-teilchen i.h2o2{width:22px;border-radius:7px;background:#e8574a}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:start;margin-bottom:var(--k)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.knoepfe button{background:var(--bg2);color:var(--ink)}
+.knoepfe button[aria-pressed=true]{background:var(--gelb);color:#1f2a24}
+#k-wahl button{font-size:17px}
+#k-wahl button[aria-pressed=true]{background:var(--chem);color:#fff}
+dl.zaehler{display:grid;grid-template-columns:1fr auto;gap:2px 16px;margin:0}
+dl.zaehler dt{font-weight:600}
+dl.zaehler dd{margin:0;font-family:var(--hand);font-weight:700;font-size:22px;color:var(--chem);text-align:right;font-variant-numeric:tabular-nums}
+#kurve{display:block;width:100%;max-width:820px;height:auto;background:#fffdf3;border:2px solid var(--line);border-radius:6px}
+.legende{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}
+.legende span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--f);margin-right:6px;vertical-align:middle}
+.box.merksatz{border-color:var(--ok);box-shadow:4px 4px 0 var(--ok)}
+.box.merksatz h2{margin-top:0;color:var(--ok)}
+.box.merksatz p{margin:0}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energieumwandlung in der Zelle · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Energieumwandlung in der Zelle für die Einführungsphase Biologie: ATP-ADP-System mit Hydrolyse und Phosphorylierung, Redoxreaktion mit NAD+ und NADH, Katabolismus und Anabolismus, Homöostase des ATP-Gehalts in der Muskelzelle, Osmoregulation beim Pantoffeltierchen. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Energieumwandlung in der Zelle</p>
+  <h1><mark>Energieumwandlung</mark> in der Zelle</h1>
+  <p>Beim Sprint verbrauchen deine Muskeln in jeder Sekunde große Mengen Energie. Diese Energie stammt aus der Nahrung. Eine Muskelzelle kann Glucose aber nicht direkt in Bewegung umsetzen. Dazwischen steht ein kleines Molekül, das in allen Lebewesen vorkommt: ATP.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Nenne die drei Bausteine eines ATP-Moleküls und beschreibe den Unterschied zwischen ATP und ADP.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Bewege den Regler einmal ganz durch. Beschreibe den Kreislauf von ATP und ADP. Verwende die Begriffe <strong>Hydrolyse</strong> und <strong>Phosphorylierung</strong>.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Gib an, welcher Stoff oxidiert und welcher reduziert wird. Begründe mit der Abgabe und Aufnahme von Elektronen.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Fasse die beiden Teilreaktionen zu einer Gesamtgleichung zusammen. Erkläre, warum eine Oxidation nie allein abläuft.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Stelle die Glucose-Zufuhr nacheinander auf „mittel“ und „keine“. Beschreibe, was mit ATP, ADP und dem wachsenden Protein geschieht.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Vergleiche <strong>Katabolismus</strong> und <strong>Anabolismus</strong> in einer Tabelle (Ausgangsstoffe, Produkte, Energie, Beispiel). Erkläre, wie ATP beide verbindet.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Erhöhe die Belastung von 0 % auf 100 % und warte 15 s. Beschreibe beide Diagramme. Schalte dann die Regelung aus und vergleiche.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 4:</strong> Der menschliche Körper enthält nur etwa 50 g ATP, setzt aber selbst an einem ruhigen Tag etwa 40 kg um. Berechne, wie oft jedes ATP-Molekül im Durchschnitt pro Tag regeneriert wird. Erkläre damit, warum die Zelle eine genaue Regelung braucht.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 5:</strong> Stelle nacheinander 0 %, 0,15 % und 0,3 % Salzgehalt ein. Beschreibe, wie sich der Wassereinstrom und die Zahl der Entleerungen verändern.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 5:</strong> Hemme bei 0 % Salzgehalt die ATP-Bildung. Erkläre die Beobachtung mit den Begriffen <strong>Osmose</strong>, <strong>ATP</strong> und <strong>Homöostase</strong>.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · ATP und ADP</button>
+    <button type="button" class="sec" data-teil="2">2 · Redox&shy;reaktionen</button>
+    <button type="button" class="sec" data-teil="3">3 · Abbau und Aufbau</button>
+    <button type="button" class="sec" data-teil="4">4 · ATP-Gehalt regeln</button>
+    <button type="button" class="sec" data-teil="5">5 · Osmo&shy;regulation</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>ATP überträgt Energie</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" role="img" aria-label="Kugel-Stab-Modell von ATP. Ein Wassermolekül spaltet die äußere Phosphatgruppe ab, danach wird ATP aus ADP und Phosphat neu gebildet. Daneben Energieniveaus, darunter der Kreislauf."></canvas></div>
+      <label class="zeit"><span>Kreislauf</span><input type="range" id="weg1" min="0" max="1" step="0.005" value="0"><output id="wegWert1">0 %</output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p><strong>ATP</strong> (Adenosintriphosphat) besteht aus der Base <strong>Adenin</strong>, dem Zucker <strong>Ribose</strong> und drei <strong>Phosphatgruppen</strong>. Die Phosphatgruppen sind negativ geladen und stoßen sich gegenseitig ab. Reagiert ATP mit Wasser, wird die äußere Phosphatgruppe abgespalten. Es entstehen <strong>ADP</strong> (Adenosindiphosphat) und Phosphat, kurz P. Eine Spaltung mit Wasser heißt <strong>Hydrolyse</strong>:</p>
+    <p class="formel">ATP + H₂O → ADP + P &nbsp; (−30,5 kJ/mol)</p>
+    <p>Die Produkte ADP und Phosphat sind energieärmer als ATP und Wasser. Die Differenz wird frei. Die Zelle lässt diese Energie nicht einfach als Wärme verloren gehen. Enzyme koppeln die Spaltung von ATP an Vorgänge, die Energie benötigen. Das nennt man <strong>energetische Kopplung</strong>. So treibt ATP die Bewegung der Muskeln, den Transport durch Membranen und den Aufbau von Stoffen an.</p>
+    <p>ATP wird nicht auf Vorrat gespeichert, sondern ständig erneuert. Dafür wird Energie aus dem Abbau von Nährstoffen genutzt. Ein Phosphat wird an ADP gebunden, diese Reaktion heißt <strong>Phosphorylierung</strong>. ATP ist also kein großer Energiespeicher, sondern ein <strong>Energieüberträger</strong>.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Elektronen wechseln den Partner</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" role="img" aria-label="Aktives Zentrum der Alkohol-Dehydrogenase. Zwei Elektronen und ein Wasserstoff-Ion wandern vom Ethanol zum NAD plus. Es entstehen Ethanal und NADH."></canvas></div>
+      <label class="zeit"><span>Reaktion</span><input type="range" id="weg2" min="0" max="1" step="0.005" value="0"><output id="wegWert2">0 %</output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Beim Abbau von Nährstoffen werden Elektronen von einem Stoff auf einen anderen übertragen. Die Abgabe von Elektronen heißt <strong>Oxidation</strong>, die Aufnahme von Elektronen heißt <strong>Reduktion</strong>. Beide Vorgänge laufen immer gemeinsam ab. Deshalb spricht man von einer <strong>Redoxreaktion</strong>.</p>
+    <p>Die Animation zeigt ein Beispiel aus der Leber, den Abbau von <strong>Ethanol</strong> (Trinkalkohol). Ethanol ist der <strong>Elektronendonator</strong>: Es gibt zwei Elektronen und zwei Wasserstoff-Ionen (H⁺) ab und wird zu <strong>Ethanal</strong> oxidiert. <strong>NAD⁺</strong> ist der <strong>Elektronenakzeptor</strong>: Es nimmt zwei Elektronen und ein H⁺ auf und wird zu <strong>NADH</strong> reduziert. Das zweite H⁺ geht in die Lösung.</p>
+    <p>NAD⁺ und NADH bilden zusammen ein <strong>Redoxsystem</strong>. Auch beim Abbau von Glucose entsteht NADH. Es transportiert energiereiche Elektronen zur letzten Stufe der Zellatmung in den Mitochondrien. Dort werden die Elektronen schrittweise auf Sauerstoff übertragen. Die frei werdende Energie wird genutzt, um viel ATP zu bilden.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Abbau liefert Energie, Aufbau braucht Energie</h2>
+    <p>Stelle ein, wie viel Glucose die Zelle bekommt. Beobachte die Balken für ATP und ADP und das wachsende Protein.</p>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" role="img" aria-label="Zelle mit Mitochondrium und Ribosom. ATP bringt Energie vom Abbau der Glucose zum Aufbau eines Proteins, ADP und Phosphat kehren zurück."></canvas></div>
+      <label class="zeit"><span>Glucose</span><input type="range" id="zufuhr3" min="0" max="3" step="1" value="2"><output id="zufuhrWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="neu3">Neu starten</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Alle chemischen Reaktionen in einem Lebewesen zusammen nennt man <strong>Stoffwechsel</strong>. Er hat zwei Seiten. Im <strong>Katabolismus</strong> (abbauender Stoffwechsel) werden energiereiche, große Moleküle zu kleinen, energiearmen Molekülen abgebaut. Dabei wird Energie frei. Ein Beispiel ist die <strong>Zellatmung</strong>:</p>
+    <p class="formel">C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O</p>
+    <p>Im <strong>Anabolismus</strong> (aufbauender Stoffwechsel) entstehen aus kleinen Bausteinen große Moleküle. Dafür ist Energie nötig. Ein Beispiel ist die <strong>Proteinbiosynthese</strong> an den <strong>Ribosomen</strong>, bei der Aminosäuren zu Proteinen verknüpft werden.</p>
+    <p>Das <strong>ATP-ADP-System</strong> verbindet beide Seiten. Der Katabolismus lädt ADP zu ATP auf, der Anabolismus verbraucht ATP und liefert ADP zurück. Bei jeder dieser Umwandlungen geht ein Teil der Energie als Wärme an die Umgebung ab. Man nennt das <strong>Energieentwertung</strong>. Deshalb müssen Lebewesen ständig neue Energie aufnehmen.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Die Zelle hält ihren ATP-Gehalt stabil</h2>
+    <p>Verändere die Belastung der Muskelzelle und beobachte die Diagramme.</p>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" role="img" aria-label="Ausschnitt einer Muskelzelle mit Mitochondrien, Regelkreis für den ATP-Gehalt und zwei Diagramme: ATP-Gehalt sowie Verbrauch und Nachbildung in Abhängigkeit von der Zeit."></canvas></div>
+      <label class="zeit"><span>Belastung</span><input type="range" id="last4" min="0" max="100" step="5" value="0"><output id="lastWert4"></output></label>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="regel4">Regelung ausschalten</button>
+      <button type="button" class="sec" id="neu4">Neu starten</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Lebewesen halten viele Bedingungen in ihrem Inneren annähernd gleich, obwohl sich die Umgebung oder die Belastung ändert. Diese Fähigkeit heißt <strong>Homöostase</strong>. Beispiele sind die Körpertemperatur, der Blutzuckerspiegel und der ATP-Gehalt der Zellen.</p>
+    <p>Arbeitet ein Muskel stärker, wird mehr ATP verbraucht und es entsteht mehr ADP. Das ADP beschleunigt die Zellatmung, dadurch wird mehr ATP nachgebildet. Steigt der ATP-Gehalt wieder, sinkt der ADP-Gehalt und die Zellatmung wird langsamer. Die Veränderung wirkt also ihrer eigenen Ursache entgegen. Das nennt man <strong>negative Rückkopplung</strong>.</p>
+    <p>Der ATP-Gehalt ist dabei nicht starr. ATP wird ständig verbraucht und ständig neu gebildet. Sind beide Vorgänge gleich schnell, bleibt die Menge gleich. Einen solchen Zustand, in dem ständig Stoffe und Energie hindurchfließen, nennt man <strong>Fließgleichgewicht</strong>.</p>
+  </section>
+
+  <section data-inhalt="5" hidden>
+    <h2>Eine Zelle schützt sich vor dem Platzen</h2>
+    <p>Das Pantoffeltierchen lebt im Süßwasser. Verändere den Salzgehalt seiner Umgebung.</p>
+    <div class="film" id="film5">
+      <div class="leinwand"><canvas id="szene5" role="img" aria-label="Pantoffeltierchen mit zwei pulsierenden Vakuolen. Wasser strömt durch die Zellmembran ein und wird von den Vakuolen hinausgepumpt. Daneben Diagramme für Zellvolumen und Entleerungen je Minute."></canvas></div>
+      <label class="zeit"><span>Salzgehalt außen</span><input type="range" id="salz5" min="0" max="0.6" step="0.05" value="0"><output id="salzWert5"></output></label>
+      <p class="untertitel" id="ut5" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="gift5">ATP-Bildung hemmen</button>
+      <button type="button" class="sec" id="neu5">Neu starten</button>
+      <button type="button" class="sec" data-vollbild="#film5">Vollbild</button>
+    </div>
+    <p>Auch der Wassergehalt einer Zelle muss stabil bleiben. Die <strong>Zellmembran</strong> lässt Wasser leichter durch als gelöste Teilchen, sie ist <strong>selektiv permeabel</strong>. Wasser strömt deshalb durch die Membran dorthin, wo mehr Teilchen gelöst sind. Diesen Vorgang nennt man <strong>Osmose</strong>. Je mehr Teilchen in einer Lösung sind, desto höher ist ihr <strong>osmotischer Wert</strong>.</p>
+    <p>Im Süßwasser ist der osmotische Wert außen niedriger als in der Zelle, die Umgebung ist <strong>hypotonisch</strong>. Ständig strömt Wasser ein. Tierische und viele einzellige Lebewesen haben keine Zellwand, die dem Druck standhält. Das <strong>Pantoffeltierchen</strong> besitzt dafür zwei <strong>pulsierende Vakuolen</strong>. Sie sammeln das Wasser über sternförmige Kanäle und stoßen es nach außen ab. Je mehr Wasser einströmt, desto schneller arbeiten sie. Ist die Umgebung <strong>isotonisch</strong>, also der osmotische Wert innen und außen gleich, werden sie kaum gebraucht. In einer <strong>hypertonischen</strong> Umgebung mit höherem osmotischem Wert verliert die Zelle Wasser.</p>
+    <p>Die Regelung des Wassergehalts und des osmotischen Werts heißt <strong>Osmoregulation</strong>. Osmose läuft ohne Energiezufuhr ab, das Hinauspumpen benötigt dagegen ATP. Homöostase kostet also Energie. Fällt die ATP-Bildung aus, bricht sie zusammen.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>ATP besteht aus Adenin, Ribose und drei Phosphatgruppen. ADP hat nur zwei Phosphatgruppen, der Rest des Moleküls ist gleich. ATP und Wasser sind zusammen energiereicher als ADP und Phosphat.</li>
+      <li>Bei der Hydrolyse reagiert ATP mit Wasser zu ADP und Phosphat. Dabei wird Energie frei (30,5 kJ/mol), die für Zellarbeit genutzt wird. Mit Energie aus dem Abbau von Nährstoffen wird anschließend ein Phosphat an ADP gebunden. Bei dieser Phosphorylierung entstehen ATP und Wasser. Das ATP kann erneut gespalten werden.</li>
+      <li>Ethanol wird oxidiert, weil es zwei Elektronen abgibt. NAD⁺ wird reduziert, weil es zwei Elektronen aufnimmt.</li>
+      <li>Ethanol + NAD⁺ → Ethanal + NADH + H⁺. Die Elektronen kürzen sich heraus, ebenso eines der beiden H⁺. Freie Elektronen kommen in der Zelle praktisch nicht vor. Elektronen können nur abgegeben werden, wenn ein anderer Stoff sie aufnimmt.</li>
+      <li>Bei „mittel“ wird laufend ADP zu ATP aufgeladen. Das ATP wandert zum Ribosom, das Protein wächst, ADP und Phosphat kehren zurück. Bei „keine“ entsteht nach kurzer Zeit kein neues ATP mehr. Der Vorrat wird verbraucht, am Ende liegt nur noch ADP vor, und das Protein wächst nicht weiter. Die Summe aus ATP und ADP bleibt immer 14.</li>
+      <li>
+        <div class="tabelle"><table>
+          <tr><th></th><th>Katabolismus</th><th>Anabolismus</th></tr>
+          <tr><th>Ausgangsstoffe</th><td>große, energiereiche Moleküle</td><td>kleine Bausteine</td></tr>
+          <tr><th>Produkte</th><td>kleine, energiearme Moleküle</td><td>große, energiereiche Moleküle</td></tr>
+          <tr><th>Energie</th><td>wird frei, ATP entsteht</td><td>wird benötigt, ATP wird verbraucht</td></tr>
+          <tr><th>Beispiel</th><td>Zellatmung</td><td>Proteinbiosynthese</td></tr>
+        </table></div>
+        Im Katabolismus wird mit der frei werdenden Energie ATP aus ADP und Phosphat gebildet. Im Anabolismus wird ATP wieder gespalten und treibt den Aufbau an. ADP und Phosphat kehren zum Katabolismus zurück.</li>
+      <li>Mit Regelung springt der Verbrauch stark nach oben, die Nachbildung steigt kurz danach auf denselben Wert. Der ATP-Gehalt sinkt nur leicht, auf knapp 90 %, und bleibt dann gleich. Ohne Regelung bleibt die Nachbildung auf dem niedrigen Ruhewert. Der ATP-Gehalt fällt in wenigen Sekunden fast auf null, die Muskelzelle kann kaum noch arbeiten.</li>
+      <li>40 kg = 40 000 g; 40 000 g : 50 g = 800. Jedes ATP-Molekül wird im Durchschnitt etwa 800-mal am Tag gespalten und neu gebildet, also ungefähr alle zwei Minuten. Der Vorrat ist im Vergleich zum Umsatz sehr klein. Steigt der Verbrauch und bleibt die Nachbildung zurück, ist das ATP in kurzer Zeit erschöpft. Deshalb muss die Nachbildung schnell und genau an den Verbrauch angepasst werden.</li>
+      <li>Bei 0 % strömt am meisten Wasser ein, die Vakuolen entleeren sich am häufigsten (etwa 20-mal je Minute). Bei 0,15 % sind beide Werte ungefähr halb so groß. Bei 0,3 % strömt fast kein Wasser mehr ein, und die Vakuolen ruhen nahezu. Das Zellvolumen bleibt in allen drei Fällen im Sollbereich.</li>
+      <li>Der osmotische Wert ist in der Zelle höher als im Süßwasser. Deshalb strömt durch Osmose ständig Wasser ein. Normalerweise pumpen die pulsierenden Vakuolen es unter ATP-Verbrauch hinaus, das Volumen bleibt annähernd gleich (Homöostase). Ohne ATP stehen die Vakuolen still. Die Osmose läuft weiter, weil sie keine Energie aus ATP benötigt. Die Zelle schwillt an und platzt.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltlicher Schwerpunkt Physiologie der Zelle (Energieumwandlung: ATP-ADP-System, Redoxreaktionen; Anabolismus und Katabolismus; Homöostase). Der Kernlehrplan verlangt ausdrücklich die Bedeutung des ATP-ADP-Systems bei auf- und abbauenden Prozessen (Teile 1 bis 3) und die Homöostase des osmotischen Werts (Teil 5). Teil 4 ist eine Ergänzung, die beide Themen verbindet. Der genaue Ablauf der Zellatmung gehört in die Qualifikationsphase und ist hier nur angedeutet.</p>
+    <p><strong>Teil 1:</strong> −30,5 kJ/mol ist der Wert unter biochemischen Standardbedingungen. In der Zelle wird mehr Energie frei, ungefähr 50 kJ/mol, weil dort viel mehr ATP als ADP vorliegt. Häufige Fehlvorstellung: Die Energie steckt nicht „in der Bindung“. Das Lösen einer Bindung kostet immer Energie. Frei wird sie, weil die Produkte insgesamt stabiler sind (geringere Abstoßung der Ladungen, bessere Mesomeriestabilisierung und Hydratisierung). Das Modell zeigt nur eine Auswahl der Wasserstoffatome. Die Hydroxidgruppe am ADP und das H⁺ sind nicht weiter unterschieden.</p>
+    <p><strong>Teil 2:</strong> Die zwei Elektronen und das H⁺ werden gemeinsam als Hydrid-Ion übertragen. Die Reihenfolge der Schritte ist zur Verdeutlichung auseinandergezogen. Das Zink-Ion im aktiven Zentrum fehlt. Ethanal ist giftig und wird in der Leber rasch zu Essigsäure weiter oxidiert.</p>
+    <p><strong>Teil 3:</strong> Im Modell lädt eine Glucose 6 ADP auf und jede Aminosäure kostet 1 ATP. Tatsächlich liefert ein Molekül Glucose bei vollständigem Abbau etwa 30 ATP, und jede Peptidbindung kostet mindestens vier energiereiche Phosphatbindungen (ATP und GTP). Der erste Abschnitt des Glucoseabbaus, die Glykolyse, findet im Zellplasma statt. Ins Mitochondrium gelangt nicht Glucose, sondern Pyruvat. Der benötigte Sauerstoff ist nicht gezeichnet.</p>
+    <p><strong>Teil 4:</strong> Die Kurven stammen aus einem Rechenmodell und sind keine Messwerte. Die Nachbildung hängt nur vom ADP-Gehalt ab. In echten Muskelzellen puffern zuerst Kreatinphosphat und Milchsäuregärung den Verbrauch, außerdem wirken AMP und Calcium-Ionen auf die Regelung.</p>
+    <p><strong>Teil 5:</strong> Auch hier handelt es sich um ein Rechenmodell. Die Zeit ist gerafft, die Zahlen für Einstrom und Pumpleistung sind relativ zum Zellvolumen (1,0 je min = ein Zellvolumen je Minute) und deutlich größer als in der Natur. Der innere Wert von 0,3 % Salz steht vereinfacht für alle gelösten Teilchen. Echte Pantoffeltierchen können ihren inneren osmotischen Wert an eine salzhaltigere Umgebung teilweise anpassen, das fehlt im Modell. Zum Vergleich eignen sich rote Blutzellen und die Plasmolyse bei Pflanzenzellen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>ADP</dt><dd>Adenosindiphosphat, entsteht aus ATP, wenn eine Phosphatgruppe abgespalten wird.</dd>
+      <dt>Anabolismus</dt><dd>Aufbauender Stoffwechsel. Aus kleinen Bausteinen entstehen unter Energieaufwand große Moleküle.</dd>
+      <dt>ATP</dt><dd>Adenosintriphosphat, Energieüberträger in allen Zellen. Es besteht aus Adenin, Ribose und drei Phosphatgruppen.</dd>
+      <dt>Elektronenakzeptor</dt><dd>Stoff, der bei einer Redoxreaktion Elektronen aufnimmt.</dd>
+      <dt>Elektronendonator</dt><dd>Stoff, der bei einer Redoxreaktion Elektronen abgibt.</dd>
+      <dt>Energetische Kopplung</dt><dd>Verbindung einer Reaktion, die Energie freisetzt, mit einem Vorgang, der Energie benötigt.</dd>
+      <dt>Energieentwertung</dt><dd>Umwandlung eines Teils der Energie in Wärme, die nicht mehr für Arbeit genutzt werden kann.</dd>
+      <dt>Fließgleichgewicht</dt><dd>Zustand, in dem Zufluss und Abfluss gleich groß sind, sodass die Menge eines Stoffes gleich bleibt.</dd>
+      <dt>Homöostase</dt><dd>Aufrechterhaltung annähernd gleicher Bedingungen im Inneren eines Lebewesens oder einer Zelle.</dd>
+      <dt>Hydrolyse</dt><dd>Spaltung eines Moleküls durch Reaktion mit Wasser.</dd>
+      <dt>Hypertonisch</dt><dd>Mit höherem osmotischem Wert als die Vergleichslösung.</dd>
+      <dt>Hypotonisch</dt><dd>Mit niedrigerem osmotischem Wert als die Vergleichslösung.</dd>
+      <dt>Isotonisch</dt><dd>Mit gleichem osmotischem Wert wie die Vergleichslösung.</dd>
+      <dt>Katabolismus</dt><dd>Abbauender Stoffwechsel. Große Moleküle werden unter Freisetzung von Energie zu kleinen Molekülen abgebaut.</dd>
+      <dt>Mitochondrium</dt><dd>Zellorganell, in dem der größte Teil der Zellatmung stattfindet.</dd>
+      <dt>NAD⁺ und NADH</dt><dd>Oxidierte und reduzierte Form eines Moleküls, das in der Zelle Elektronen überträgt.</dd>
+      <dt>Negative Rückkopplung</dt><dd>Regelung, bei der eine Veränderung einen Vorgang auslöst, der ihr entgegenwirkt.</dd>
+      <dt>Osmoregulation</dt><dd>Regelung des Wassergehalts und des osmotischen Werts eines Lebewesens oder einer Zelle.</dd>
+      <dt>Osmose</dt><dd>Wanderung von Wasser durch eine selektiv permeable Membran zur Seite mit mehr gelösten Teilchen.</dd>
+      <dt>Osmotischer Wert</dt><dd>Maß dafür, wie viele Teilchen in einer Lösung gelöst sind.</dd>
+      <dt>Oxidation</dt><dd>Abgabe von Elektronen.</dd>
+      <dt>Phosphorylierung</dt><dd>Anhängen einer Phosphatgruppe an ein Molekül, zum Beispiel an ADP.</dd>
+      <dt>Pulsierende Vakuole</dt><dd>Bläschen in vielen Einzellern des Süßwassers, das eingedrungenes Wasser sammelt und nach außen abgibt.</dd>
+      <dt>Redoxreaktion</dt><dd>Reaktion, bei der Elektronen von einem Stoff auf einen anderen übertragen werden.</dd>
+      <dt>Reduktion</dt><dd>Aufnahme von Elektronen.</dd>
+      <dt>Ribosom</dt><dd>Zellbestandteil, an dem Aminosäuren zu Proteinen verknüpft werden.</dd>
+      <dt>Selektiv permeabel</dt><dd>Durchlässig für bestimmte Teilchen, für andere kaum oder gar nicht.</dd>
+      <dt>Stoffwechsel</dt><dd>Gesamtheit aller chemischen Reaktionen in einem Lebewesen.</dd>
+      <dt>Zellatmung</dt><dd>Abbau von Glucose mit Sauerstoff zu Kohlenstoffdioxid und Wasser. Dabei wird ATP gebildet.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="energie.js"></script>
+</body>
+</html>

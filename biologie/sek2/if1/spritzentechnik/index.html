@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spritzentechnik für Enzymversuche · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Spritzentechnik für Enzymversuche in der Einführungsphase Biologie: Bauteile der Apparatur aus zwei Spritzen und Dreiwegehahn, Volumen richtig ablesen, Hahnstellungen mit Schnittbild und sechs Aufgaben, Ablauf des Versuchs mit Katalase und Wasserstoffperoxid. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Spritzentechnik und Dreiwegehahn</p>
+  <h1>Spritzentechnik und <mark>Dreiwegehahn</mark></h1>
+  <p>Bei den Enzymversuchen misst du, wie viel Sauerstoff in einer Spritze entsteht. Das klappt nur, wenn alles dicht ist und der Hahn richtig steht. Hier übst du die Handgriffe, bevor du mit echten Chemikalien arbeitest.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Sieh dir alle neun Bauteile an. Zeichne eine einfache Skizze der Apparatur und beschrifte sie.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Lies fünf Volumina richtig ab. Beschreibe, an welcher Stelle des Kolbens du ablesen musst.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Der Kolben steht bei 27,5 ml, in der Spritze sind 5 ml Kartoffelsaft und 5 ml Wasserstoffperoxid-Lösung. Berechne das Volumen des entstandenen Sauerstoffs.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Löse alle sechs Hahn-Aufgaben. Formuliere danach eine Regel, wie man an der Stellung des <strong>Griffs</strong> die offenen Wege erkennt.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Führe den Versuch ohne falsche Handlung durch. Schreibe danach die <strong>Durchführung</strong> für dein Protokoll in ganzen Sätzen auf.</li>
+      <li><span class="niveau">●●○</span> Erkläre, warum man den Hahn nach dem Einspritzen sofort umstellt und die Stoppuhr im selben Moment startet.</li>
+      <li><span class="niveau">●●●</span> Eine Gruppe misst viel zu wenig Sauerstoff. Nenne drei mögliche Fehler beim Aufbau oder bei der Bedienung und gib jeweils an, wie man sie vermeidet.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Bauteile</button>
+    <button type="button" class="sec" data-teil="2">2 · Ablesen</button>
+    <button type="button" class="sec" data-teil="3">3 · Hahnstellungen</button>
+    <button type="button" class="sec" data-teil="4">4 · Versuchsablauf</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Die Bauteile der Apparatur</h2>
+    <p>Bewege den Regler oder tippe auf ein Bauteil. Die Lupe zeigt es vergrößert.</p>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Eine kleine und eine große Spritze liegen links und rechts an einem Dreiwegehahn. Neun Bauteile sind nummeriert, eine Lupe zeigt das gewählte Bauteil."></canvas></div>
+      <label class="zeit"><span>Bauteil</span><input type="range" id="bauteil1" min="1" max="9" step="1" value="1"><output id="bauteilWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe"><button type="button" class="sec" data-vollbild="#film1">Vollbild</button></div>
+    <p>Bei der <strong>Spritzentechnik</strong> ersetzen medizinische Spritzen aus Kunststoff viele Glasgeräte. Man braucht nur wenige Milliliter Lösung, und das entstehende Gas geht nicht verloren. Die <strong>große Spritze</strong> ist Reaktionsgefäß und Messgerät zugleich: Der Sauerstoff schiebt ihren <strong>Kolben</strong> nach außen. Die <strong>kleine Spritze</strong> enthält das <strong>Substrat</strong>. So bestimmt man genau, wann die Reaktion beginnt.</p>
+    <p>Verbunden sind beide über einen <strong>Dreiwegehahn</strong>. Die Anschlüsse haben ein genormtes Gewinde, das <strong>Luer-Lock</strong> heißt. Der dritte Anschluss oben wird mit einem <strong>Stopfen</strong> verschlossen.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Das Volumen richtig ablesen</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Vergrößerter Ausschnitt der großen Spritze mit Skala, Reaktionsgemisch, Sauerstoff und schwarzem Dichtring des Kolbens"></canvas></div>
+      <label class="zeit"><span>Dein Wert</span><input type="range" id="wert2" min="10" max="40" step="0.5" value="10"><output id="wertWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="pruefen2">Prüfen</button>
+      <button type="button" class="sec" id="neu2">Neuer Wert</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p class="stand" id="stand2">Richtig abgelesen: 0</p>
+    <p>Abgelesen wird immer an der <strong>vorderen Kante des Dichtrings</strong>. Das ist die Kante, die zur Spritzenspitze zeigt. Schaue dabei senkrecht auf die <strong>Skala</strong>. Blickst du schräg darauf, verschiebt sich der Wert scheinbar. Dieser Fehler heißt <strong>Parallaxenfehler</strong>. Steht die Kante zwischen zwei Strichen, schätzt du auf 0,5 ml genau.</p>
+    <p>Der Wert auf der Skala ist das <strong>Gesamtvolumen</strong>. Darin sind 5 ml Kartoffelsaft und 5 ml Wasserstoffperoxid-Lösung enthalten. Das Volumen des Sauerstoffs erhältst du, wenn du diese 10 ml abziehst.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Die Stellungen des Dreiwegehahns</h2>
+    <p>Hier ist nur gefärbtes Wasser in der kleinen Spritze, und der obere Anschluss ist offen. Du kannst also gefahrlos ausprobieren.</p>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Zwei Spritzen am Dreiwegehahn mit gefärbtem Wasser, darunter ein Schnittbild des Hahns und eine Aufgabe"></canvas></div>
+      <label class="zeit"><span>OFF zeigt nach</span><input type="range" id="griff3" min="0" max="315" step="45" value="135"><output id="griffWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="pruefen3">Prüfen</button>
+      <button type="button" class="sec" id="weiter3">Nächste Aufgabe</button>
+      <button type="button" class="sec" data-druck="L">Kleinen Kolben drücken</button>
+      <button type="button" class="sec" data-druck="R">Großen Kolben drücken</button>
+      <button type="button" class="sec" id="neu3">Wasser neu einfüllen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Im Inneren des Hahns sitzt ein drehbarer Kern mit einer Bohrung in Form eines T. Der <strong>Griff</strong> dreht diesen Kern. Die drei blauen Arme zeigen, wohin die Bohrung offen ist. An der Stelle des roten Arms mit der Aufschrift <strong>OFF</strong> hat der Kern keine Bohrung, dieser Anschluss ist gesperrt. Zeigt OFF nach unten, wo kein Anschluss ist, sind alle drei Anschlüsse verbunden. Steht der Griff schräg, ist alles gesperrt.</p>
+    <p>Für den Versuch brauchst du zwei Stellungen: <strong>OFF nach oben</strong> zum Einspritzen und <strong>OFF zur kleinen Spritze</strong> während der Messung. Bei der zweiten Stellung ist die große Spritze mit dem oberen Anschluss verbunden. Dort sitzt im Versuch der Stopfen, deshalb kann kein Gas entweichen.</p>
+    <p>Lässt sich ein Kolben nicht bewegen, wende keine Gewalt an, sondern prüfe zuerst den Hahn. In einer gesperrten Spritze entsteht beim Drücken <strong>Überdruck</strong> und beim Ziehen <strong>Unterdruck</strong>.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Den Versuch in der richtigen Reihenfolge durchführen</h2>
+    <p>Wähle bei jedem Schritt die richtige Handlung. Dein Protokoll füllt sich nach und nach.</p>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" aria-label="Apparatur mit zwei Spritzen und darunter ein Versuchsprotokoll mit neun Schritten"></canvas></div>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="wahl" id="wahl4" role="group" aria-label="Handlung wählen"></div>
+    <div class="knoepfe">
+      <button type="button" class="sec" id="neu4">Von vorn beginnen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Bei diesem Versuch zerlegt das Enzym <strong>Katalase</strong> aus der Kartoffel das <strong>Wasserstoffperoxid</strong> in Wasser und Sauerstoff. Die Reaktion beginnt, sobald sich beide Lösungen berühren. Deshalb muss vorher alles vorbereitet sein: Die Schutzbrille sitzt, die Spritzen sind gefüllt, der Stopfen ist aufgesetzt, und der Hahn steht richtig. Nach dem Einspritzen zählt jede Sekunde, weil die Reaktion am Anfang am schnellsten ist.</p>
+    <p>Am Ende lässt man das Gas ab, indem man den Stopfen vorsichtig abnimmt. Eine geschlossene Spritze, in der noch Gas entsteht, darf man nie unbeaufsichtigt liegen lassen.</p>
+    <p>Jetzt kannst du auf der Seite <a href="../enzymaktivitaet/index.html">Enzyme mit der Spritzentechnik</a> untersuchen, wie Temperatur, pH-Wert und Substratkonzentration die Katalase beeinflussen.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Die Skizze zeigt links die kleine Spritze (10 ml), rechts die große Spritze (60 ml) und dazwischen den Dreiwegehahn mit Griff und OFF-Markierung. Beschriftet sind außerdem Kolben, Dichtring, Skala, Luer-Lock-Anschluss und oben der Verschlussstopfen.</li>
+      <li>Abgelesen wird an der vorderen Kante des schwarzen Dichtrings, also an der Kante, die zur Spritzenspitze zeigt. Der Blick ist dabei senkrecht auf die Skala gerichtet.</li>
+      <li>27,5 ml − (5 ml + 5 ml) = 17,5 ml. Es sind 17,5 ml Sauerstoff entstanden.</li>
+      <li>1. OFF nach oben. 2. OFF nach links. 3. OFF nach rechts. 4. OFF nach unten. 5. Griff schräg. 6. Hahn auf OFF nach oben stellen und den kleinen Kolben drücken, bis 4 ml Wasser in der großen Spritze sind. Regel: Der Anschluss, auf den OFF zeigt, ist gesperrt. Die Anschlüsse, auf die blaue Arme zeigen, sind miteinander verbunden.</li>
+      <li>Zuerst setzt man die Schutzbrille auf. Dann zieht man 5 ml Kartoffelsaft luftfrei in die große Spritze und 5 ml Wasserstoffperoxid-Lösung in die kleine Spritze. Beide Spritzen werden an den Dreiwegehahn geschraubt, der obere Anschluss wird mit dem Stopfen verschlossen. Man dreht OFF nach oben und drückt den kleinen Kolben zügig ganz ein. Sofort danach dreht man OFF zur kleinen Spritze und startet die Stoppuhr. Nach 30 Sekunden liest man das Volumen ab und zieht 10 ml Flüssigkeit ab. Zum Schluss nimmt man den Stopfen vorsichtig ab und lässt das Gas entweichen.</li>
+      <li>Die Reaktion beginnt sofort, wenn Enzym und Substrat zusammenkommen, und ist am Anfang am schnellsten. Bleibt der Weg zur kleinen Spritze offen, kann ein Teil des Sauerstoffs dorthin strömen und fehlt beim Ablesen. Startet man die Stoppuhr zu spät, gehört das gemessene Volumen zu einer längeren Zeit als notiert. Die berechnete Reaktionsgeschwindigkeit wäre falsch.</li>
+      <li>Mögliche Fehler: Der Stopfen fehlt oder sitzt locker, Sauerstoff entweicht (Stopfen und Gewinde vor dem Start prüfen). Die kleine Spritze wurde nicht gesperrt, Gas strömt in sie hinein (OFF sofort zur kleinen Spritze drehen). Der Kolben klemmt (vorher einige Male bewegen). Das Wasserstoffperoxid wurde nicht vollständig eingespritzt (kleinen Kolben ganz eindrücken). Es wurde an der falschen Stelle oder mit schrägem Blick abgelesen (vordere Kante des Dichtrings, senkrechter Blick). Das Enzym im Kartoffelsaft war nicht mehr aktiv (frischen, kühl gelagerten Saft verwenden).</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Einsatz:</strong> Die Seite bereitet auf die Versuche der Seite „Enzyme mit der Spritzentechnik“ vor. Sie zeigt denselben Aufbau mit zwei Spritzen und Stopfen. Auf der <a href="../../../../chemie/sek2/if2/spritzentechnik/index.html">Seite für die Chemie</a> ist ein anderer Aufbau mit getrennter Reaktionsspritze, Gasspritze und Schlauch zu sehen. Wer beide Fächer unterrichtet, sollte diesen Unterschied ansprechen.</p>
+    <p><strong>Hahnmodell:</strong> Dargestellt ist ein Dreiwegehahn mit drei Griffarmen und OFF-Markierung. Bei anderen Modellen zeigt der Griff in Richtung des offenen Wegs oder hat nur einen Arm. Bitte vor dem Einsatz mit dem Material der Sammlung vergleichen und den Hahn mit Wasser testen.</p>
+    <p><strong>Skala:</strong> Die Teilung der Spritzen ist vereinfacht. Reale 10-ml-Spritzen haben meist eine feinere Teilung.</p>
+    <p><strong>Üben mit echtem Material:</strong> Teil 3 lässt sich mit gefärbtem Wasser genauso nachstellen. Der dritte Anschluss bleibt dabei offen, ein Becherglas oder Tuch darunter genügt. Im Lehrermodus zeigt das Aufgabenfeld immer an, welche Anschlüsse verbunden sind.</p>
+    <p><strong>Sicherheit:</strong> Wasserstoffperoxid-Lösung mit höchstens 3 % verwenden. 5 ml davon setzen bis zu 53 ml Sauerstoff frei. Zusammen mit 10 ml Flüssigkeit ist das mehr, als die Spritze fasst. Das Gas deshalb rechtzeitig ablassen und die Spritze nicht festhalten oder verschlossen liegen lassen. Schutzbrille tragen, keine Zündquellen. Bitte eine eigene Gefährdungsbeurteilung (RiSU, D-GISS) erstellen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Dichtring</dt><dd>Schwarzer Gummiring am Kolben. Er dichtet ab, seine vordere Kante ist die Ablesemarke.</dd>
+      <dt>Dreiwegehahn</dt><dd>Hahn mit drei Anschlüssen. Mit dem Griff stellt man ein, welche Anschlüsse verbunden oder gesperrt sind.</dd>
+      <dt>Gesamtvolumen</dt><dd>Volumen von Flüssigkeit und Gas zusammen, das man an der Skala abliest.</dd>
+      <dt>Katalase</dt><dd>Enzym, das Wasserstoffperoxid in Wasser und Sauerstoff zerlegt.</dd>
+      <dt>Kolben</dt><dd>Beweglicher Teil der Spritze, mit dem man Stoffe aufzieht oder hinausdrückt.</dd>
+      <dt>Luer-Lock</dt><dd>Genormter Schraubanschluss an Spritzen und Hähnen.</dd>
+      <dt>OFF-Markierung</dt><dd>Kennzeichnung am Griff des Dreiwegehahns. Der Anschluss, auf den sie zeigt, ist gesperrt.</dd>
+      <dt>Parallaxenfehler</dt><dd>Ablesefehler, der entsteht, wenn man schräg statt senkrecht auf eine Skala blickt.</dd>
+      <dt>Skala</dt><dd>Aufgedruckte Einteilung, an der man das Volumen abliest.</dd>
+      <dt>Spritzentechnik</dt><dd>Arbeitsweise, bei der Reaktionen in Kunststoffspritzen ablaufen, die luftdicht verbunden sind.</dd>
+      <dt>Substrat</dt><dd>Stoff, der von einem Enzym gebunden und umgesetzt wird, hier Wasserstoffperoxid.</dd>
+      <dt>Überdruck</dt><dd>Druck, der größer ist als der Luftdruck außen, zum Beispiel wenn man auf einen gesperrten Kolben drückt.</dd>
+      <dt>Unterdruck</dt><dd>Druck, der kleiner ist als der Luftdruck außen, zum Beispiel wenn man an einem gesperrten Kolben zieht.</dd>
+      <dt>Wasserstoffperoxid</dt><dd>Reaktionsfreudige Verbindung mit der Formel H₂O₂. Sie reizt die Augen, deshalb trägt man eine Schutzbrille.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="hahn.js"></script>
+</body>
+</html>

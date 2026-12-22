@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reinstoffe und Stoffgemische · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zu Reinstoffen und Stoffgemischen. Zehn Proben wie Salzwasser, Milch, Nebel, Rauch und Messing werden mit einer Lupe auf Teilchenebene betrachtet und als Reinstoff, homogenes oder heterogenes Gemisch eingeordnet. Dazu selbst zwei Stoffe mischen, ein Sortierspiel, Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:18px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+#szene{display:block;width:100%;aspect-ratio:16/9;max-height:72vh;background:#0b1d31}
+#untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen #szene{max-height:84vh}
+.reiter{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.steuer [hidden]{display:none}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe.breit{grid-column:1/-1}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.knoepfe button{font-size:15px;padding:6px 12px}
+.rueckmeldung{min-height:1.6em;margin:10px 0 0;font-weight:600}
+.rueckmeldung.ok{color:var(--ok)}
+.rueckmeldung.falsch{color:var(--warn)}
+table.uebersicht{border-collapse:collapse;width:100%;background:var(--bg2);border:2px solid var(--line);font-size:16px}
+table.uebersicht th,table.uebersicht td{border:1px solid var(--karo);padding:8px 10px;text-align:left;vertical-align:top}
+table.uebersicht th{font-family:var(--hand);font-size:19px;color:var(--chem)}
+.tabelle{overflow-x:auto}
+/* Sortierspiel */
+#stapel{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;background:var(--bg2);border:2px dashed var(--line);border-radius:var(--radius)}
+.spalten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:14px}
+.ablage{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:10px 12px;min-height:170px;cursor:pointer;box-shadow:3px 3px 0 var(--chem)}
+.ablage h3{margin:0 0 8px;font-size:21px;color:var(--chem)}
+.ablage .liste{display:flex;flex-wrap:wrap;gap:6px}
+.karte{background:#fffbe6;color:#1f2a24;font-size:15px;padding:6px 12px;min-height:40px;touch-action:none;box-shadow:2px 2px 0 var(--line)}
+.karte.gewaehlt{background:var(--gelb);outline:3px solid var(--chem)}
+.karte.richtig{background:light-dark(#e3f5e8,#1f3a29);color:var(--ink);opacity:1;cursor:default;box-shadow:none}
+.karte.wird-gezogen{opacity:.35}
+.karte.geist{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:4px 4px 0 var(--chem)}
+.karte.wackeln{animation:wackeln .35s}
+@keyframes wackeln{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Reinstoffe und Stoffgemische</p>
+  <h1>Reinstoffe und <mark>Stoffgemische</mark></h1>
+  <p>Nimm die Lupe und schau dir zehn Proben auf der Teilchenebene an. Entscheide dann: Ist es ein Reinstoff, ein homogenes oder ein heterogenes Gemisch? Danach kannst du selbst zwei Stoffe mischen.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Untersuche destilliertes Wasser und Salzwasser. Vergleiche beide Proben auf der <strong>Stoffebene</strong> und auf der <strong>Teilchenebene</strong>.</li>
+      <li>Untersuche Kupfer und Messing. Erkläre, warum Messing kein Reinstoff ist, obwohl es wie ein einheitliches Metall aussieht.</li>
+      <li>Untersuche Wasserfarbe und Milch. Nenne die Gemeinsamkeit und den Unterschied der beiden Gemische auf der Teilchenebene.</li>
+      <li>Untersuche Nebel und Rauch. Beschreibe, was bei beiden Gemischen zwischen den Gasteilchen schwebt.</li>
+      <li>Formuliere mit Hilfe der Animation eine Regel: Woran erkennt man auf der Teilchenebene ein <strong>homogenes</strong> und woran ein <strong>heterogenes</strong> Gemisch?</li>
+      <li>Wechsle zu „Selbst mischen“. Mische Wasser mit Salz, Wasser mit Sand und Wasser mit Öl. Notiere jeweils den Namen des Gemischs und begründe den Unterschied.</li>
+      <li>Mische zweimal Wasser. Erkläre, warum dabei kein Gemisch entsteht.</li>
+      <li>Leitungswasser sieht genauso aus wie destilliertes Wasser. Begründe, warum Leitungswasser trotzdem ein Stoffgemisch ist, und ordne es einem Gemischtyp zu.</li>
+    </ol>
+  </section>
+
+  <div class="reiter">
+    <button type="button" id="tab-proben" class="sec">Proben untersuchen</button>
+    <button type="button" id="tab-mischen" class="sec">Selbst mischen</button>
+  </div>
+
+  <div class="film" id="film">
+    <canvas id="szene" width="960" height="540" aria-label="Links eine Probe auf Stoffebene, rechts ein Zoomkreis mit den Teilchen der Probe"></canvas>
+    <p id="untertitel" aria-live="polite"></p>
+  </div>
+
+  <div class="steuer">
+    <div class="gruppe breit" data-modus-teil="proben">
+      <h3>Probe wählen</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-probe="wasser">Destilliertes Wasser</button>
+        <button type="button" class="sec" data-probe="kupfer">Kupfer</button>
+        <button type="button" class="sec" data-probe="salzwasser">Salzwasser</button>
+        <button type="button" class="sec" data-probe="luft">Luft</button>
+        <button type="button" class="sec" data-probe="messing">Messing</button>
+        <button type="button" class="sec" data-probe="wasserfarbe">Wasserfarbe</button>
+        <button type="button" class="sec" data-probe="milch">Milch</button>
+        <button type="button" class="sec" data-probe="nebel">Nebel</button>
+        <button type="button" class="sec" data-probe="rauch">Rauch</button>
+        <button type="button" class="sec" data-probe="gemenge">Sand, Salz, Eisen</button>
+      </div>
+    </div>
+    <div class="gruppe" data-modus-teil="proben">
+      <h3>Deine Einordnung</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-einordnen="reinstoff">Reinstoff</button>
+        <button type="button" class="sec" data-einordnen="homogen">Homogenes Gemisch</button>
+        <button type="button" class="sec" data-einordnen="heterogen">Heterogenes Gemisch</button>
+      </div>
+      <p class="rueckmeldung" id="rueckmeldung" aria-live="polite"></p>
+    </div>
+    <div class="gruppe" data-modus-teil="mischen" hidden>
+      <h3>Stoff 1</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-stoff1="wasser">Wasser</button>
+        <button type="button" class="sec" data-stoff1="oel">Öl</button>
+        <button type="button" class="sec" data-stoff1="salz">Salz</button>
+        <button type="button" class="sec" data-stoff1="sand">Sand</button>
+        <button type="button" class="sec" data-stoff1="russ">Ruß</button>
+        <button type="button" class="sec" data-stoff1="kupfer">Kupfer</button>
+        <button type="button" class="sec" data-stoff1="zink">Zink</button>
+        <button type="button" class="sec" data-stoff1="stickstoff">Stickstoff</button>
+        <button type="button" class="sec" data-stoff1="sauerstoff">Sauerstoff</button>
+      </div>
+    </div>
+    <div class="gruppe" data-modus-teil="mischen" hidden>
+      <h3>Stoff 2</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-stoff2="wasser">Wasser</button>
+        <button type="button" class="sec" data-stoff2="oel">Öl</button>
+        <button type="button" class="sec" data-stoff2="salz">Salz</button>
+        <button type="button" class="sec" data-stoff2="sand">Sand</button>
+        <button type="button" class="sec" data-stoff2="russ">Ruß</button>
+        <button type="button" class="sec" data-stoff2="kupfer">Kupfer</button>
+        <button type="button" class="sec" data-stoff2="zink">Zink</button>
+        <button type="button" class="sec" data-stoff2="stickstoff">Stickstoff</button>
+        <button type="button" class="sec" data-stoff2="sauerstoff">Sauerstoff</button>
+      </div>
+    </div>
+    <div class="gruppe" data-modus-teil="mischen" hidden>
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" id="zusammen">Zusammengeben</button>
+        <button type="button" id="nochmal" class="sec">Wieder trennen</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschriftung" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" id="pause" class="sec" aria-pressed="false">Pause</button>
+        <button type="button" class="sec" data-vollbild="#film">Vollbild</button>
+      </div>
+    </div>
+    <div class="gruppe nur-lehrer" style="border-color:var(--rot)">
+      <h3 style="color:var(--rot)">Für den Beamer</h3>
+      <div class="knoepfe">
+        <button type="button" id="immer" class="sec" aria-pressed="false">Einordnung sofort zeigen</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Reinstoff oder Gemisch?</h2>
+    <p>Ein <strong>Reinstoff</strong> besteht nur aus einer einzigen Teilchensorte. Destilliertes Wasser enthält nur Wasserteilchen, ein Kupferblech nur Kupferteilchen. Jeder Reinstoff hat feste, typische <strong>Stoffeigenschaften</strong>, zum Beispiel eine bestimmte Schmelz- und Siedetemperatur. Die meisten Stoffe in unserem Alltag sind aber keine Reinstoffe, sondern <strong>Stoffgemische</strong>. In einem Gemisch sind mindestens zwei Reinstoffe enthalten, also auch mindestens zwei Teilchensorten.</p>
+    <p>Stoffgemische kann man auf zwei Ebenen betrachten. Auf der <strong>Stoffebene</strong> beschreibt man, was man mit den Augen oder mit einer Lupe sieht. Auf der <strong>Teilchenebene</strong> stellt man sich vor, wie die kleinsten Teilchen angeordnet sind. Sieht ein Gemisch völlig einheitlich aus, sodass man die Bestandteile selbst mit einem Mikroskop nicht unterscheiden kann, nennt man es <strong>homogen</strong>. Auf der Teilchenebene sind dann einzelne Teilchen gleichmäßig zwischen den anderen verteilt. Zu den homogenen Gemischen gehören die <strong>Lösung</strong> wie Salzwasser oder Tee, das <strong>Gasgemisch</strong> wie Luft und die <strong>Legierung</strong> wie Messing aus Kupfer und Zink.</p>
+    <p>Kann man die Bestandteile erkennen, weil das Gemisch trüb ist oder man Körnchen, Tröpfchen oder Flocken sieht, ist es <strong>heterogen</strong>. Auf der Teilchenebene bilden die Teilchen eines Stoffes dann Gruppen, die zwischen den Teilchen des anderen Stoffes liegen. Schwebt ein Feststoff in einer Flüssigkeit, spricht man von einer <strong>Suspension</strong>, zum Beispiel bei Wasserfarbe. Sind Tröpfchen einer Flüssigkeit in einer anderen Flüssigkeit verteilt, ist es eine <strong>Emulsion</strong> wie Milch. Schweben Flüssigkeitströpfchen in einem Gas, entsteht <strong>Nebel</strong>, schweben Feststoffteilchen in einem Gas, entsteht <strong>Rauch</strong>. Ein Gemisch aus verschiedenen Feststoffen wie Sand und Salz nennt man <strong>Gemenge</strong>.</p>
+  </section>
+
+  <section>
+    <h2>Überblick über die Gemischtypen</h2>
+    <div class="tabelle">
+    <table class="uebersicht">
+      <thead><tr><th>Gemischtyp</th><th>Was ist gemischt?</th><th>Stoffebene</th><th>Teilchenebene</th><th>Beispiel</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Lösung</strong></td><td>Feststoff, Flüssigkeit oder Gas in einer Flüssigkeit</td><td>homogen, klar</td><td>einzelne Teilchen verteilt</td><td>Salzwasser, Tee</td></tr>
+        <tr><td><strong>Gasgemisch</strong></td><td>Gas in Gas</td><td>homogen</td><td>einzelne Teilchen verteilt</td><td>Luft</td></tr>
+        <tr><td><strong>Legierung</strong></td><td>Metall in Metall</td><td>homogen</td><td>einzelne Teilchen verteilt</td><td>Messing, Bronze</td></tr>
+        <tr><td><strong>Suspension</strong></td><td>Feststoff in Flüssigkeit</td><td>heterogen, trüb</td><td>Gruppen von Teilchen</td><td>Wasserfarbe, Orangensaft mit Fruchtfleisch</td></tr>
+        <tr><td><strong>Emulsion</strong></td><td>Flüssigkeit in Flüssigkeit</td><td>heterogen, trüb</td><td>Gruppen von Teilchen (Tröpfchen)</td><td>Milch, Handcreme</td></tr>
+        <tr><td><strong>Nebel</strong></td><td>Flüssigkeit in Gas</td><td>heterogen</td><td>Gruppen von Teilchen (Tröpfchen)</td><td>Nebel, Sprühnebel</td></tr>
+        <tr><td><strong>Rauch</strong></td><td>Feststoff in Gas</td><td>heterogen</td><td>Gruppen von Teilchen</td><td>Kerzenrauch, Staub</td></tr>
+        <tr><td><strong>Gemenge</strong></td><td>Feststoff in Feststoff</td><td>heterogen</td><td>Gruppen von Teilchen (Körnchen)</td><td>Sand und Salz, Granit, Müsli</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sortierspiel</h2>
+    <p>Ziehe jede Karte in die passende Spalte. Du kannst auch erst eine Karte und dann eine Spalte antippen.</p>
+    <div id="stapel" aria-label="Noch nicht sortierte Karten"></div>
+    <div class="spalten">
+      <div class="ablage" data-art="rein" tabindex="0" role="button" aria-label="Spalte Reinstoff"><h3>Reinstoff</h3><div class="liste"></div></div>
+      <div class="ablage" data-art="homogen" tabindex="0" role="button" aria-label="Spalte homogenes Gemisch"><h3>Homogenes Gemisch</h3><div class="liste"></div></div>
+      <div class="ablage" data-art="heterogen" tabindex="0" role="button" aria-label="Spalte heterogenes Gemisch"><h3>Heterogenes Gemisch</h3><div class="liste"></div></div>
+    </div>
+    <p class="rueckmeldung" id="sort-meldung" aria-live="polite"></p>
+    <div class="knoepfe">
+      <button type="button" id="sort-neu" class="sec">Neu mischen</button>
+      <button type="button" id="sort-loesung" class="sec nur-lehrer" style="border-color:var(--rot)">Lösung zeigen</button>
+    </div>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Stoffebene: Beide Flüssigkeiten sind klar und farblos und sehen gleich aus. Teilchenebene: Im destillierten Wasser gibt es nur eine Teilchensorte, die Wasserteilchen. Es ist ein Reinstoff. Im Salzwasser sind zusätzlich einzelne Salzteilchen gleichmäßig zwischen den Wasserteilchen verteilt. Es ist ein homogenes Gemisch, eine Lösung.</li>
+      <li>Im Kupfer gibt es nur Kupferteilchen. Im Messing sitzen einzelne Zinkteilchen zwischen den Kupferteilchen. Da Messing zwei Teilchensorten enthält, ist es ein Gemisch. Weil die Zinkteilchen einzeln und gleichmäßig verteilt sind, sieht man sie nicht: Messing ist ein homogenes Gemisch, eine Legierung.</li>
+      <li>Gemeinsamkeit: In beiden Gemischen liegen Gruppen von Teilchen zwischen den Wasserteilchen, beide sind heterogen und trüb. Unterschied: Bei der Wasserfarbe sind es Gruppen aus Teilchen eines Feststoffs (Suspension), bei der Milch Tröpfchen aus Teilchen einer Flüssigkeit, dem Fett (Emulsion).</li>
+      <li>Beim Nebel schweben Tröpfchen, also Gruppen aus Wasserteilchen, zwischen den Gasteilchen der Luft. Beim Rauch schweben Gruppen aus Teilchen eines Feststoffs, dem Ruß, zwischen den Gasteilchen.</li>
+      <li>Homogen: Die Teilchen der verschiedenen Stoffe sind einzeln und gleichmäßig verteilt. Heterogen: Die Teilchen eines Stoffes bilden Gruppen (Körnchen, Tröpfchen, Flocken), die zwischen den Teilchen des anderen Stoffes liegen.</li>
+      <li>Wasser und Salz: Lösung (homogen), die Salzteilchen verteilen sich einzeln. Wasser und Sand: Suspension (heterogen), die Sandteilchen bleiben in Gruppen zusammen. Wasser und Öl: Emulsion (heterogen), Öltröpfchen sind im Wasser verteilt. Der Unterschied liegt darin, ob sich die Teilchen einzeln verteilen (der Stoff löst sich) oder in Gruppen zusammenbleiben, und ob diese Gruppen fest oder flüssig sind.</li>
+      <li>Es kommt nur mehr vom selben Stoff dazu. Es gibt weiterhin nur eine Teilchensorte, deshalb bleibt es ein Reinstoff.</li>
+      <li>Im Leitungswasser sind Mineralstoffe (zum Beispiel Kalk) gelöst, es enthält also mehr als eine Teilchensorte. Da man die gelösten Stoffe nicht sieht, ist es ein homogenes Gemisch, eine Lösung. Beim Eindampfen bleibt ein weißer Rand zurück.</li>
+    </ol>
+    <h3>Lösung Sortierspiel</h3>
+    <p><strong>Reinstoff:</strong> destilliertes Wasser, Zucker, reines Gold, Sauerstoff. <strong>Homogenes Gemisch:</strong> Leitungswasser, Tee, Luft, Messing. <strong>Heterogenes Gemisch:</strong> Milch, Handcreme, Orangensaft mit Fruchtfleisch, Nebel, Rauch, Granit, Müsli.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Die Teilchen sind bewusst als einfache Kugeln dargestellt, ohne Unterscheidung von Atomen, Molekülen oder Ionen, passend zum Teilchenmodell in IF1. Die Farben sind Modellfarben und sagen nichts über die echte Farbe der Stoffe aus. Dass Salz in Wasser als Ionen vorliegt, wird erst in IF6 thematisiert. Ein Tröpfchen oder Rußkörnchen besteht in Wirklichkeit aus Milliarden von Teilchen. Die Gruppen in der Animation sind stark verkleinert, damit man sie im Zoomkreis überhaupt erkennt.</p>
+    <p>Die Proben sind vereinfacht: Milch enthält neben Fetttröpfchen auch gelöste Stoffe und Eiweiß, Rauch auch weitere Gase, Luft auch Argon und Kohlenstoffdioxid. Im Modus „Selbst mischen“ wird der Weg zum Gemisch genannt, aber nicht gezeigt, zum Beispiel das Schmelzen bei der Legierung oder das Schütteln bei der Emulsion.</p>
+    <p>Fehlvorstellungen aufgreifen: „Klar heißt rein“ (Leitungswasser, Salzwasser), „gelöstes Salz ist verschwunden“ (die Teilchen sind noch da, nur einzeln verteilt), „Luft ist ein Stoff“. Im Alltag bedeutet „rein“ oft nur „sauber“, in der Chemie dagegen „nur eine Teilchensorte“. Mit „Einordnung sofort zeigen“ steht die Lösung gleich im Bild, das spart im Unterrichtsgespräch Zeit. Die Seite bereitet die Stofftrennverfahren vor: Das Gemenge aus Sand, Salz und Eisenpulver lässt sich später mit Magnet, Lösen, Filtrieren und Eindampfen trennen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Reinstoff</dt><dd>Stoff, der nur aus einer Teilchensorte besteht und feste Stoffeigenschaften hat.</dd>
+      <dt>Stoffgemisch</dt><dd>Mischung aus mindestens zwei Reinstoffen, also aus mindestens zwei Teilchensorten.</dd>
+      <dt>Stoffeigenschaften</dt><dd>Merkmale, an denen man einen Stoff erkennt, zum Beispiel Farbe, Schmelz- und Siedetemperatur.</dd>
+      <dt>Stoffebene</dt><dd>Betrachtung dessen, was man mit den Sinnen oder mit einer Lupe wahrnimmt.</dd>
+      <dt>Teilchenebene</dt><dd>Vorstellung davon, wie die kleinsten Teilchen eines Stoffes angeordnet sind und sich bewegen.</dd>
+      <dt>Homogen</dt><dd>Einheitlich. Die Bestandteile sind selbst mit dem Mikroskop nicht zu unterscheiden, die Teilchen sind einzeln verteilt.</dd>
+      <dt>Heterogen</dt><dd>Uneinheitlich. Die Bestandteile sind zu erkennen, die Teilchen eines Stoffes bilden Gruppen.</dd>
+      <dt>Lösung</dt><dd>Homogenes Gemisch eines Feststoffs, einer Flüssigkeit oder eines Gases in einer Flüssigkeit.</dd>
+      <dt>Gasgemisch</dt><dd>Homogenes Gemisch verschiedener Gase.</dd>
+      <dt>Legierung</dt><dd>Homogenes Gemisch verschiedener Metalle.</dd>
+      <dt>Suspension</dt><dd>Heterogenes Gemisch eines Feststoffs in einer Flüssigkeit.</dd>
+      <dt>Emulsion</dt><dd>Heterogenes Gemisch einer Flüssigkeit in einer anderen Flüssigkeit.</dd>
+      <dt>Nebel</dt><dd>Heterogenes Gemisch einer Flüssigkeit in einem Gas.</dd>
+      <dt>Rauch</dt><dd>Heterogenes Gemisch eines Feststoffs in einem Gas.</dd>
+      <dt>Gemenge</dt><dd>Heterogenes Gemisch verschiedener Feststoffe.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="gemische.js"></script>
+<script src="sortieren.js"></script>
+</body>
+</html>

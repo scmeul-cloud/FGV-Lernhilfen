@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3D-Probe: Fehler im Labor · Interaktive Übungen</title>
+<meta name="claude:search" content="Sicherheitsbelehrung für den Chemieunterricht: Fehlersuchbild mit acht Verstößen gegen die Laborregeln, interaktiver Raumplan des Chemieraums mit Not-Aus, Augendusche, Notdusche, Feuerlöscher, Löschdecke und Fluchtweg, Zuordnungsspiel zu den neun GHS-Gefahrenpiktogrammen. Mit Aufgaben, Glossar, Lehrerlösungen und druckbarer Belehrungsliste.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+#labor3d{position:relative;border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:4px 4px 0 var(--chem);background:#dfe6ec;touch-action:none}
+#labor3d canvas{display:block}
+.l3-leiste{display:flex;justify-content:space-between;align-items:center;gap:var(--k);flex-wrap:wrap;margin:var(--k) 0 0}
+.meldung{min-height:calc(2*var(--k));margin:0 0 var(--k);padding:calc(var(--k)/2 - 2px) calc(var(--k)/2);border:2px solid var(--line);border-radius:var(--radius);background:var(--bg2)}
+.meldung.ok{border-color:var(--ok)}
+#l3-zaehler{font-family:var(--hand);font-size:20px;font-weight:700;color:var(--chem)}
+</style>
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../index.html"><img src="../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../index.html">Start</a> › <a href="../index.html">Chemie Sek I</a> › <a href="index.html">Sicher experimentieren</a> › 3D-Probe</p>
+  <h1>Fehler im <mark>Labor</mark> (3D-Probe)</h1>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Im Bild sind acht Fehler versteckt. Dreh die Szene mit dem Finger, zoome mit zwei Fingern heran und tippe jeden Fehler an.</li>
+      <li>Schreibe zu jedem Fehler die passende Laborregel in dein Heft.</li>
+    </ol>
+  </section>
+  <div id="l3-meldung" class="meldung" aria-live="polite">Tippe auf einen Fehler.</div>
+  <div id="labor3d" role="img" aria-label="3D-Laborszene mit fünf Schülerinnen und Schülern an einem Labortisch. Acht Fehler sind versteckt."></div>
+  <div class="l3-leiste"><span id="l3-zaehler"></span></div>
+  <h2>Gefundene Fehler</h2>
+  <ol id="l3-liste"></ol>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+<script type="module" src="labor3d.js"></script>
+</body>
+</html>

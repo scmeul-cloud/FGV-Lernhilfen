@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Enzyme als Biokatalysatoren · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zu Enzymen als Biokatalysatoren für die Einführungsphase Biologie: Aktivierungsenergie, Übergangszustand und Reaktionsenergie im Energiediagramm, Zerfall von Wasserstoffperoxid ohne Enzym und mit Katalase im Vergleich, Enzym wird nicht verbraucht. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Enzyme als Biokatalysatoren</p>
+  <h1>Enzyme als <mark>Biokatalysatoren</mark></h1>
+  <p>Papier brennt, aber es entzündet sich nicht von selbst. Zucker enthält viel Energie, trotzdem bleibt er in der Dose jahrelang unverändert. In deinen Zellen wird er dagegen bei 37 °C in kurzer Zeit abgebaut. Möglich machen das die Enzyme.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Bewege den Regler langsam von links nach rechts. Beschreibe, wie sich die Energie und die Bindungen der Moleküle verändern. Verwende die Begriffe <strong>Aktivierungsenergie</strong> und <strong>Übergangszustand</strong>.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre mit dem Energiediagramm, warum Wasserstoffperoxid Energie freisetzt, wenn es zerfällt, und trotzdem nicht sofort von selbst zerfällt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Vergleiche die beiden Energiediagramme. Nenne, was gleich ist und was sich unterscheidet.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Starte die Zählung bei 5 °C, 20 °C und 37 °C jeweils neu und notiere nach 20 s beide Zahlen in einer Tabelle. Beschreibe und erkläre den Einfluss der Temperatur.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Eine Schülerin sagt: „Statt Enzyme zu benutzen, könnte der Körper einfach heißer werden.“ Nimm dazu Stellung.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Lass die Reaktion mit 0, 1, 2 und 4 Enzymmolekülen ablaufen. Beschreibe die Kurven im Diagramm.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Begründe mit deinen Beobachtungen, welche dieser Aussagen richtig sind: a) Enzyme werden bei der Reaktion verbraucht. b) Mehr Enzym liefert am Ende mehr Produkt. c) Mehr Enzym macht die Reaktion schneller.</li>
+      <li><span class="niveau">●●●</span> Zeichne ein beschriftetes Energiediagramm für den Abbau eines Stoffes ohne und mit Enzym. Trage ein: Ausgangsstoffe, Produkte, beide Aktivierungsenergien und die Reaktionsenergie. Erkläre anschließend den Begriff <strong>Biokatalysator</strong>.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Aktivierungs&shy;energie</button>
+    <button type="button" class="sec" data-teil="2">2 · Ohne und mit Enzym</button>
+    <button type="button" class="sec" data-teil="3">3 · Enzyme werden nicht verbraucht</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Der Berg vor der Reaktion</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Energiediagramm für den Zerfall von Wasserstoffperoxid ohne Enzym. Eine Kugel wandert über den Energieberg, daneben sind die Moleküle vergrößert dargestellt."></canvas></div>
+      <label class="zeit"><span>Reaktion</span><input type="range" id="weg1" min="0" max="1" step="0.005" value="0"><output id="wegWert1">0 %</output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>In deinen Zellen entsteht als Nebenprodukt <strong>Wasserstoffperoxid</strong> (H₂O₂), ein Zellgift. Es kann zu Wasser und Sauerstoff zerfallen:</p>
+    <p class="formel">2 H₂O₂ → 2 H₂O + O₂</p>
+    <p>Die <strong>Produkte</strong> enthalten weniger Energie als die Ausgangsstoffe. Der Unterschied heißt <strong>Reaktionsenergie</strong>. Er wird bei der Reaktion frei, die Reaktion ist <strong>exotherm</strong>. Eigentlich müsste das Wasserstoffperoxid also von allein zerfallen. Das geschieht aber nur sehr langsam.</p>
+    <p>Der Grund ist ein Energieberg. Bevor neue Bindungen entstehen können, müssen alte Bindungen gelockert werden. Dafür brauchen die Moleküle zuerst Energie. Diese Mindestenergie nennt man <strong>Aktivierungsenergie</strong>. Auf dem Gipfel des Bergs befindet sich der <strong>Übergangszustand</strong>: Die alten Bindungen sind fast gelöst, die neuen noch nicht fertig. Erst danach geht es bergab, und Energie wird frei. Beim Papier liefert das Streichholz die Aktivierungsenergie.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Enzyme senken die Aktivierungsenergie</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Zwei Energiediagramme nebeneinander. Ohne Enzym rollen die Moleküle fast immer zurück, mit Katalase überwinden viele den niedrigen Energieberg. Darunter zählen Balken die umgesetzten Moleküle."></canvas></div>
+      <label class="zeit"><span>Temperatur</span><input type="range" id="temp2" min="5" max="40" step="1" value="37"><output id="tempWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="neu2">Zählung neu starten</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Die Teilchen einer Lösung bewegen sich ständig und stoßen zusammen. Dabei erhalten sie unterschiedlich viel Energie. Nur wenige haben zufällig genug, um den Berg zu überwinden. Alle anderen „rollen“ zurück und bleiben Wasserstoffperoxid. Bei höherer Temperatur haben mehr Teilchen viel Energie, die Reaktion wird schneller.</p>
+    <p>Mit dem Enzym <strong>Katalase</strong> läuft die Reaktion auf einem anderen Weg ab. Das Wasserstoffperoxid wird an das Enzym gebunden, und seine Bindungen werden dabei gelockert. Die Aktivierungsenergie sinkt von etwa 75 kJ/mol auf etwa 23 kJ/mol. Nun reicht schon die Energie bei Körpertemperatur für sehr viele Moleküle aus. Ein Stoff, der eine Reaktion auf diese Weise beschleunigt und danach unverändert vorliegt, heißt <strong>Katalysator</strong>. Enzyme sind Katalysatoren in Lebewesen, also <strong>Biokatalysatoren</strong>.</p>
+    <p>Anfang und Ende des Diagramms sind in beiden Fällen gleich hoch. Ein Enzym ändert die <strong>Reaktionsenergie</strong> nicht. Es kann auch keine Reaktion ermöglichen, die energetisch gar nicht möglich ist. Es sorgt nur dafür, dass eine mögliche Reaktion schnell genug abläuft. Einfach stärker zu heizen wäre für ein Lebewesen keine Lösung, denn bei hohen Temperaturen verlieren Proteine ihre Struktur.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Ein Enzym arbeitet immer wieder</h2>
+    <p>Stelle ein, wie viele Enzymmoleküle in der Lösung sind. Frühere Durchgänge bleiben als gestrichelte Kurven stehen.</p>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Lupe mit Katalase und zwanzig Molekülen Wasserstoffperoxid, daneben die Zahl der umgesetzten Moleküle in Abhängigkeit von der Zeit"></canvas></div>
+      <label class="zeit"><span>Enzyme</span><input type="range" id="zahl3" min="0" max="4" step="1" value="2"><output id="zahlWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="neu3">Noch einmal</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Ein Molekül Wasserstoffperoxid gelangt in das <strong>aktive Zentrum</strong> der Katalase, eine Tasche an der Oberfläche des Enzyms. Dort wird es umgesetzt. Den Stoff, den ein Enzym umsetzt, nennt man <strong>Substrat</strong>. Danach verlassen die Produkte das aktive Zentrum, und das Enzym sieht genauso aus wie vorher. Es kann sofort das nächste Molekül aufnehmen.</p>
+    <p>Man schreibt das kurz so (E: Enzym, S: Substrat, ES: <strong>Enzym-Substrat-Komplex</strong>, P: Produkt):</p>
+    <p class="formel">E + S ⇌ ES → E + P</p>
+    <p>Weil Enzyme nicht verbraucht werden, genügen sehr kleine Mengen. Ein einziges Molekül Katalase kann in einer Sekunde mehrere Millionen Moleküle Wasserstoffperoxid umsetzen. Mehr Enzym macht die Reaktion schneller. Die Menge an Produkt am Ende hängt aber nur davon ab, wie viel Substrat vorhanden war.</p>
+    <p>Wie ein Enzym sein Substrat erkennt, erfährst du auf der Seite <a href="../spezifitaet/index.html">Spezifität der Enzyme</a>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Zuerst steigt die Energie an. Die Bindungen in den beiden Molekülen Wasserstoffperoxid werden gedehnt und gelockert. Auf dem Gipfel ist der Übergangszustand erreicht. Die Energie bis dorthin ist die Aktivierungsenergie (75 kJ/mol). Danach bilden sich neue Bindungen, Wasser und Sauerstoff entstehen, und die Energie sinkt unter den Anfangswert.</li>
+      <li>Die Produkte Wasser und Sauerstoff liegen im Diagramm tiefer als Wasserstoffperoxid. Die Differenz von 98 kJ/mol wird frei. Vorher müssen die Moleküle aber die Aktivierungsenergie von 75 kJ/mol aufbringen. Bei Raumtemperatur haben nur äußerst wenige Moleküle so viel Energie. Deshalb zerfällt Wasserstoffperoxid ohne Hilfe sehr langsam.</li>
+      <li>Gleich sind die Energie der Ausgangsstoffe, die Energie der Produkte und damit die Reaktionsenergie. Unterschiedlich ist die Höhe des Energiebergs: 75 kJ/mol ohne Enzym, 23 kJ/mol mit Katalase.</li>
+      <li>Die Zahlen schwanken, weil die Energie der Teilchen zufällig verteilt ist. Nach 20 s sind mit Katalase bei 5 °C ungefähr 15, bei 20 °C ungefähr 25 und bei 37 °C ungefähr 35 Moleküle umgesetzt, ohne Enzym jeweils nur 0 bis etwa 3. Mit steigender Temperatur bewegen sich die Teilchen schneller. Ein größerer Anteil hat genug Energie, um den Berg zu überwinden.</li>
+      <li>Eine höhere Temperatur beschleunigt zwar die Reaktion. Ohne Enzym wären aber so hohe Temperaturen nötig, dass die Proteine des Körpers denaturieren und die Zellen absterben. Außerdem würden dann alle möglichen Reaktionen gleichzeitig schneller, auch unerwünschte. Enzyme beschleunigen dagegen gezielt einzelne Reaktionen bei Körpertemperatur. Die Aussage ist also nicht haltbar.</li>
+      <li>Ohne Enzym bleibt die Kurve bei null. Mit einem Enzymmolekül steigt sie langsam an, mit zwei steiler, mit vier am steilsten. Alle Kurven mit Enzym laufen auf denselben Endwert von 20 umgesetzten Molekülen zu. Gegen Ende werden sie flacher, weil nur noch wenig Substrat vorhanden ist.</li>
+      <li>a) Falsch: Die Zahl der Enzymmoleküle ist am Ende so groß wie am Anfang. b) Falsch: Der Endwert ist immer 20, er hängt nur von der Menge des Substrats ab. c) Richtig: Mit mehr Enzymmolekülen sind mehr aktive Zentren vorhanden, die Kurve steigt steiler an.</li>
+      <li>Das Diagramm zeigt zwei Kurven mit gemeinsamem Anfang und gemeinsamem Ende. Die Kurve ohne Enzym hat einen hohen Gipfel, die mit Enzym einen niedrigen. Die Aktivierungsenergien reichen jeweils vom Niveau der Ausgangsstoffe bis zum Gipfel, die Reaktionsenergie vom Niveau der Ausgangsstoffe bis zum Niveau der Produkte. Ein Biokatalysator ist ein Stoff in Lebewesen, der die Aktivierungsenergie einer Reaktion herabsetzt, sie dadurch beschleunigt und nach der Reaktion unverändert vorliegt.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltlicher Schwerpunkt Enzyme. Die Seite schließt an den Aufbau der Proteine an und bereitet die Seiten zur Spezifität und zur Enzymaktivität vor.</p>
+    <p><strong>Werte:</strong> 75 kJ/mol ohne Katalysator und 23 kJ/mol mit Katalase aus der Leber sind verbreitete Lehrbuchwerte (Tabelle nach Moelwyn-Hughes, Physical Chemistry). In der Literatur findet man für Katalase auch kleinere Werte. Die Energien gelten je Mol H₂O₂, die Reaktionsgleichung ist für zwei Moleküle geschrieben. Dargestellt ist vereinfacht „Energie“, genauer wären Enthalpie und freie Enthalpie zu unterscheiden.</p>
+    <p><strong>Teil 2:</strong> Der Unterschied ist im Modell stark verkleinert. Rechnet man mit der Arrhenius-Gleichung und gleichem Vorfaktor, ergibt sich bei 37 °C aus 75 und 23 kJ/mol ein Faktor von mehreren Hundert Millionen. In der Animation würde ohne Enzym dann nie ein Molekül umgesetzt. Der Regler endet bei 40 °C, weil die Denaturierung hier noch nicht behandelt wird.</p>
+    <p><strong>Grenzen des Modells:</strong> Der Übergangszustand in Teil 1 ist eine Veranschaulichung, der tatsächliche Zerfall verläuft in mehreren Schritten. Mit Enzym gibt es mehrere kleine Energieberge, hier ist nur der höchste gezeichnet. Der genaue Ablauf im aktiven Zentrum ist auf der Seite <a href="../enzymaktivitaet/index.html#teil2">Enzyme mit der Spritzentechnik, Teil 2</a> zu sehen. In Teil 3 ist die Geschwindigkeit stark verlangsamt.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Aktives Zentrum</dt><dd>Bereich eines Enzyms, meist eine Tasche, in dem das Substrat gebunden und umgesetzt wird.</dd>
+      <dt>Aktivierungsenergie</dt><dd>Mindestenergie, die Teilchen aufbringen müssen, damit eine Reaktion ablaufen kann.</dd>
+      <dt>Biokatalysator</dt><dd>Katalysator in Lebewesen. Die meisten Biokatalysatoren sind Enzyme.</dd>
+      <dt>Energiediagramm</dt><dd>Darstellung der Energie der Teilchen im Verlauf einer Reaktion.</dd>
+      <dt>Enzym</dt><dd>Biokatalysator, meist ein Protein, der eine bestimmte chemische Reaktion beschleunigt.</dd>
+      <dt>Enzym-Substrat-Komplex</dt><dd>Kurzzeitige Verbindung aus Enzym und gebundenem Substrat.</dd>
+      <dt>Exotherm</dt><dd>Eigenschaft einer Reaktion, bei der Wärme frei wird.</dd>
+      <dt>Katalase</dt><dd>Enzym, das Wasserstoffperoxid in Wasser und Sauerstoff zerlegt.</dd>
+      <dt>Katalysator</dt><dd>Stoff, der eine Reaktion beschleunigt, indem er die Aktivierungsenergie herabsetzt. Er liegt nach der Reaktion unverändert vor.</dd>
+      <dt>Produkt</dt><dd>Stoff, der bei einer Reaktion entsteht.</dd>
+      <dt>Reaktionsenergie</dt><dd>Unterschied zwischen der Energie der Ausgangsstoffe und der Energie der Produkte.</dd>
+      <dt>Substrat</dt><dd>Stoff, der von einem Enzym gebunden und umgesetzt wird.</dd>
+      <dt>Übergangszustand</dt><dd>Energiereichster Zustand auf dem Reaktionsweg. Alte Bindungen sind teilweise gelöst, neue erst teilweise gebildet.</dd>
+      <dt>Wasserstoffperoxid</dt><dd>Reaktionsfreudige Verbindung mit der Formel H₂O₂. Sie entsteht im Stoffwechsel und schädigt Zellen.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="biokat.js"></script>
+</body>
+</html>

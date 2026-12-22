@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Der Gasbrenner · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation eines Gasbrenners für den Chemieunterricht. Mit Reglern für Gas und Luft wechselt die Flamme zwischen gelber leuchtender und blauer rauschender Flamme, ein Temperaturfühler und eine Porzellanschale lassen sich in die Flamme halten. Im Übungsmodus klickt man die Anzünd-Reihenfolge durch und sieht die Folgen von Fehlern. Im Brenner-Führerschein stellen Schüler den Arbeitsplatz zusammen, bedienen den Brenner in strenger Reihenfolge und erhitzen ein Reagenzglas richtig. Mit Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../assets/style.css">
+<style>
+.reiter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 18px}
+.reiter button{background:var(--bg2);color:var(--ink)}
+.reiter button[aria-selected=true]{background:var(--chem);color:#fff}
+.labor{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:700px){.labor{grid-template-columns:minmax(0,1fr)}}
+/* Szene wie ein eingeklebtes Foto */
+.buehne{position:relative;background:#0f2740;padding:0;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem)}
+.buehne::before,.buehne::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none}
+.buehne::before{top:-18px;left:-26px;transform:rotate(-35deg)}
+.buehne::after{top:-18px;right:-26px;transform:rotate(35deg)}
+.buehne:fullscreen{border:0;outline:0;box-shadow:none}
+.buehne:fullscreen::before,.buehne:fullscreen::after{display:none}
+.buehne:fullscreen #szene{height:100vh;max-height:none;aspect-ratio:auto}
+.buehne:-webkit-full-screen #szene{height:100vh;max-height:none;aspect-ratio:auto}
+#szene{display:block;width:100%;aspect-ratio:3/4;max-height:74vh;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.steuer{display:flex;flex-direction:column;gap:14px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.gruppe:nth-of-type(odd){transform:rotate(-.25deg)}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.regler{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;margin:6px 0 10px}
+.regler label{font-weight:600}
+.regler output{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.regler input{grid-column:1/-1;width:100%;height:44px;accent-color:var(--chem)}
+#meldung{border-radius:var(--radius);padding:12px 16px;border:2px solid var(--line);background:light-dark(#fff8c4,#33301a);min-height:3.2em;box-shadow:3px 3px 0 var(--line)}
+#meldung strong{font-family:var(--hand);font-size:20px}
+#meldung.warn{border-color:var(--warn);background:light-dark(#fdecea,#3a1614)}
+#meldung.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#10301b)}
+#meldung strong{display:block}
+#zustand{font-weight:700}
+.protokoll ol{margin:0;padding-left:1.4em}
+.protokoll li{margin:4px 0}
+.protokoll li.erledigt{color:var(--ok)}
+.protokoll li.erledigt::marker{content:"✓  "}
+.protokoll .fehlerliste{color:var(--warn);margin-top:8px}
+.ueben-nur{display:none}
+body.ueben .ueben-nur{display:block}
+body.ueben .erkunden-nur{display:none}
+/* Brenner-Führerschein */
+.fs-nur{display:none}
+body.fs .fs-nur{display:block}
+body.fs .ueben-nur{display:block}
+body.fs .kein-fs{display:none}
+body.fs .labor{display:none}
+body.fs.fs-s2 .labor{display:grid}
+.stufen{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px;padding:0;list-style:none;counter-reset:st}
+.stufen li{flex:1 1 150px;border:2px solid var(--line);border-radius:var(--radius);padding:6px 12px;background:var(--bg2);font-weight:600;font-size:15px;color:var(--muted)}
+.stufen li::before{counter-increment:st;content:"Stufe " counter(st) ": ";font-family:var(--hand)}
+.stufen li:last-child::before{content:"Ziel: "}
+.stufen li.aktiv{border-color:var(--chem);color:var(--ink);box-shadow:3px 3px 0 var(--chem);background:light-dark(#eef3fa,#1f2a3a)}
+.stufen li.fertig{color:var(--ok);border-color:var(--ok)}
+.stufen li.fertig::after{content:" ✓"}
+.fs-panel[hidden]{display:none!important}
+.fs-meldung{border-radius:var(--radius);padding:12px 16px;border:2px solid var(--line);background:light-dark(#fff8c4,#33301a);min-height:3.2em;box-shadow:3px 3px 0 var(--line);margin-bottom:14px}
+.fs-meldung strong{font-family:var(--hand);font-size:20px;margin-right:.3em}
+.fs-meldung.warn{border-color:var(--warn);background:light-dark(#fdecea,#3a1614)}
+.fs-meldung.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#10301b)}
+.foto{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:6px 0 18px}
+.foto svg{display:block;width:100%;height:auto}
+.schrank{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:10px}
+.ding{flex-direction:column;gap:4px;background:var(--bg2);color:var(--ink);font-size:14px;font-weight:600;padding:8px 6px;min-height:118px;line-height:1.2}
+.ding svg{width:64px;height:56px}
+.ding[aria-pressed=true]{background:light-dark(#eef3fa,#1f2a3a);border-style:dashed;opacity:.55}
+.kontrollen{display:flex;flex-direction:column;gap:8px}
+.kontrollen button{justify-content:flex-start;text-align:left;background:var(--bg2);color:var(--ink);font-weight:400}
+.kontrollen button::before{content:"☐";font-size:22px;line-height:1;margin-right:4px}
+.kontrollen button[aria-pressed=true]{background:light-dark(#fff8c4,#33301a)}
+.kontrollen button[aria-pressed=true]::before{content:"☑"}
+.kontrollen button.richtig{border-color:var(--ok)}
+.kontrollen button.falsch{border-color:var(--warn)}
+.wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.wahl fieldset{border:2px solid var(--line);border-radius:var(--radius);background:var(--bg2);padding:8px 12px 12px;margin:0}
+.wahl legend{font-family:var(--hand);font-weight:700;font-size:20px;color:var(--chem);padding:0 4px}
+.wahl label{display:flex;gap:8px;align-items:center;min-height:38px;cursor:pointer}
+.wahl input{width:20px;height:20px;accent-color:var(--chem)}
+.fs-zwei{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.fs-zwei{grid-template-columns:minmax(0,1fr)}}
+.urkunde{max-width:640px;margin:10px auto 20px;background:#fffdf3;color:#1f2a24;border:3px double #365a87;border-radius:10px;padding:26px 30px;box-shadow:6px 6px 0 var(--chem);text-align:center}
+.urkunde h2{margin:0;color:#365a87;font-size:40px}
+.urkunde .name{font-family:var(--hand);font-size:32px;border-bottom:2px solid #1f2a24;min-height:1.4em;margin:14px auto 4px;max-width:420px}
+.urkunde table{margin:16px auto;border-collapse:collapse;text-align:left;font-size:16px}
+.urkunde td{padding:4px 12px;border-bottom:1px solid #cfd8e3}
+.urkunde .stempel{display:inline-block;margin-top:10px;font-family:var(--hand);font-weight:700;font-size:22px;color:#1e7a46;border:3px solid #1e7a46;border-radius:8px;padding:2px 14px;transform:rotate(-4deg)}
+.name-eingabe{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin:12px 0}
+.name-eingabe input{font:inherit;font-size:18px;padding:8px 12px;border-radius:8px;border:2px solid var(--line);background:var(--bg2);color:var(--ink);min-width:min(100%,260px)}
+.blase{animation:blase 1s infinite ease-in;transform-box:fill-box}
+.rg-schuetteln{animation:schuett .22s infinite alternate}
+@keyframes schuett{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.flackern{animation:flack .18s infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flack{from{transform:scaleY(1)}to{transform:scaleY(1.06)}}
+@keyframes blase{from{transform:translateY(0);opacity:1}to{transform:translateY(-26px);opacity:0}}
+@media print{
+  body.druck-urkunde{background:#fff}
+  body.druck-urkunde::before,body.druck-urkunde header,body.druck-urkunde footer{display:none!important}
+  body.druck-urkunde main>*:not(#fs-bereich){display:none!important}
+  body.druck-urkunde #fs-bereich>*:not(#fs-ende){display:none!important}
+  body.druck-urkunde #fs-ende>*:not(.urkunde){display:none!important}
+  body.druck-urkunde .urkunde{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../index.html"><img src="../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../index.html">Start</a> › <a href="../index.html">Chemie</a> › Gasbrenner</p>
+  <h1>Der <mark>Gasbrenner</mark></h1>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Schließe die <strong>Luftzufuhr</strong> ganz und schalte den Ton ein. Beschreibe Farbe, Form und Geräusch der Flamme.</li>
+      <li>Öffne die Luftzufuhr langsam bis zum Anschlag. Beschreibe, wie sich die Flamme dabei verändert.</li>
+      <li>Halte die <strong>Porzellanschale</strong> erst in die leuchtende und danach in die rauschende Flamme. Beschreibe deine Beobachtung und erkläre sie mit den Begriffen <strong>vollständige</strong> und <strong>unvollständige Verbrennung</strong>.</li>
+      <li>Miss mit dem <strong>Temperaturfühler</strong> an mehreren Stellen beider Flammen. Zeichne die rauschende Flamme ab und trage die heißeste und die kälteste Stelle mit ihren Temperaturen ein.</li>
+      <li>Erkläre, warum die rauschende Flamme heißer ist als die leuchtende.</li>
+      <li>Wechsle zu „Anzünden üben“. Finde die richtige Reihenfolge beim Anzünden und beim Ausschalten heraus und schreibe sie als Anleitung für deine Mitschüler auf.</li>
+      <li>Begründe, warum man den Gashahn erst öffnet, wenn das Streichholz schon brennt, und warum die Luftzufuhr beim Anzünden geschlossen sein muss.</li>
+      <li>Mache den Brenner-Führerschein. Schreibe danach auf, welche fünf Dinge du vor dem Anzünden auf deinen Tisch stellst und welche Kontrollen du durchführst.</li>
+      <li>Erkläre, was ein Siedeverzug ist und wie man ihn beim Erhitzen im Reagenzglas verhindert.</li>
+      <li>Nenne die Regeln für das Erhitzen einer Flüssigkeit im Reagenzglas und begründe jede Regel.</li>
+    </ol>
+  </section>
+
+  <div class="reiter" role="tablist" aria-label="Ansicht">
+    <button type="button" role="tab" id="tab-erkunden" aria-selected="true">Flamme erkunden</button>
+    <button type="button" role="tab" id="tab-ueben" aria-selected="false">Anzünden üben</button>
+    <button type="button" role="tab" id="tab-fs" aria-selected="false">Brenner-Führerschein</button>
+  </div>
+
+  <div id="fs-bereich" class="fs-nur">
+    <ol class="stufen" id="fs-stufen">
+      <li data-s="1">Arbeitsplatz vorbereiten</li>
+      <li data-s="2">Brenner bedienen</li>
+      <li data-s="3">Reagenzglas erhitzen</li>
+      <li data-s="4">Führerschein</li>
+    </ol>
+    <div id="fs-meldung" class="fs-meldung" aria-live="polite"></div>
+
+    <!-- Stufe 1 -->
+    <div class="fs-panel" id="fs-s1">
+      <div class="foto"><svg id="fs-tisch" viewBox="0 0 640 250" role="img" aria-label="Dein Arbeitsplatz am Labortisch"></svg></div>
+      <div id="fs-s1a">
+        <h3>Was holst du aus dem Schrank?</h3>
+        <p>Tippe auf alles, was du zum Arbeiten mit dem Gasbrenner brauchst. Es landet auf deinem Tisch. Tippst du noch einmal, legst du es zurück.</p>
+        <div class="schrank" id="fs-schrank"></div>
+        <div class="knoepfe" style="margin-top:14px"><button type="button" id="fs-pruefen1">Tisch prüfen</button></div>
+      </div>
+      <div id="fs-s1b" hidden>
+        <h3>Was erledigst du, bevor du anzündest?</h3>
+        <p>Kreuze alles an, was du vor dem Anzünden tun musst. Vorsicht, nicht alles stimmt.</p>
+        <div class="kontrollen" id="fs-kontrollen"></div>
+        <div class="knoepfe" style="margin-top:14px"><button type="button" id="fs-pruefen2">Prüfen</button></div>
+      </div>
+    </div>
+
+    <!-- Stufe 3 -->
+    <div class="fs-panel" id="fs-s3" hidden>
+      <p>Im Reagenzglas sollst du etwas Wasser erhitzen, bis es siedet. Stelle ein, wie du vorgehst, und drücke dann auf „Erhitzen“.</p>
+      <div class="fs-zwei">
+        <div class="foto rg-foto"><svg id="fs-rg" viewBox="0 0 520 400" role="img" aria-label="Reagenzglas über der Brennerflamme"></svg></div>
+        <div>
+          <div class="wahl" id="fs-wahl"></div>
+          <div class="knoepfe" style="margin-top:14px"><button type="button" id="fs-erhitzen">Erhitzen</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ziel -->
+    <div class="fs-panel" id="fs-ende" hidden>
+      <div class="name-eingabe"><label for="fs-name"><strong>Dein Name:</strong></label><input id="fs-name" type="text" autocomplete="off" maxlength="40" placeholder="Vor- und Nachname"></div>
+      <div class="urkunde">
+        <p style="margin:0;font-weight:600;letter-spacing:.08em">CHEMIE · KLASSE 7</p>
+        <h2>Brenner-Führerschein</h2>
+        <div class="name" id="fs-urkunde-name"></div>
+        <p style="margin:0 auto">hat gezeigt, dass sie oder er sicher mit dem Gasbrenner umgehen kann.</p>
+        <table id="fs-tabelle"></table>
+        <p id="fs-datum" style="margin:0 auto;font-size:15px"></p>
+        <span class="stempel">bestanden</span>
+      </div>
+      <div class="knoepfe" style="justify-content:center"><button type="button" id="fs-drucken">Führerschein drucken</button><button type="button" class="sec" id="fs-nochmal">Noch einmal von vorn</button></div>
+    </div>
+  </div>
+
+  <div class="labor">
+    <div class="buehne" id="buehne">
+      <canvas id="szene" width="480" height="640" aria-label="Gasbrenner mit Flamme, Gashahn und Luftregulierung"></canvas>
+    </div>
+
+    <div class="steuer">
+      <div id="meldung" aria-live="polite"><strong>Bereit.</strong>Verändere Gas und Luft mit den Reglern.</div>
+
+      <div class="gruppe">
+        <h3>Gas und Luft</h3>
+        <div class="knoepfe" style="margin-bottom:8px">
+          <button type="button" id="gashahn" class="sec">Gashahn öffnen</button>
+        </div>
+        <div class="regler">
+          <label for="gas">Gasmenge (Gasregulierung)</label><output id="gas-wert" for="gas">60 %</output>
+          <input type="range" id="gas" min="0" max="100" value="60">
+        </div>
+        <div class="regler">
+          <label for="luft">Luftzufuhr (Luftregulierung)</label><output id="luft-wert" for="luft">0 %</output>
+          <input type="range" id="luft" min="0" max="100" value="0">
+        </div>
+        <p style="margin:0">Flamme: <span id="zustand">aus</span></p>
+      </div>
+
+      <div class="gruppe">
+        <h3>Anzünden</h3>
+        <div class="knoepfe">
+          <button type="button" id="brille" class="sec">Schutzbrille aufsetzen</button>
+          <button type="button" id="streich-an" class="sec">Streichholz anzünden</button>
+          <button type="button" id="streich-halten" class="sec" disabled>An die Brenneröffnung halten</button>
+        </div>
+      </div>
+
+      <div class="gruppe kein-fs">
+        <h3>Untersuchen</h3>
+        <div class="knoepfe">
+          <button type="button" id="fuehler" class="sec" aria-pressed="false">Temperaturfühler</button>
+          <button type="button" id="schale" class="sec" aria-pressed="false">Porzellanschale</button>
+          <button type="button" id="beschriftung" class="sec" aria-pressed="false">Beschriftung</button>
+          <button type="button" id="ton" class="sec" aria-pressed="false">Ton</button>
+        </div>
+        <p id="fuehler-hinweis" style="margin:10px 0 0;font-size:15px;color:var(--muted)" hidden>Tippe oder ziehe mit dem Finger in die Szene, um die Spitze des Fühlers zu bewegen.</p>
+      </div>
+
+      <div class="gruppe protokoll ueben-nur">
+        <h3>Deine Schritte</h3>
+        <ol id="schritte"></ol>
+        <div id="fehlerliste" class="fehlerliste"></div>
+      </div>
+
+      <div class="knoepfe">
+        <button type="button" id="neustart" class="sec">Neu starten</button>
+        <button type="button" class="sec" data-vollbild="#buehne">Vollbild</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>So funktioniert der Gasbrenner</h2>
+    <p>Im Chemieraum erhitzt ihr Stoffe meistens mit dem <strong>Gasbrenner</strong>. Durch den <strong>Gasschlauch</strong> strömt <strong>Erdgas</strong>, das vor allem aus <strong>Methan</strong> besteht. Mit dem <strong>Gashahn</strong> am Tisch und der <strong>Gasregulierung</strong> am Brenner stellt man ein, wie viel Gas ausströmt. Das Gas tritt unten durch eine feine <strong>Düse</strong> in das <strong>Brennerrohr</strong> ein und reißt dabei durch die Öffnungen der <strong>Luftregulierung</strong> Luft mit. Damit das Gas brennen kann, braucht es den <strong>Sauerstoff</strong> aus der Luft.</p>
+    <p>Ist die Luftzufuhr geschlossen, findet das Gas erst am Rand der Flamme Sauerstoff. Es verbrennt <strong>unvollständig</strong>: Dabei entstehen winzige <strong>Rußteilchen</strong> aus <strong>Kohlenstoff</strong>, die in der Flamme glühen und gelb leuchten. Man spricht von der <strong>leuchtenden Flamme</strong>. Öffnet man die Luftzufuhr, mischen sich Gas und Luft schon im Brennerrohr. Das Gas verbrennt jetzt <strong>vollständig</strong>, die Flamme wird blau, kleiner und rauscht. In dieser <strong>rauschenden Flamme</strong> erkennt man einen hellblauen <strong>inneren Kegel</strong> aus noch unverbranntem Gas-Luft-Gemisch. Wo genau die Flamme am heißesten ist, findest du mit dem <strong>Temperaturfühler</strong> selbst heraus.</p>
+    <h3>Der Brenner-Führerschein</h3>
+    <p>Bevor du zum ersten Mal selbst mit dem Gasbrenner arbeitest, zeigst du im Brenner-Führerschein, dass du ihn sicher bedienen kannst. Zuerst stellst du deinen Arbeitsplatz zusammen: <strong>Schutzbrille</strong>, Gasbrenner, eine <strong>feuerfeste Unterlage</strong>, Streichhölzer und ein Becherglas mit Wasser für die abgebrannten Streichhölzer. Lange Haare bindest du zusammen, den <strong>Gasschlauch</strong> prüfst du auf Risse und steckst ihn fest auf. Beim Anzünden kommt es auf die Reihenfolge an: Schutzbrille auf, Luftzufuhr schließen, Streichholz anzünden, Gashahn öffnen und das Gas an der Brenneröffnung entzünden. Erst dann öffnest du die Luftzufuhr. Zum Ausschalten schließt du zuerst die Luftzufuhr und danach den Gashahn.</p>
+    <p>Oft erhitzt man Flüssigkeiten im <strong>Reagenzglas</strong>. Es wird höchstens zu einem Drittel gefüllt und mit der <strong>Reagenzglasklammer</strong> gehalten, weil das Glas sehr heiß wird. Man hält es schräg in die Flamme, die Öffnung zeigt dabei zur Wand und nie auf eine Person. Damit kein <strong>Siedeverzug</strong> entsteht, schüttelt man das Reagenzglas leicht hin und her. Beim Siedeverzug wird die Flüssigkeit am Boden über ihre Siedetemperatur erhitzt, ohne zu sieden. Plötzlich bildet sich eine große Dampfblase und schleudert die heiße Flüssigkeit aus dem Glas.</p>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Die Flamme ist gelb bis orange, groß, unruhig und flackert. Sie brennt fast lautlos.</li>
+      <li>Die Flamme wird kleiner, blau und ruhiger, ihre Form wird schärfer. Die gelbe Spitze verschwindet, ein hellblauer innerer Kegel wird sichtbar, und die Flamme rauscht immer lauter.</li>
+      <li>In der leuchtenden Flamme bildet sich an der Schale ein schwarzer Belag aus <strong>Ruß</strong> (Kohlenstoff). Bei geschlossener Luftzufuhr fehlt Sauerstoff, das Gas verbrennt unvollständig. In der rauschenden Flamme bildet sich kein Ruß, vorhandener Ruß verbrennt sogar. Hier ist genug Sauerstoff vorhanden, das Gas verbrennt vollständig.</li>
+      <li>Leuchtende Flamme: unten im Inneren etwa 400 bis 600 °C, oben bis etwa 1000 °C. Rauschende Flamme: im inneren Kegel nur etwa 300 bis 500 °C (kälteste Stelle in der Flamme), heißeste Stelle knapp über der Spitze des inneren Kegels mit etwa 1500 °C, im äußeren Flammenmantel etwa 1100 bis 1300 °C.</li>
+      <li>In der rauschenden Flamme ist das Gas schon im Brennerrohr mit Luft vermischt. Es findet überall genug Sauerstoff und verbrennt schnell und vollständig auf kleinem Raum. Dabei wird mehr Energie auf engem Raum frei. In der leuchtenden Flamme bekommt das Gas nur am Rand Sauerstoff, es verbrennt langsamer, unvollständig und in einer großen Flamme.</li>
+      <li>Anzünden: Schutzbrille aufsetzen (lange Haare zusammenbinden), Luftzufuhr schließen, Streichholz anzünden, Gashahn öffnen, Gas an der Brenneröffnung entzünden, Luftzufuhr öffnen, bis die Flamme rauscht. Ausschalten: Luftzufuhr schließen (leuchtende Flamme), dann Gashahn schließen.</li>
+      <li>Öffnet man den Gashahn zu früh, strömt Gas aus und bildet mit Luft ein entzündliches Gemisch. Beim Anzünden gibt es eine Stichflamme oder Verpuffung, die Haare und Gesicht verletzen kann. Ist die Luftzufuhr offen, kann das Gas-Luft-Gemisch im Rohr zünden: Die Flamme schlägt zurück und brennt unten an der Düse. Das Rohr wird sehr heiß, der Schlauch kann schmelzen. Die gelbe leuchtende Flamme ist außerdem gut zu sehen, man erkennt sofort, dass der Brenner brennt.</li>
+      <li>Auf den Tisch: Schutzbrille, Gasbrenner mit Schlauch, feuerfeste Unterlage, Streichhölzer, Becherglas mit Wasser für abgebrannte Streichhölzer. Kontrollen: lange Haare zusammenbinden und Schal ablegen, Schlauch auf Risse und Knicke prüfen, Schlauch fest auf Gashahn und Brenner stecken, Brenner standsicher und mit Abstand zur Tischkante aufstellen, Brennbares wegräumen.</li>
+      <li>Beim Siedeverzug wird eine Flüssigkeit über ihre Siedetemperatur erhitzt, ohne dass sich Dampfblasen bilden. Dann entsteht plötzlich eine große Dampfblase, die die heiße Flüssigkeit herausschleudert. Man verhindert ihn, indem man das Reagenzglas beim Erhitzen leicht schüttelt (im Becherglas: Siedesteinchen).</li>
+      <li>Höchstens zu einem Drittel füllen, damit nichts überschäumt. Mit der Reagenzglasklammer halten, weil das Glas heiß wird. Schräg halten, damit nicht nur der Boden erhitzt wird und Dampfblasen entweichen können. Öffnung zur Wand, damit Spritzer niemanden treffen. Leicht schütteln, um einen Siedeverzug zu vermeiden. Schutzbrille tragen.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Die Temperaturen im Modell sind Richtwerte aus der Schulliteratur (leuchtende Flamme bis etwa 1000 °C, rauschende Flamme bis etwa 1500 °C). Echte Werte hängen von Brennertyp, Gasart und Einstellung ab. Das Modell soll die Lage der Zonen zeigen, keine Messwerte ersetzen.</p>
+    <p>Die gelbe Farbe stammt von glühenden Kohlenstoffteilchen (Temperaturstrahlung). Das ist ein guter Anknüpfungspunkt für IF3 Verbrennung (vollständige und unvollständige Verbrennung, Sauerstoffmangel).</p>
+    <p>Als Realexperiment passt dazu: ein Holzstäbchen oder Magnesiastäbchen kurz quer durch die rauschende Flamme führen. Es verkohlt bzw. glüht am Rand, in der Mitte (innerer Kegel) kaum. Die Porzellanschale zeigt den Ruß in der leuchtenden Flamme.</p>
+    <p>Im Übungsmodus beginnt der Brenner absichtlich mit offener Luftzufuhr und ohne Schutzbrille. Fehler werden ohne Abbruch durchgespielt, damit die Folgen sichtbar werden. Am Ende listet die Seite die gemachten Fehler auf. Die Folgen sind vereinfacht dargestellt.</p>
+    <p>Brenner-Führerschein: Stufe 1 (Arbeitsplatz vorbereiten), Stufe 2 (Brenner bedienen) und Stufe 3 (Reagenzglas erhitzen). In Stufe 2 wird jeder falsche Handgriff sofort gestoppt und erklärt, anders als bei „Anzünden üben“, wo die Folgen durchgespielt werden. Am Ende erscheint ein Führerschein mit Namen und der Zahl der Fehlversuche je Stufe. Er lässt sich drucken oder am Tablet vorzeigen und eignet sich als Voraussetzung für das erste selbstständige Arbeiten am Brenner. Der Name wird nirgends gespeichert. Direktlink zum Führerschein: gasbrenner/index.html#fuehrerschein.</p>
+    <p>Im Vollbild (Knopf unter den Reglern) füllt die Szene den Beamer. Beschriftung und Temperaturfühler eignen sich gut für das Unterrichtsgespräch.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Gasbrenner</dt><dd>Gerät, in dem Gas mit Luft verbrannt wird, um Stoffe zu erhitzen. Bekannte Bauformen sind Bunsenbrenner und Teclubrenner.</dd>
+      <dt>Erdgas, Methan</dt><dd>Brennbares Gas aus der Gasleitung. Es besteht vor allem aus Methan, einer Verbindung aus Kohlenstoff und Wasserstoff.</dd>
+      <dt>Gashahn</dt><dd>Ventil am Labortisch, das die Gaszufuhr öffnet oder schließt.</dd>
+      <dt>Gasregulierung</dt><dd>Schraube oder Rad am Brenner, mit dem man die Gasmenge fein einstellt.</dd>
+      <dt>Düse</dt><dd>Feine Öffnung unten im Brenner, aus der das Gas in das Brennerrohr strömt.</dd>
+      <dt>Brennerrohr</dt><dd>Senkrechtes Rohr, in dem sich Gas und Luft mischen. Oben brennt die Flamme.</dd>
+      <dt>Luftregulierung</dt><dd>Drehbarer Ring oder Hülse mit Öffnungen, durch die Luft in das Brennerrohr gelangt.</dd>
+      <dt>Sauerstoff</dt><dd>Bestandteil der Luft (etwa ein Fünftel), ohne den keine Verbrennung möglich ist.</dd>
+      <dt>Leuchtende Flamme</dt><dd>Gelbe, flackernde Flamme bei geschlossener Luftzufuhr. Sie leuchtet durch glühende Rußteilchen.</dd>
+      <dt>Rauschende Flamme</dt><dd>Blaue, rauschende Flamme bei geöffneter Luftzufuhr. Sie ist heißer als die leuchtende Flamme.</dd>
+      <dt>Innerer Kegel</dt><dd>Hellblauer Bereich in der rauschenden Flamme aus noch unverbranntem Gas-Luft-Gemisch. Er ist vergleichsweise kühl.</dd>
+      <dt>Ruß, Kohlenstoff</dt><dd>Schwarze Teilchen aus Kohlenstoff, die bei Sauerstoffmangel entstehen.</dd>
+      <dt>Vollständige Verbrennung</dt><dd>Verbrennung mit genügend Sauerstoff. Es entsteht kein Ruß.</dd>
+      <dt>Unvollständige Verbrennung</dt><dd>Verbrennung bei Sauerstoffmangel. Dabei bildet sich Ruß.</dd>
+      <dt>Verpuffung</dt><dd>Plötzliches Abbrennen eines Gas-Luft-Gemisches mit einer Stichflamme.</dd>
+      <dt>Zurückschlagen</dt><dd>Die Flamme wandert in das Brennerrohr und brennt unten an der Düse weiter. Das Rohr wird dabei sehr heiß.</dd>
+      <dt>Feuerfeste Unterlage</dt><dd>Platte aus hitzebeständigem Material, auf die der Brenner gestellt wird. Sie schützt den Tisch.</dd>
+      <dt>Gasschlauch</dt><dd>Schlauch, der den Brenner mit dem Gashahn verbindet. Er muss unbeschädigt sein und fest sitzen.</dd>
+      <dt>Reagenzglasklammer</dt><dd>Holzklammer, mit der man ein Reagenzglas beim Erhitzen hält.</dd>
+      <dt>Siedeverzug</dt><dd>Eine Flüssigkeit wird über ihre Siedetemperatur erhitzt, ohne zu sieden, und spritzt dann plötzlich heraus.</dd>
+      <dt>Temperaturfühler</dt><dd>Messgerät für hohe Temperaturen, zum Beispiel ein Thermoelement.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/szene.js"></script>
+<script src="gasbrenner.js"></script>
+<script src="fuehrerschein.js"></script>
+</body>
+</html>

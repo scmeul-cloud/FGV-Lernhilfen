@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zellzyklus · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zum Zellzyklus für die Einführungsphase Biologie: Interphase mit G1-, S- und G2-Phase, Mitosephase und Zytokinese als Animation, DNA-Menge im Diagramm, G0-Phase und Kontrollpunkte bei Hautzellen, Leberzellen und Nervenzellen. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Zellzyklus</p>
+  <h1>Der <mark>Zellzyklus</mark></h1>
+  <p>Deine Haut erneuert sich ungefähr einmal im Monat, eine zerstörte Nervenzelle im Gehirn wird dagegen meist nicht ersetzt. Beide Zellen haben die gleiche Erbinformation. Warum teilt sich die eine ständig und die andere nie?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Lege eine Tabelle an mit den Spalten: Phase, Dauer, Vorgänge in der Zelle, Zahl der Chromatiden je Chromosom.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Lange nannte man die Interphase „Ruhephase“. Beurteile, ob diese Bezeichnung passt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Gib die DNA-Menge pro Zellkern nach 5, 15, 21 und 30 Stunden an.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Erkläre den Verlauf der Kurve. Gehe auf den Anstieg und auf den plötzlichen Abfall ein.</li>
+      <li><span class="niveau">●●○</span> Eine Körperzelle des Menschen hat 46 Chromosomen. Gib für die G₁-Phase, die G₂-Phase und für jede Tochterzelle die Zahl der Chromosomen und der Chromatiden an.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Vergleiche Hautstammzelle, Leberzelle und Nervenzelle. Beschreibe jeweils den Weg durch den Zellzyklus.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Erkläre, welche Aufgabe die <strong>Kontrollpunkte</strong> haben und was mit einer Zelle mit beschädigter DNA geschieht.</li>
+      <li><span class="niveau">●●●</span> Viele Medikamente gegen Krebs stören die Replikation oder die Mitose. Erkläre, warum sie Krebszellen treffen, warum dabei oft auch die Haare ausfallen und warum Nervenzellen durch diesen Wirkmechanismus kaum betroffen sind.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Ein Umlauf</button>
+    <button type="button" class="sec" data-teil="2">2 · DNA-Menge</button>
+    <button type="button" class="sec" data-teil="3">3 · G₀-Phase und Kontrolle</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Von einer Teilung zur nächsten</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Eine Zelle durchläuft den Zellzyklus. Rechts zeigt ein Ring die Phasen G1, S, G2 und M mit einer Zeitanzeige, darunter ist ein Chromosom mit einem oder zwei Chromatiden zu sehen."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="10" step="0.02" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Der <strong>Zellzyklus</strong> umfasst alle Vorgänge vom Entstehen einer Zelle bis zum Ende ihrer eigenen Teilung. Er besteht aus der langen <strong>Interphase</strong> und der kurzen <strong>Mitosephase</strong> (M-Phase). In der Animation dauert ein Umlauf 24 Stunden. Das ist ein typischer Wert für menschliche Zellen, die im Labor in einer Nährlösung wachsen. Die Mitose läuft hier in Zeitlupe ab, der Ring zeigt die richtigen Anteile.</p>
+    <p>Die Interphase besteht aus drei Abschnitten. In der <strong>G₁-Phase</strong> wächst die Zelle, stellt Proteine her und vermehrt ihre Zellorganellen. Das G steht für das englische Wort gap (Lücke). In der <strong>S-Phase</strong> (Synthesephase) findet die <strong>Replikation</strong> statt: Die DNA wird verdoppelt. Vorher besteht jedes Chromosom aus einem <strong>Chromatid</strong>, danach aus zwei genetisch gleichen <strong>Schwesterchromatiden</strong>. In der <strong>G₂-Phase</strong> prüft die Zelle die verdoppelte DNA, behebt Fehler und bildet Proteine für die Teilung.</p>
+    <p>Danach folgt die Mitosephase. Zuerst wird in der <strong>Mitose</strong> der Zellkern geteilt, die Schwesterchromatiden werden dabei auf zwei Zellkerne verteilt. Anschließend teilt sich in der <strong>Zytokinese</strong> das Zellplasma. Es entstehen zwei Tochterzellen mit gleicher Erbinformation. Was in der Mitose genau passiert, zeigt die Seite <a href="../mitose/index.html">Mitose</a>.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Wie viel DNA enthält der Zellkern?</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Diagramm der DNA-Menge pro Zellkern in Abhängigkeit von der Zeit über 36 Stunden, rechts ein Chromosom mit einem oder zwei Chromatiden."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="36" step="0.02" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Die DNA-Menge eines Zellkerns gibt man als Vielfaches von <strong>C</strong> an. 1C ist die DNA-Menge eines einfachen Chromosomensatzes mit Ein-Chromatid-Chromosomen, wie er in einer Eizelle oder Spermienzelle vorliegt. Körperzellen besitzen von jedem Chromosom zwei Exemplare, eines von der Mutter und eines vom Vater. Sie haben deshalb in der G₁-Phase die Menge <strong>2C</strong>.</p>
+    <p>In der S-Phase steigt der Wert auf <strong>4C</strong>. Der Anstieg ist nicht sprunghaft, weil die Replikation mehrere Stunden dauert. In der Mitose fällt der Wert wieder auf 2C, da sich die DNA auf zwei Zellkerne verteilt. Dabei geht keine DNA verloren.</p>
+    <p>Wichtig ist der Unterschied zwischen DNA-Menge und Chromosomenzahl. Man zählt Chromosomen an ihren <strong>Zentromeren</strong>. Ein Chromosom mit zwei Chromatiden bleibt ein einziges Chromosom. Durch die Replikation verdoppelt sich also die DNA-Menge, aber nicht die Zahl der Chromosomen.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Teilen oder nicht teilen?</h2>
+    <p>Wähle einen Zelltyp und verfolge den Weg der Zelle.</p>
+    <div class="knoepfe" role="group" aria-label="Zelltyp wählen">
+      <button type="button" class="sec" data-zelltyp="haut">Stammzelle der Haut</button>
+      <button type="button" class="sec" data-zelltyp="leber">Leberzelle</button>
+      <button type="button" class="sec" data-zelltyp="nerv">Nervenzelle</button>
+    </div>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Ring des Zellzyklus mit einem Abzweig in die G0-Phase. Eine Zelle wandert je nach Zelltyp durch den Ring oder in die G0-Phase."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="10" step="0.02" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Nicht jede Zelle teilt sich ständig. In der G₁-Phase entscheidet sich, ob eine Zelle in die S-Phase eintritt oder den Zellzyklus verlässt. Außerhalb des Zyklus befindet sie sich in der <strong>G₀-Phase</strong>. Sie teilt sich dort nicht, ist aber keineswegs untätig: Eine Leberzelle in der G₀-Phase baut Giftstoffe ab, eine Nervenzelle leitet Erregungen weiter.</p>
+    <p><strong>Stammzellen</strong> der Haut teilen sich regelmäßig und ersetzen abgestoßene Hautzellen. <strong>Leberzellen</strong> befinden sich meist in der G₀-Phase, können aber zurückkehren. Deshalb wächst die Leber nach, wenn ein Teil entfernt wurde. <strong>Nervenzellen</strong> haben sich stark spezialisiert und bleiben in der Regel dauerhaft in der G₀-Phase. Man nennt die Spezialisierung <strong>Differenzierung</strong>.</p>
+    <p>An mehreren <strong>Kontrollpunkten</strong> prüft die Zelle, ob es weitergehen darf. In der G₁-Phase müssen Größe, Nährstoffe und Wachstumssignale stimmen, und die DNA darf nicht beschädigt sein. Am Ende der G₂-Phase muss die DNA vollständig und fehlerfrei verdoppelt sein. In der Mitose wird geprüft, ob alle Chromosomen mit Spindelfasern verbunden sind. Ist etwas nicht in Ordnung, hält der Zyklus an. Die Zelle repariert den Schaden oder leitet ihren eigenen Tod ein, die <strong>Apoptose</strong>. In <strong>Krebszellen</strong> versagt diese Kontrolle. Sie teilen sich, obwohl sie es nicht sollten.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>G₁-Phase: 11 Stunden, Wachstum, Bildung von Proteinen und Organellen, ein Chromatid. S-Phase: 8 Stunden, Replikation der DNA, aus einem Chromatid werden zwei. G₂-Phase: 4 Stunden, Kontrolle und Reparatur der DNA, Vorbereitung der Teilung, zwei Chromatiden. Mitosephase: etwa 1 Stunde, Teilung des Zellkerns (Mitose) und des Zellplasmas (Zytokinese), zu Beginn zwei Chromatiden, am Ende eines.</li>
+      <li>Die Bezeichnung passt nicht. Im Mikroskop sieht man in der Interphase zwar kaum Veränderungen, die Zelle ist aber sehr aktiv: Sie wächst, betreibt Stoffwechsel, bildet Proteine und verdoppelt ihre DNA. Die Bezeichnung stammt aus einer Zeit, in der man nur die Bewegung der Chromosomen beobachten konnte.</li>
+      <li>5 Stunden: 2C. 15 Stunden: 3C. 21 Stunden: 4C. 30 Stunden: 2C.</li>
+      <li>In der G₁-Phase ist die Menge konstant bei 2C. In der S-Phase wird die DNA repliziert, deshalb steigt die Menge innerhalb von acht Stunden auf 4C. In der G₂-Phase bleibt sie konstant. In der Mitose werden die Schwesterchromatiden getrennt und auf zwei neue Zellkerne verteilt. Jeder enthält nur noch die Hälfte, also 2C. Der Abfall ist steil, weil dieser Schritt nur Minuten dauert.</li>
+      <li>G₁-Phase: 46 Chromosomen mit je einem Chromatid, also 46 Chromatiden. G₂-Phase: 46 Chromosomen mit je zwei Chromatiden, also 92 Chromatiden. Jede Tochterzelle: 46 Chromosomen mit je einem Chromatid, also 46 Chromatiden.</li>
+      <li>Hautstammzelle: durchläuft den Zyklus immer wieder. Leberzelle: befindet sich in der G₀-Phase, kehrt nach einer Verletzung über die G₁-Phase in den Zyklus zurück und verlässt ihn danach wieder. Nervenzelle: Ihre Vorläuferzelle teilt sich, danach verlässt die Tochterzelle den Zyklus in der G₁-Phase, differenziert sich und bleibt dauerhaft in der G₀-Phase.</li>
+      <li>Kontrollpunkte verhindern, dass eine Zelle mit unvollständiger oder beschädigter DNA sich teilt und Fehler weitergibt. Wird ein Schaden erkannt, hält der Zyklus an und die DNA wird repariert. Gelingt das nicht, leitet die Zelle die Apoptose ein oder sie teilt sich dauerhaft nicht mehr.</li>
+      <li>Die Medikamente wirken nur auf Zellen, die sich gerade teilen oder ihre DNA verdoppeln. Krebszellen teilen sich häufig und werden deshalb getroffen. Auch die Zellen in den Haarwurzeln, im Knochenmark und in der Darmschleimhaut teilen sich oft, daher kommt es zu Haarausfall und weiteren Nebenwirkungen. Nervenzellen befinden sich in der G₀-Phase. Sie replizieren ihre DNA nicht und durchlaufen keine Mitose. Einige Medikamente schädigen Nerven trotzdem, aber auf anderem Weg, zum Beispiel über die Mikrotubuli in den Nervenfasern.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltliche Schwerpunkte Zellzyklus: Regulation, Mitose, Zytokinese. Die Seite führt in das Thema ein. Die Phasen der Mitose werden hier nur gezeigt und auf der Folgeseite erarbeitet.</p>
+    <p><strong>Zahlenwerte:</strong> 24 Stunden mit G₁ 11 h, S 8 h, G₂ 4 h und M 1 h sind ein verbreitetes Lehrbuchbeispiel für sich schnell teilende menschliche Zellen in Kultur. Die Dauer schwankt stark, vor allem die der G₁-Phase. Frühe Embryonalzellen durchlaufen den Zyklus fast ohne G-Phasen. Eine Hautstammzelle im Körper teilt sich deutlich seltener als einmal am Tag, der Ring ist in Teil 3 nur ein Schema.</p>
+    <p><strong>Vereinfachungen:</strong> Die Modellzelle hat zwei Chromosomenpaare (2n = 4). Rot steht für die Chromosomen von der Mutter, blau für die vom Vater. In der Interphase sind Chromosomen nicht verdichtet, das Chromosom im Kasten ist nur zur Orientierung in der Transportform gezeichnet. Dass beide Tochterkerne am Ende gleich aussehen, ist gewollt. Auf Cycline und cyclinabhängige Kinasen wird verzichtet, sie lassen sich an den Kontrollpunkten ergänzen.</p>
+    <p><strong>Aussage zu Nervenzellen:</strong> In wenigen Hirnregionen werden bei Säugetieren auch nach der Geburt neue Nervenzellen aus Stammzellen gebildet. Wie viel davon beim erwachsenen Menschen stattfindet, ist umstritten. Ausgereifte Nervenzellen selbst teilen sich nicht mehr.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Apoptose</dt><dd>Programmierter Zelltod. Die Zelle baut sich geordnet selbst ab.</dd>
+      <dt>C-Wert</dt><dd>Maß für die DNA-Menge eines Zellkerns. 1C entspricht einem einfachen Chromosomensatz mit Ein-Chromatid-Chromosomen.</dd>
+      <dt>Chromatid</dt><dd>Längshälfte eines verdoppelten Chromosoms. Es enthält einen DNA-Doppelstrang.</dd>
+      <dt>Chromatin</dt><dd>Lockere Form der DNA mit ihren Proteinen in der Interphase.</dd>
+      <dt>Differenzierung</dt><dd>Spezialisierung einer Zelle auf eine bestimmte Aufgabe.</dd>
+      <dt>G₀-Phase</dt><dd>Zustand außerhalb des Zellzyklus, in dem sich eine Zelle nicht teilt.</dd>
+      <dt>G₁-Phase</dt><dd>Erster Abschnitt der Interphase, in dem die Zelle wächst.</dd>
+      <dt>G₂-Phase</dt><dd>Letzter Abschnitt der Interphase. Die Zelle kontrolliert die DNA und bereitet die Teilung vor.</dd>
+      <dt>Interphase</dt><dd>Zeitraum zwischen zwei Mitosephasen, bestehend aus G₁-, S- und G₂-Phase.</dd>
+      <dt>Kontrollpunkt</dt><dd>Stelle im Zellzyklus, an der die Zelle prüft, ob die Bedingungen für den nächsten Abschnitt erfüllt sind.</dd>
+      <dt>Mitose</dt><dd>Teilung des Zellkerns, bei der zwei Zellkerne mit gleicher Erbinformation entstehen.</dd>
+      <dt>Replikation</dt><dd>Verdopplung der DNA.</dd>
+      <dt>S-Phase</dt><dd>Synthesephase, Abschnitt der Interphase, in dem die DNA verdoppelt wird.</dd>
+      <dt>Schwesterchromatiden</dt><dd>Die beiden genetisch gleichen Chromatiden eines Chromosoms nach der Replikation.</dd>
+      <dt>Stammzelle</dt><dd>Wenig spezialisierte Zelle, die sich teilen und spezialisierte Zellen hervorbringen kann.</dd>
+      <dt>Zentromer</dt><dd>Einschnürung, an der die beiden Chromatiden eines Chromosoms zusammenhängen.</dd>
+      <dt>Zytokinese</dt><dd>Teilung des Zellplasmas, durch die zwei getrennte Tochterzellen entstehen.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../zellteilung.js"></script>
+<script src="zyklus.js"></script>
+</body>
+</html>

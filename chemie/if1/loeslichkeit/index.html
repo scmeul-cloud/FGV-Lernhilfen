@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Löslichkeit von Stoffen · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animationen zur Löslichkeit von Stoffen für IF1 Chemie: Kupfersulfat portionsweise in Wasser lösen bis zur gesättigten Lösung mit Bodenkörper und Teilchenlupe, Löslichkeiten verschiedener Stoffe im Vergleich, Löslichkeitskurven von Kaliumnitrat, Kochsalz, Alaun und Rohrzucker zum Ausprobieren, Alaunkristall züchten. Mit Fließtext, Aufgaben, Lehrerlösungen, Praktikum und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../manifest.webmanifest">
+<link rel="icon" href="../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../assets/style.css">
+<style>
+.film{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:24px 0 18px}
+.film::before,.film::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none;top:-18px}
+.film::before{left:-26px;transform:rotate(-35deg)}
+.film::after{right:-26px;transform:rotate(35deg)}
+.film canvas{display:block;width:100%;height:auto;background:#0b1d31}
+.untertitel{margin:0;max-width:none;background:#0b1d31;color:#eef3f8;text-align:center;padding:12px 18px 16px;font-size:17px;line-height:1.45;min-height:4.5em}
+.film:fullscreen{border:0;outline:0;box-shadow:none;display:flex;flex-direction:column;justify-content:center;background:#0b1d31}
+.film:fullscreen::before,.film:fullscreen::after{display:none}
+.film:fullscreen canvas{max-height:84vh;object-fit:contain}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-bottom:10px}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:12px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.regler{display:grid;grid-template-columns:auto minmax(0,1fr) 4.2em;align-items:center;gap:10px;margin:6px 0}
+.regler input{width:100%}
+.regler output{font-weight:700;text-align:right}
+.formel{font-size:19px;background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:10px 16px;display:inline-block;margin:0 0 1em}
+.niveau{font-family:var(--hand);color:var(--chem);font-weight:700;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../index.html"><img src="../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../index.html">Start</a> › <a href="../../index.html">Chemie</a> › IF1 Stoffe und Stoffeigenschaften › Löslichkeit</p>
+  <h1>Löslichkeit von <mark>Stoffen</mark></h1>
+  <p>Zucker verschwindet im Tee, Sand bleibt am Boden liegen. Doch auch Zucker lässt sich nicht unbegrenzt lösen. Finde heraus, wie viel von einem Stoff in Wasser passt und was die Temperatur damit zu tun hat.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> Gib im Versuch 1 portionsweise Kupfersulfat zu. Beschreibe deine Beobachtungen. Verwende dabei die Begriffe <strong>gesättigte Lösung</strong> und <strong>Bodenkörper</strong>.</li>
+      <li><span class="niveau">●●○</span> Erkläre mithilfe der Lupe, was beim Lösen von Kupfersulfat auf Teilchenebene passiert. Erkläre auch, warum die Lösung immer blauer wird.</li>
+      <li><span class="niveau">●○○</span> Ordne die Stoffe aus Abschnitt 2 nach ihrer Löslichkeit. Begründe, warum man für einen Vergleich immer dieselbe Wassermenge und dieselbe Temperatur wählen muss.</li>
+      <li><span class="niveau">●●○</span> Berechne, wie viel Kochsalz sich bei 20 °C höchstens in 250 g Wasser löst. Berechne außerdem, wie viel Wasser man mindestens braucht, um 9 g Kochsalz vollständig zu lösen.</li>
+      <li><span class="niveau">●○○</span> Lies im Löslichkeitsdiagramm ab, wie viel Kaliumnitrat sich bei 40 °C und bei 70 °C in 100 g Wasser löst.</li>
+      <li><span class="niveau">●●○</span> In 100 g Wasser mit 30 °C werden 80 g Kaliumnitrat gegeben. Entscheide mit dem Diagramm, ob die Lösung gesättigt ist und wie viel Bodenkörper entsteht. Bestimme, ab welcher Temperatur sich alles löst. Überprüfe deine Antwort mit der Animation.</li>
+      <li><span class="niveau">●●●</span> Eine gesättigte Kaliumnitratlösung aus 100 g Wasser wird von 60 °C auf 20 °C abgekühlt. Beschreibe, was du beobachtest, und berechne die Masse der entstehenden Kristalle. Erkläre, warum dieser Versuch mit Kochsalz kaum gelingt.</li>
+      <li><span class="niveau">●○○</span> Bestimme mit dem Diagramm die Temperatur, ab der sich mehr Alaun als Kochsalz in Wasser löst.</li>
+      <li><span class="niveau">●●○</span> Erkläre, warum der Alaunkristall im offenen Gefäß wächst. Zeichne dazu eine Skizze auf Teilchenebene.</li>
+      <li><span class="niveau">●●●</span> Bei 20 °C lösen sich 12 g Alaun in 100 g Wasser. Es sollen 336 g einer gesättigten Alaunlösung hergestellt werden. Berechne, wie viel Alaun und wie viel Wasser du dafür abwiegen musst.</li>
+      <li><span class="niveau">●●○</span> An heißen Sommertagen schwimmen Fische in kleinen Teichen oft dicht unter der Wasseroberfläche und schnappen nach Luft. Erkläre diese Beobachtung mit der Löslichkeit von Gasen.</li>
+    </ol>
+  </section>
+
+  <!-- A: Kupfersulfat lösen -->
+  <h2>1 · Wie viel Kupfersulfat löst sich?</h2>
+  <div class="film" id="filmA">
+    <canvas id="versuchA" style="aspect-ratio:720/420" aria-label="Becherglas mit 100 g Wasser, daneben ein Uhrglas mit blauem Kupfersulfat und eine Lupe mit der Teilchenansicht"></canvas>
+    <p class="untertitel" id="untertitelA" aria-live="polite"></p>
+  </div>
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" id="zugebenA">+ 5 g Kupfersulfat</button>
+        <button type="button" id="neuA" class="sec">Neu starten</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe">
+        <button type="button" id="beschrA" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" class="sec" data-vollbild="#filmA">Vollbild</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p>Gibt man eine kleine Portion blaues <strong>Kupfersulfat</strong> in Wasser und rührt um, verschwinden die Kristalle. Das Kupfersulfat hat sich <strong>gelöst</strong>, und es entsteht eine blaue <strong>Lösung</strong>. Das Wasser ist dabei das <strong>Lösungsmittel</strong>, das Kupfersulfat der <strong>gelöste Stoff</strong>. Im <strong>Teilchenmodell</strong> lösen sich die Kupfersulfat-Teilchen nach und nach aus dem <strong>Kristall</strong> und verteilen sich durch ihre ständige Bewegung gleichmäßig zwischen den Wasserteilchen. Die Teilchen sind also nicht verschwunden, sie sind nur so klein und so fein verteilt, dass man sie nicht mehr sieht. Je mehr Kupfersulfat gelöst ist, desto kräftiger wird die blaue Farbe.</p>
+    <p>Gibt man weiter Kupfersulfat hinzu, löst sich ab einer bestimmten Menge nichts mehr. Die Kristalle sinken auch nach dem Umrühren zu Boden. Die Lösung ist jetzt <strong>gesättigt</strong>. Den Feststoff, der sich nicht mehr löst und am Boden liegen bleibt, nennt man <strong>Bodenkörper</strong>. Eine Lösung, in der sich noch mehr Stoff lösen könnte, heißt <strong>ungesättigt</strong>. In 100 g Wasser lösen sich bei 20 °C höchstens 31,7 g Kupfersulfat.</p>
+  </section>
+
+  <!-- B: Vergleich -->
+  <h2>2 · Stoffe im Vergleich: die Löslichkeit</h2>
+  <p>Schätze zuerst die Reihenfolge. Decke dann die Stoffe einzeln auf.</p>
+  <div class="film">
+    <canvas id="vergleichB" style="aspect-ratio:720/400" aria-label="Balkendiagramm der Löslichkeiten verschiedener Stoffe in 100 g Wasser bei 20 °C"></canvas>
+  </div>
+  <div class="steuer">
+    <div class="gruppe" style="grid-column:1/-1">
+      <h3>Stoff aufdecken</h3>
+      <div class="knoepfe" id="knoepfeB"></div>
+      <div class="knoepfe" style="margin-top:8px">
+        <button type="button" id="alleB" class="sec">Alle zeigen</button>
+        <button type="button" id="resetB" class="sec">Zurücksetzen</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p>Nicht jeder Stoff löst sich gleich gut. Um Stoffe vergleichen zu können, misst man, wie viel Gramm eines Stoffes sich höchstens in 100 g Wasser bei einer bestimmten Temperatur lösen. Diese Größe heißt <strong>Löslichkeit</strong>. Sie ist eine typische <strong>Stoffeigenschaft</strong>, ähnlich wie die Schmelztemperatur oder die Dichte.</p>
+    <p class="formel">Löslichkeit = <span style="display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle"><span style="border-bottom:2px solid currentColor;padding:0 4px">Masse des gelösten Stoffes in g</span><span>100 g Wasser</span></span></p>
+    <p>Wichtig ist, dass man immer dieselbe Wassermenge und dieselbe Temperatur angibt, sonst lassen sich die Werte nicht vergleichen. Rohrzucker ist sehr gut löslich: In 100 g Wasser lösen sich bei 20 °C über 200 g. <strong>Gips</strong> löst sich dagegen kaum, man nennt ihn <strong>schwer löslich</strong>. Kalk gilt als praktisch <strong>unlöslich</strong>. Auch Gase wie Sauerstoff und Kohlenstoffdioxid lösen sich in Wasser, allerdings nur in sehr kleinen Mengen.</p>
+  </section>
+
+  <!-- C: Löslichkeitskurve -->
+  <h2>3 · Löslichkeit und Temperatur</h2>
+  <p>Wähle einen Stoff, stelle die Temperatur und die zugegebene Masse ein und beobachte den Punkt im Diagramm.</p>
+  <div class="film" id="filmC">
+    <canvas id="kurveC" style="aspect-ratio:960/480" aria-label="Becherglas mit 100 g Wasser auf einer Heizplatte, daneben ein Löslichkeitsdiagramm mit den Kurven von Kaliumnitrat, Kochsalz, Alaun und Rohrzucker"></canvas>
+    <p class="untertitel" id="untertitelC" aria-live="polite"></p>
+  </div>
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Stoff</h3>
+      <div class="knoepfe">
+        <button type="button" class="sec" data-stoff="kno3">Kaliumnitrat</button>
+        <button type="button" class="sec" data-stoff="nacl">Kochsalz</button>
+        <button type="button" class="sec" data-stoff="alaun">Alaun</button>
+        <button type="button" class="sec" data-stoff="zucker">Rohrzucker</button>
+      </div>
+    </div>
+    <div class="gruppe">
+      <h3>Einstellen</h3>
+      <label class="regler"><span>Temperatur</span><input type="range" id="tempC" min="0" max="100" step="1" value="20"><output id="tempWert">20 °C</output></label>
+      <label class="regler"><span>Masse</span><input type="range" id="masseC" min="0" max="250" step="5" value="50"><output id="masseWert">50 g</output></label>
+    </div>
+    <div class="gruppe">
+      <h3>Versuch</h3>
+      <div class="knoepfe">
+        <button type="button" id="heizC" class="sec" aria-pressed="false">Heizplatte an</button>
+        <button type="button" id="kuehlC" class="sec" aria-pressed="false">Abkühlen lassen</button>
+        <button type="button" id="demoC">Beispiel aus dem Text abspielen</button>
+        <button type="button" id="beschrC" class="sec" aria-pressed="true">Beschriftung</button>
+        <button type="button" class="sec" data-vollbild="#filmC">Vollbild</button>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <p>Erwärmt man eine gesättigte Kaliumnitratlösung mit Bodenkörper, löst sich der Bodenkörper auf. <strong>Kaliumnitrat</strong> ist in warmem Wasser also viel besser löslich als in kaltem. Bestimmt man die Löslichkeit bei verschiedenen Temperaturen und trägt die Wertepaare in ein Diagramm ein, erhält man eine <strong>Löslichkeitskurve</strong>. Ein Diagramm mit mehreren solchen Kurven heißt <strong>Löslichkeitsdiagramm</strong>. Die Kurve gibt an, wie viel Gramm eines Stoffes sich bei einer bestimmten Temperatur höchstens in 100 g Wasser lösen. Bei 30 °C sind es bei Kaliumnitrat etwa 46 g, bei 60 °C schon 110 g.</p>
+    <p>Mit dem Diagramm kann man vorhersagen, was im Becherglas passiert. Liegt ein Punkt <strong>auf</strong> der Kurve, ist die Lösung gerade gesättigt. Liegt er <strong>oberhalb</strong> der Kurve, löst sich nicht alles: Die Lösung ist gesättigt und es bleibt Bodenkörper übrig. Liegt er <strong>unterhalb</strong> der Kurve, löst sich der Stoff vollständig und die Lösung ist ungesättigt. Gibt man zum Beispiel bei 60 °C zu 110 g gelöstem Kaliumnitrat weitere 40 g dazu, bleiben diese als Bodenkörper liegen. Erst wenn man auf etwa 74 °C erwärmt, löst sich alles.</p>
+    <p>Bei den meisten Feststoffen steigt die Löslichkeit mit der Temperatur, bei Alaun und Kaliumnitrat sogar sehr stark. Die Löslichkeit von <strong>Kochsalz</strong> ändert sich dagegen kaum. Kühlt man eine heiße gesättigte Lösung ab, kann das Wasser nicht mehr den ganzen Stoff gelöst halten, und der überschüssige Stoff bildet Kristalle. Diesen Vorgang nennt man <strong>Kristallisation</strong>. Bei Gasen ist es umgekehrt: Sie lösen sich in kaltem Wasser besser als in warmem. Deshalb sprudelt warme Limonade stärker, und im Sommer enthält warmes Teichwasser weniger <strong>Sauerstoff</strong>.</p>
+  </section>
+
+  <!-- D: Kristall -->
+  <h2>4 · Einen Kristall züchten</h2>
+  <div class="film" id="filmD">
+    <canvas id="kristallD" style="aspect-ratio:720/420" aria-label="Becherglas mit gesättigter Alaunlösung, in der ein Alaunkristall an einem Faden hängt, daneben eine Lupe auf die Kristalloberfläche"></canvas>
+    <p class="untertitel" id="untertitelD" aria-live="polite"></p>
+  </div>
+  <div class="steuer">
+    <div class="gruppe">
+      <h3>Zeit</h3>
+      <div class="knoepfe"><button type="button" id="playD">Zeit laufen lassen</button><button type="button" id="neuD" class="sec">Neu starten</button></div>
+      <label class="regler"><span>Tag</span><input type="range" id="tagD" min="0" max="14" step="1" value="0"><output id="tagWert">Tag 0</output></label>
+    </div>
+    <div class="gruppe">
+      <h3>Ansicht</h3>
+      <div class="knoepfe"><button type="button" class="sec" data-vollbild="#filmD">Vollbild</button></div>
+    </div>
+  </div>
+
+  <section>
+    <p>Hängt man einen kleinen <strong>Alaunkristall</strong> an einem Faden in eine gesättigte Alaunlösung und lässt das offene Gefäß an einem warmen Ort stehen, wird der Kristall von Tag zu Tag größer. Der Grund ist das <strong>Verdunsten</strong> des Wassers. Weil immer weniger Wasser im Gefäß ist, kann es nicht mehr alle Alaun-Teilchen gelöst halten. Die überzähligen Teilchen lagern sich geordnet am vorhandenen Kristall an. Die Lösung bleibt dabei die ganze Zeit gesättigt. Auch am Boden und am Glasrand bilden sich kleine Kristalle.</p>
+  </section>
+
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Die ersten sechs Portionen (bis 30 g) lösen sich nach dem Umrühren vollständig, die Lösung wird mit jeder Portion kräftiger blau. Bei der siebten Portion (35 g) löst sich nur noch ein kleiner Teil, der Rest sinkt zu Boden. Die Lösung ist jetzt gesättigt, der ungelöste Feststoff am Boden ist der Bodenkörper (3,3 g). Jede weitere Portion vergrößert nur den Bodenkörper, die Farbe der Lösung ändert sich nicht mehr.</li>
+      <li>Die Kupfersulfat-Teilchen lösen sich aus dem Kristall und verteilen sich durch ihre ständige Bewegung gleichmäßig zwischen den Wasserteilchen. Je mehr Kupfersulfat gelöst ist, desto mehr Kupfersulfat-Teilchen befinden sich zwischen den Wasserteilchen, deshalb wird die Farbe kräftiger. In der gesättigten Lösung bleiben weitere Teilchen im Kristallverband (Bodenkörper), die Zahl der gelösten Teilchen pro Wassermenge steigt nicht weiter.</li>
+      <li>Rohrzucker (204 g) &gt; Kochsalz (36 g) &gt; Kupfersulfat (31,7 g) ≈ Kaliumnitrat (31,6 g) &gt; Alaun (12 g) &gt; Gips (0,2 g) &gt; Kalk (0,001 g). In mehr Wasser löst sich mehr Stoff, und die Löslichkeit hängt von der Temperatur ab. Nur wenn Wassermenge und Temperatur gleich sind, liegt ein Unterschied wirklich am Stoff.</li>
+      <li>250 g Wasser sind das 2,5-Fache von 100 g: 2,5 · 36 g = 90 g Kochsalz. Für 9 g Kochsalz: 9 g sind ein Viertel von 36 g, also braucht man ein Viertel von 100 g Wasser = 25 g Wasser.</li>
+      <li>Bei 40 °C etwa 64 g, bei 70 °C etwa 138 g Kaliumnitrat.</li>
+      <li>Bei 30 °C lösen sich nur etwa 46 g Kaliumnitrat. Der Punkt (30 °C | 80 g) liegt oberhalb der Kurve: Die Lösung ist gesättigt, etwa 34 g bleiben als Bodenkörper liegen. Erwärmt man, löst sich ab etwa 48 °C alles.</li>
+      <li>Beim Abkühlen bilden sich in der Lösung Kristalle, die zu Boden sinken. Bei 60 °C sind 110 g gelöst, bei 20 °C nur noch 31,6 g. Es kristallisieren also 110 g − 31,6 g ≈ 78 g Kaliumnitrat aus. Bei Kochsalz ändert sich die Löslichkeit kaum (60 °C: 37,3 g, 20 °C: 36,0 g), es würden nur etwa 1,3 g auskristallisieren.</li>
+      <li>Die Kurven von Alaun und Kochsalz schneiden sich bei etwa 50 °C. Oberhalb dieser Temperatur löst sich mehr Alaun als Kochsalz.</li>
+      <li>Aus dem offenen Gefäß verdunstet Wasser. Die übrige Wassermenge kann nicht mehr alle gelösten Alaun-Teilchen gelöst halten. Die überzähligen Teilchen lagern sich geordnet am Kristallgitter des Alaunkristalls an, der Kristall wächst. Skizze: geordnete Teilchen des Kristalls, darüber Wasserteilchen und einzelne Alaun-Teilchen, Pfeile von gelösten Teilchen zur Kristalloberfläche, Pfeile von Wasserteilchen an der Oberfläche nach oben.</li>
+      <li>100 g Wasser + 12 g Alaun ergeben 112 g gesättigte Lösung. 336 g sind das Dreifache von 112 g. Man braucht also 3 · 12 g = 36 g Alaun und 3 · 100 g = 300 g Wasser.</li>
+      <li>Gase lösen sich in warmem Wasser schlechter als in kaltem. An heißen Tagen ist im Teichwasser deshalb weniger Sauerstoff gelöst. Direkt unter der Oberfläche, wo Sauerstoff aus der Luft nachgelöst wird, ist der Gehalt am höchsten, und die Fische versuchen dort zusätzlich Luft zu schnappen.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Praktikum: Löslichkeitskurve selbst aufnehmen</h2>
+    <p><strong>Materialien:</strong> Erlenmeyerkolben (weit, 250 ml), Uhrgläser, Waage, Heizplatte, Thermometer, Glasstab, destilliertes Wasser. Proben: Partner A Kochsalz, Partner B Alaun. Schutzbrille.</p>
+    <p><strong>Durchführung:</strong> Im Erlenmeyerkolben werden 100 g Wasser abgewogen. Dann gibt man Portionen von 5 g der Probe dazu und rührt jeweils, bis sich alles gelöst hat. Sobald sich eine Portion nicht mehr vollständig löst, wird die Lösung unter Rühren erwärmt, bis sich der Bodenkörper gerade gelöst hat. Notiert werden die bisher zugegebene Masse und die Temperatur. Diese Schritte werden bis 60 °C wiederholt. Zum Schluss nimmt man die Lösung von der Heizplatte, lässt sie abkühlen und beobachtet.</p>
+    <p><strong>Auswertung:</strong> Die Gruppen zeichnen ihr eigenes Löslichkeitsdiagramm und vergleichen es mit der Animation, notieren und begründen die Beobachtung beim Abkühlen (bei Alaun bilden sich Kristalle, bei Kochsalz kaum) und bestimmen die Temperatur, ab der sich mehr Alaun als Kochsalz löst (etwa 50 °C). Bei Kochsalz endet die Versuchsreihe schnell, weil die Löslichkeit kaum steigt. Das ist selbst ein wichtiges Ergebnis.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Datengrundlage:</strong> Kaliumnitrat, Kochsalz und Rohrzucker nach Tabellenwerten (CRC Handbook, gerundet). Für Kupfersulfat ist das Pentahydrat (blaues Kupfersulfat, 31,7 g bei 20 °C) und für Alaun das Dodecahydrat angegeben, wie im Schulbuch. Bei Alaun sind die Werte über 70 °C geglättet, Alaun schmilzt bei etwa 92 °C im eigenen Kristallwasser. Das Schulbuch nennt für Zucker 197 g, die Seite verwendet den Tabellenwert 204 g. Zwischen den 10-°C-Werten wird glatt interpoliert, daher liegt der Lösepunkt im Textbeispiel bei etwa 74 °C (Schulbuch: etwa 73 °C).</p>
+    <p><strong>Modell:</strong> Die Farben der Teilchen sind Modellfarben. Die Kupfersulfat- und Alaun-Teilchen stehen vereinfacht für die Baueinheiten des Salzes, Ionen werden erst in IF6 eingeführt. In einer gesättigten Lösung herrscht eigentlich ein dynamisches Gleichgewicht: Am Bodenkörper lösen sich ständig Teilchen und lagern sich gleich viele wieder an. Die Animation zeigt das nicht, um Sek-I-Schüler nicht zu überfordern. Bei Bedarf kann es im Gespräch ergänzt werden. Fehlvorstellung aufgreifen: Gelöste Stoffe „verschwinden“ nicht. Die Masse der Lösung ist die Summe der Massen von Wasser und gelöstem Stoff.</p>
+    <p><strong>Sicherheit:</strong> Kupfersulfat ist gesundheitsschädlich beim Verschlucken, reizt Augen und Haut und ist sehr giftig für Wasserorganismen. Reste gehören in den Behälter für Schwermetallsalze. Kaliumnitrat ist brandfördernd. Für das Schülerpraktikum eignen sich deshalb Kochsalz und Alaun. Bitte vor dem Einsatz die aktuelle Gefährdungsbeurteilung (DGUV, D-GISS) prüfen.</p>
+    <p><strong>Einsatz:</strong> Mit dem Knopf „Beispiel aus dem Text abspielen“ läuft das Rechenbeispiel aus dem Fließtext automatisch ab, gut für den Beamer. Die Kristallzucht eignet sich als Langzeitversuch über die Ferien. Die Seite schließt an „Dichte“ an und bereitet „Reinstoffe und Stoffgemische“ (Lösung als homogenes Gemisch) sowie das Eindampfen und Kristallisieren bei den Trennverfahren vor.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Lösung</dt><dd>Gemisch, in dem ein Stoff so fein in einem Lösungsmittel verteilt ist, dass man ihn nicht mehr sieht. Eine Lösung ist klar, kann aber gefärbt sein.</dd>
+      <dt>Lösungsmittel</dt><dd>Stoff, in dem ein anderer Stoff gelöst wird, zum Beispiel Wasser.</dd>
+      <dt>Gelöster Stoff</dt><dd>Stoff, der sich im Lösungsmittel verteilt hat, zum Beispiel Kupfersulfat oder Zucker.</dd>
+      <dt>Gesättigte Lösung</dt><dd>Lösung, in der sich bei der gegebenen Temperatur nichts mehr von dem Stoff löst.</dd>
+      <dt>Ungesättigte Lösung</dt><dd>Lösung, in der sich noch weiterer Stoff lösen kann.</dd>
+      <dt>Bodenkörper</dt><dd>Ungelöster Feststoff, der am Boden einer gesättigten Lösung liegen bleibt.</dd>
+      <dt>Löslichkeit</dt><dd>Größte Masse eines Stoffes in Gramm, die sich bei einer bestimmten Temperatur in 100 g Wasser löst. Sie ist eine Stoffeigenschaft.</dd>
+      <dt>Schwer löslich</dt><dd>Ein Stoff, von dem sich nur sehr wenig löst, zum Beispiel Gips.</dd>
+      <dt>Löslichkeitskurve</dt><dd>Kurve im Diagramm, die zeigt, wie die Löslichkeit eines Stoffes von der Temperatur abhängt.</dd>
+      <dt>Löslichkeitsdiagramm</dt><dd>Diagramm mit Löslichkeitskurven, meist von mehreren Stoffen.</dd>
+      <dt>Kristall</dt><dd>Fester Körper, in dem die Teilchen regelmäßig angeordnet sind. Man erkennt ihn an ebenen Flächen und Kanten.</dd>
+      <dt>Kristallisation</dt><dd>Bildung von Kristallen aus einer Lösung, zum Beispiel beim Abkühlen oder wenn das Lösungsmittel verdunstet.</dd>
+      <dt>Verdunsten</dt><dd>Übergang von flüssig zu gasförmig unterhalb der Siedetemperatur an der Oberfläche einer Flüssigkeit.</dd>
+      <dt>Teilchenmodell</dt><dd>Modell, nach dem alle Stoffe aus kleinsten, ständig bewegten Teilchen bestehen.</dd>
+      <dt>Stoffeigenschaft</dt><dd>Merkmal, an dem man einen Stoff erkennen kann, zum Beispiel Farbe, Dichte, Schmelztemperatur oder Löslichkeit.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/szene.js"></script>
+<script src="loeslichkeit.js"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spritzentechnik und Dreiwegehahn · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Animation zur Spritzentechnik für die Reaktionskinetik in der Einführungsphase Chemie. Bauteile von Reaktionsspritze, Gasspritze und Dreiwegehahn kennenlernen, Volumen richtig ablesen, mit dem Griff des Dreiwegehahns Wege öffnen und sperren, Wasser zwischen Spritzen umfüllen und einen Messversuch mit Marmor und Salzsäure durchführen. Das Gasvolumen wird gegen die Zeit aufgetragen, Konzentration, Zerteilungsgrad und Temperatur lassen sich verändern. Mit Aufgaben, Glossar und Lehrerlösungen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<style>
+.buehne{position:relative;background:#0f2740;border:10px solid var(--bg2);outline:2px solid var(--line);border-radius:3px;box-shadow:5px 5px 0 var(--chem);margin:6px 0 var(--k)}
+.buehne::before,.buehne::after{content:"";position:absolute;width:80px;height:22px;background:rgba(255,228,92,.75);z-index:2;pointer-events:none}
+.buehne::before{top:-18px;left:-26px;transform:rotate(-35deg)}
+.buehne::after{top:-18px;right:-26px;transform:rotate(35deg)}
+.buehne:fullscreen{border:0;outline:0;box-shadow:none;display:flex;align-items:center}
+.buehne:fullscreen::before,.buehne:fullscreen::after{display:none}
+#szene{display:block;width:100%;height:auto;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#szene .klick{cursor:pointer}
+#szene .klick:hover>.hit,#szene .klick.aktiv>.hit{fill:rgba(255,228,92,.18);stroke:#ffe45c;stroke-width:2;stroke-dasharray:6 4}
+.steuer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;align-items:start}
+.gruppe{background:var(--bg2);border:2px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.gruppe h3{margin:0 0 8px;font-size:22px;color:var(--chem)}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.knoepfe button{background:var(--bg2);color:var(--ink)}
+.knoepfe button.haupt{background:var(--chem);color:#fff}
+.knoepfe button[aria-pressed=true]{background:var(--gelb);color:#1f2a24}
+.kolben{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.kolben span{font-weight:600}
+.kolben button{background:var(--bg2);color:var(--ink);user-select:none;-webkit-user-select:none;touch-action:none}
+.mini{font-size:15px;color:var(--muted);margin:8px 0 0;line-height:1.5}
+#meldung{border-radius:var(--radius);padding:12px 16px;border:2px solid var(--line);background:light-dark(#fff8c4,#33301a);min-height:3.2em;box-shadow:3px 3px 0 var(--line);margin-bottom:18px}
+#meldung strong{font-family:var(--hand);font-size:20px;display:block}
+#meldung.warn{border-color:var(--warn);background:light-dark(#fdecea,#3a1614)}
+#meldung.ok{border-color:var(--ok);background:light-dark(#e8f6ec,#10301b)}
+#weg{font-weight:700}
+.teil-nur{display:none}
+body.t1 .t1-nur,body.t2 .t2-nur,body.t3 .t3-nur{display:block}
+body.t2 .t23-nur,body.t3 .t23-nur{display:block}
+.protokoll ol{margin:0;padding-left:1.4em}
+.protokoll li{margin:4px 0}
+.fehlerliste{color:var(--warn);margin-top:8px}
+.aufgabe-hahn{font-size:18px;font-weight:600;margin:0 0 10px;line-height:1.5}
+.aufgabe-hahn.geloest{color:var(--ok)}
+.punkte{display:flex;gap:6px;margin:0 0 10px}
+.punkte i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);display:inline-block}
+.punkte i.ok{background:var(--ok);border-color:var(--ok)}
+.punkte i.jetzt{background:var(--gelb)}
+.wahl{display:grid;gap:8px}
+.wahl label{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}
+.wahl select{font:inherit;font-size:16px;padding:6px 8px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.uhr{font-family:var(--hand);font-size:34px;font-weight:700;color:var(--chem);font-variant-numeric:tabular-nums;line-height:1.3}
+#diagramm{display:block;width:100%;max-width:820px;height:auto;background:#fffdf3;border:2px solid var(--line);border-radius:6px}
+.tabelle{max-height:220px;overflow:auto;margin-top:10px}
+.tabelle table{border-collapse:collapse;font-size:15px;width:100%}
+.tabelle th,.tabelle td{border-bottom:1px solid var(--karo);padding:2px 8px;text-align:right;font-variant-numeric:tabular-nums}
+.tabelle th{position:sticky;top:0;background:var(--bg2)}
+.info{background:light-dark(#eef3fa,#1f2a3a);border:2px solid var(--chem);border-radius:var(--radius);padding:12px 16px;min-height:6em}
+.info strong{font-family:var(--hand);font-size:21px;color:var(--chem);display:block}
+.teilliste{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.teilliste button{font-size:14px;min-height:40px;padding:4px 10px;background:var(--bg2);color:var(--ink)}
+.teilliste button.on{background:var(--gelb);color:#1f2a24}
+#lupe{display:block;width:100%;height:auto;border:2px solid var(--line);border-radius:6px;background:#0f2740}
+.ablesen{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.ablesen input{font:inherit;font-size:18px;width:6em;padding:6px 10px;border-radius:8px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.legende{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}
+.legende span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;background:var(--f);margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body class="t1">
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin-top:16px"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Chemie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Spritzentechnik</p>
+  <h1>Spritzentechnik und <mark>Dreiwegehahn</mark></h1>
+  <p class="vorzeile">Inhaltsfeld 2 · Reaktionsgeschwindigkeit · Einführungsphase</p>
+
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Tippe in Teil 1 nacheinander alle Bauteile der Apparatur an. Benenne sie und beschreibe jeweils ihre Aufgabe in einem Satz.</li>
+      <li>Lies in Teil 1 unter „Ablesen üben“ fünf Volumina richtig ab. Beschreibe, an welcher Stelle des Kolbens du ablesen musst.</li>
+      <li>Drehe in Teil 2 den <strong>Griff</strong> des <strong>Dreiwegehahns</strong> in alle Stellungen und beobachte, welche Anschlüsse verbunden sind. Formuliere eine Regel, wie man an der Stellung des Griffs die offenen Wege erkennt.</li>
+      <li>Löse in Teil 2 alle sechs Hahn-Aufgaben.</li>
+      <li>Führe in Teil 3 den Messversuch mit 2&nbsp;mol/L <strong>Salzsäure</strong>, <strong>Marmorstücken</strong> und 20&nbsp;°C ohne Fehler durch. Schreibe die Arbeitsschritte als Anleitung für deine Mitschüler auf.</li>
+      <li>Begründe, warum die <strong>Gasspritze</strong> vor dem Start leer sein muss und warum man den Hahn direkt nach dem Aufziehen der Säure umstellt.</li>
+      <li>Erkläre, warum der Hahn während der Reaktion nie so stehen darf, dass die <strong>Reaktionsspritze</strong> ganz verschlossen ist.</li>
+      <li>Berechne aus deinen Messwerten die <strong>mittlere Reaktionsgeschwindigkeit</strong> (in mL/s) für die ersten 60&nbsp;s und für den Abschnitt von 120&nbsp;s bis 180&nbsp;s. Erkläre den Unterschied.</li>
+      <li>Wiederhole den Versuch jeweils mit nur einer Änderung: 1&nbsp;mol/L Salzsäure, Marmorpulver, 40&nbsp;°C. Vergleiche die Kurven und erkläre, woran man in einem Volumen-Zeit-Diagramm eine größere Reaktionsgeschwindigkeit erkennt.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="tablist" aria-label="Teil der Animation">
+    <button type="button" role="tab" data-teil="1" aria-selected="true">Bauteile kennenlernen</button>
+    <button type="button" role="tab" data-teil="2" aria-selected="false">Dreiwegehahn erkunden</button>
+    <button type="button" role="tab" data-teil="3" aria-selected="false">Messversuch durchführen</button>
+  </div>
+
+  <div id="meldung" aria-live="polite"></div>
+
+  <div class="buehne" id="buehne">
+    <svg id="szene" viewBox="0 0 1100 440" role="img" aria-label="Reaktionsspritze links und Gasspritze rechts, verbunden über einen Dreiwegehahn"></svg>
+  </div>
+
+  <div class="steuer">
+    <!-- Teil 1 -->
+    <div class="gruppe teil-nur t1-nur">
+      <h3>Was ist was?</h3>
+      <div class="info" id="info"><strong>Tippe ein Bauteil an</strong>Tippe in der Szene oder hier unten auf ein Bauteil.</div>
+      <div class="teilliste" id="teilliste"></div>
+    </div>
+    <div class="gruppe teil-nur t1-nur">
+      <h3>Ablesen üben</h3>
+      <svg id="lupe" viewBox="0 0 520 170" role="img" aria-label="Vergrößerter Ausschnitt der Skala der Gasspritze mit dem Kolben"></svg>
+      <div class="ablesen">
+        <label for="ablese-wert"><strong>Volumen:</strong></label>
+        <input id="ablese-wert" type="number" inputmode="decimal" step="0.5" min="0" max="60" placeholder="?">
+        <span>mL</span>
+        <button type="button" id="ablese-pruefen" class="haupt" style="background:var(--chem);color:#fff">Prüfen</button>
+        <button type="button" id="ablese-neu" class="sec">Neuer Wert</button>
+      </div>
+      <p class="mini" id="ablese-stand">Richtig abgelesen: 0</p>
+    </div>
+
+    <!-- Teil 2 und 3: Bedienung -->
+    <div class="gruppe teil-nur t23-nur">
+      <h3>Dreiwegehahn</h3>
+      <div class="knoepfe">
+        <button type="button" id="hahn-links">↺ Griff drehen</button>
+        <button type="button" id="hahn-rechts">Griff drehen ↻</button>
+      </div>
+      <p class="mini">Jeder Tipp dreht den Griff um 45°. Du kannst auch direkt auf den Griff in der Szene tippen.</p>
+      <p style="margin:8px 0 0" id="weg-zeile">Offen: <span id="weg">–</span></p>
+    </div>
+    <div class="gruppe teil-nur t23-nur">
+      <h3>Kolben bewegen</h3>
+      <div class="kolben"><span id="name-l">Linke Spritze</span><button type="button" data-kolben="L" data-dv="-1">drücken</button><button type="button" data-kolben="L" data-dv="1">ziehen</button></div>
+      <div class="kolben"><span id="name-r">Rechte Spritze</span><button type="button" data-kolben="R" data-dv="-1">drücken</button><button type="button" data-kolben="R" data-dv="1">ziehen</button></div>
+      <p class="mini">Halte einen Knopf gedrückt, um den Kolben weiter zu bewegen.</p>
+    </div>
+
+    <!-- Teil 2 -->
+    <div class="gruppe teil-nur t2-nur">
+      <h3>Hahn-Aufgaben</h3>
+      <div class="punkte" id="h-punkte"></div>
+      <p class="aufgabe-hahn" id="h-aufgabe"></p>
+      <div class="knoepfe">
+        <button type="button" id="h-pruefen" class="haupt">Prüfen</button>
+        <button type="button" id="h-weiter">Nächste Aufgabe</button>
+        <button type="button" id="t2-neu">Wasser neu einfüllen</button>
+      </div>
+    </div>
+
+    <!-- Teil 3 -->
+    <div class="gruppe teil-nur t3-nur">
+      <h3>Versuch</h3>
+      <div class="wahl">
+        <label>Salzsäure <select id="w-c"><option value="2">c = 2 mol/L</option><option value="1">c = 1 mol/L</option></select></label>
+        <label>Marmor (0,2 g) <select id="w-z"><option value="1">Stücke</option><option value="4">Pulver</option></select></label>
+        <label>Temperatur <select id="w-t"><option value="20">20 °C</option><option value="40">40 °C</option></select></label>
+      </div>
+      <div class="knoepfe" style="margin-top:12px">
+        <button type="button" id="brille" aria-pressed="false">Schutzbrille aufsetzen</button>
+        <button type="button" id="t3-neu">Neuer Versuch</button>
+      </div>
+    </div>
+    <div class="gruppe teil-nur t3-nur">
+      <h3>Stoppuhr</h3>
+      <div class="uhr" id="uhr">0:00</div>
+      <div class="knoepfe">
+        <button type="button" id="uhr-start" class="haupt">Stoppuhr starten</button>
+        <button type="button" id="uhr-ende" disabled>Messung beenden</button>
+      </div>
+      <div class="knoepfe" style="margin-top:8px" id="raffer">
+        <button type="button" data-raffer="1" aria-pressed="false">Echtzeit</button>
+        <button type="button" data-raffer="5" aria-pressed="true">Zeitraffer ×5</button>
+        <button type="button" data-raffer="15" aria-pressed="false">×15</button>
+      </div>
+      <p class="mini">Ab dem Start wird alle 10 s das Volumen an der Gasspritze notiert.</p>
+    </div>
+    <div class="gruppe teil-nur t3-nur" style="grid-column:1/-1">
+      <h3>Volumen-Zeit-Diagramm</h3>
+      <svg id="diagramm" viewBox="0 0 640 330" role="img" aria-label="Gasvolumen in Millilitern gegen die Zeit in Sekunden"></svg>
+      <div class="legende" id="legende"></div>
+      <div class="tabelle" id="tabelle"></div>
+    </div>
+    <div class="gruppe teil-nur t3-nur protokoll">
+      <h3>Rückmeldung</h3>
+      <div id="fehlerliste" class="fehlerliste">Noch keine Fehler.</div>
+    </div>
+  </div>
+
+  <div class="knoepfe" style="margin:18px 0 0">
+    <button type="button" class="sec" data-vollbild="#buehne">Vollbild</button>
+  </div>
+
+  <section>
+    <h2>So funktioniert die Spritzentechnik</h2>
+    <p>Bei vielen Reaktionen entsteht ein <strong>Gas</strong>. Wie schnell eine solche Reaktion abläuft, misst man am einfachsten über das <strong>Gasvolumen</strong>, das in einer bestimmten Zeit entsteht. Dafür eignet sich die <strong>Spritzentechnik</strong>: Alle Geräte sind luftdicht miteinander verbunden, man braucht nur kleine Mengen an Chemikalien, und das Gas wird ohne Verlust aufgefangen. Die Reaktion läuft in der <strong>Reaktionsspritze</strong> ab. Das entstehende Gas strömt in die <strong>Gasspritze</strong> und schiebt deren <strong>Kolben</strong> nach außen. An der <strong>Skala</strong> des <strong>Zylinders</strong> liest man das Volumen ab, und zwar immer an der vorderen Kante des <strong>Dichtrings</strong>, die zur Spitze zeigt.</p>
+    <p>Beide Spritzen sind über einen <strong>Dreiwegehahn</strong> verbunden. Er hat drei Anschlüsse mit <strong>Luer-Lock-Gewinde</strong>, an die man Spritzen oder einen Schlauch mit einer leichten Drehung handfest anschraubt. Mit dem <strong>Griff</strong> stellt man ein, welche Anschlüsse miteinander verbunden sind. Die drei Arme des Griffs zeigen zu den offenen Anschlüssen. Der Anschluss, auf den die Markierung <strong>OFF</strong> zeigt, ist gesperrt. Zeigt OFF zu der Seite ohne Anschluss, sind alle drei Anschlüsse verbunden. Steht der Griff schräg, ist der Hahn ganz geschlossen.</p>
+    <p>Im Messversuch reagiert <strong>Marmor</strong> (<strong>Calciumcarbonat</strong>) mit Salzsäure. Dabei entsteht <strong>Kohlenstoffdioxid</strong>:</p>
+    <p style="font-weight:600">CaCO<sub>3</sub>(s) + 2 HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)</p>
+    <p>Zuerst drückt man die Gasspritze ganz leer und die Luft aus der Reaktionsspritze heraus. Dazu stellt man den Hahn jeweils so, dass die Spritze mit dem Schlauch verbunden ist. Danach zieht man die Salzsäure über den Schlauch in die Reaktionsspritze. Sobald die Säure den Marmor berührt, beginnt die Reaktion. Jetzt stellt man den Hahn sofort so, dass nur noch Reaktionsspritze und Gasspritze verbunden sind, und startet die Stoppuhr. In gleichen Zeitabständen notiert man das Volumen. Ist der Hahn während der Reaktion zum Schlauch hin offen, entweicht Gas und die Messwerte sind zu klein. Ist die Reaktionsspritze ganz verschlossen, baut sich ein <strong>Überdruck</strong> auf, der den Kolben herausdrücken oder die Verbindung lösen kann.</p>
+    <p>Trägt man das Volumen gegen die Zeit auf, erhält man eine Kurve, die zuerst steil ansteigt und dann immer flacher wird. Die <strong>mittlere Reaktionsgeschwindigkeit</strong> in einem Zeitabschnitt berechnet man als Volumenzunahme geteilt durch die Zeitspanne: v = ΔV : Δt. Je steiler die Kurve, desto größer ist die Reaktionsgeschwindigkeit. Sie hängt unter anderem von der <strong>Konzentration</strong>, dem <strong>Zerteilungsgrad</strong> und der <strong>Temperatur</strong> ab.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Reaktionsspritze (20 mL): Reaktionsgefäß für Marmor und Salzsäure. Gasspritze (60 mL): fängt das Gas auf, ihr Kolben zeigt das Volumen an. Zylinder mit Skala: Volumenanzeige in mL. Kolben mit Dichtring: verschließt die Spritze luftdicht, der Dichtring ist die Ablesemarke. Luer-Lock-Anschluss: dichte Schraubverbindung zwischen Spritze und Hahn. Dreiwegehahn: verbindet drei Anschlüsse. Griff mit OFF-Markierung: stellt die offenen Wege ein. Schlauch an der Einfüllöffnung: Aufziehen der Säure, Ablassen von Luft. Becherglas mit Salzsäure: Vorrat an Säure. Marmorstücke: Feststoff, der mit der Säure reagiert.</li>
+      <li>Abgelesen wird an der vorderen Kante des Dichtrings, also an der Kante, die zur Spritzenspitze zeigt. Der hintere Ring und die Kolbenplatte sind keine Ablesemarke. Man liest auf Augenhöhe und senkrecht zur Skala ab.</li>
+      <li>Regel: Die drei Arme des Griffs zeigen zu den offenen Anschlüssen. Der Anschluss, auf den OFF zeigt, ist gesperrt, die beiden anderen sind verbunden. Zeigt OFF nach unten (dort ist kein Anschluss), sind alle drei verbunden. In schräger Stellung (45°) sind alle Anschlüsse gesperrt.</li>
+      <li>Nur die Spritzen verbunden: OFF nach oben. Linke Spritze zum Schlauch offen, rechte gesperrt: OFF nach rechts. Rechte Spritze zum Schlauch offen, linke gesperrt: OFF nach links. Alle drei verbunden: OFF nach unten. Alles gesperrt: Griff schräg. 4 mL Wasser nach rechts: OFF nach oben, links 4 mL drücken (bei offenem Weg nach oben würde das Wasser oben herausspritzen).</li>
+      <li>1. Schutzbrille aufsetzen. 2. Griff so drehen, dass OFF nach links zeigt (Gasspritze mit Schlauch verbunden), Gasspritze ganz eindrücken. 3. Griff so drehen, dass OFF nach rechts zeigt (Reaktionsspritze mit Schlauch verbunden), Luft aus der Reaktionsspritze drücken, bis der Kolben am Marmor anliegt. 4. 10 mL Salzsäure aufziehen. 5. Sofort den Griff so drehen, dass OFF nach oben zeigt (Reaktionsspritze mit Gasspritze verbunden), und die Stoppuhr starten. 6. Alle 10 s das Volumen an der Gasspritze notieren. 7. Messung beenden, wenn sich das Volumen nicht mehr ändert.</li>
+      <li>Gemessen wird das Volumen, das während der Reaktion hinzukommt. Ist die Gasspritze beim Start nicht leer, beginnen alle Werte mit einem falschen Startwert, und die Gasspritze kann vor dem Ende voll sein. Die Reaktion beginnt, sobald die Säure den Marmor berührt. Bleibt der Hahn zum Schlauch offen, entweicht das Gas aus den ersten Sekunden, und genau dort ist die Reaktion am schnellsten. Die Anfangswerte wären zu klein.</li>
+      <li>Das entstehende Gas kann nicht entweichen. Der Druck in der Reaktionsspritze steigt, der Kolben wird herausgedrückt und kann herausspringen, oder die Verbindung am Hahn löst sich. Dabei kann Salzsäure herausspritzen.</li>
+      <li>Modellwerte bei 2 mol/L, Stücken und 20 °C, wenn die Stoppuhr direkt beim Umstellen startet: nach 60 s etwa 19 mL, nach 120 s etwa 31 mL, nach 180 s etwa 39 mL. 0 bis 60 s: v ≈ 19 mL : 60 s ≈ 0,32 mL/s. 120 bis 180 s: v ≈ 8 mL : 60 s ≈ 0,13 mL/s. Die Geschwindigkeit nimmt ab, weil die Konzentration der Säure kleiner wird und vor allem, weil die Oberfläche des Marmors schrumpft. Es kommt zu weniger wirksamen Zusammenstößen pro Zeit. Die eigenen Werte weichen je nach Startzeitpunkt etwas ab.</li>
+      <li>Alle Kurven enden bei etwa 48 mL, weil dieselbe Masse Marmor (0,2 g) vollständig reagiert und die Säure im Überschuss vorliegt. 1 mol/L: flachere Kurve, langsamer (weniger Zusammenstöße pro Zeit). Pulver: deutlich steiler, weil die Oberfläche größer ist. 40 °C: deutlich steiler, weil sich die Teilchen schneller bewegen, häufiger zusammenstoßen und mehr Zusammenstöße die nötige Energie haben. Eine größere Reaktionsgeschwindigkeit erkennt man an einer steileren Kurve (größere Steigung ΔV : Δt), das Endvolumen wird früher erreicht.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p>Die Animation zeigt einen Dreiwegehahn nach dem verbreiteten Prinzip mit drei Griffarmen und OFF-Markierung (zum Beispiel Discofix). Bei anderen Hahnmodellen kann die Kennzeichnung abweichen. Vor dem Einsatz bitte mit dem Material der Sammlung vergleichen.</p>
+    <p>Modell: 0,2 g Marmor (2 mmol CaCO<sub>3</sub>) ergeben bei vollständigem Umsatz etwa 48 mL CO<sub>2</sub> (V<sub>m</sub> ≈ 24 L/mol). 10 mL Salzsäure (c = 1 oder 2 mol/L) liegen im Überschuss vor. Die Geschwindigkeit ist proportional zur aktuellen Säurekonzentration und zur schrumpfenden Oberfläche (Kugelmodell, Exponent 2/3). Pulver ist mit Faktor 4 gerechnet, 40 °C mit Faktor 4 gegenüber 20 °C (RGT-Regel, Faktor 2 je 10 K). Dass CO<sub>2</sub> sich in Wasser etwas löst und das Gasvolumen bei 40 °C etwas größer ist, wird nicht berücksichtigt. Im Realversuch sind die Endvolumina deshalb meist kleiner.</p>
+    <p>Fehler werden nicht abgebrochen, sondern durchgespielt und unter „Rückmeldung“ aufgelistet. Ausnahme: Springt der Kolben der Reaktionsspritze durch Überdruck heraus, ist der Versuch beendet. Vor der Durchführung im Realversuch bitte die Gefährdungsbeurteilung für die eingesetzte Salzsäure prüfen (DEGINTU).</p>
+    <p>Mit „Zeitraffer“ dauert ein Durchgang ein bis zwei Minuten. Für die Besprechung am Beamer eignet sich Echtzeit mit Vollbild. Die Kurven mehrerer Durchgänge bleiben im Diagramm stehen (höchstens fünf), bis die Seite neu geladen wird.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Spritzentechnik</dt><dd>Arbeitsweise, bei der Reaktionen in Kunststoffspritzen durchgeführt werden, die luftdicht über Hähne und Schläuche verbunden sind.</dd>
+      <dt>Reaktionsspritze</dt><dd>Spritze, in der die Reaktion abläuft. Hier enthält sie den Marmor und nimmt die Salzsäure auf.</dd>
+      <dt>Gasspritze</dt><dd>Spritze, die das entstehende Gas auffängt. Ihr Kolben wird vom Gas nach außen geschoben und zeigt das Volumen an.</dd>
+      <dt>Kolbenprober</dt><dd>Gasspritze aus Glas mit sehr leichtgängigem Kolben, oft mit 100 mL Volumen.</dd>
+      <dt>Zylinder</dt><dd>Durchsichtiger Körper der Spritze mit aufgedruckter Skala in Millilitern.</dd>
+      <dt>Kolben</dt><dd>Beweglicher Teil der Spritze, mit dem man Stoffe aufzieht oder hinausdrückt.</dd>
+      <dt>Dichtring</dt><dd>Gummi am vorderen Ende des Kolbens. Er dichtet ab, seine vordere Kante ist die Ablesemarke.</dd>
+      <dt>Luer-Lock</dt><dd>Genormter Schraubanschluss an Spritzen, Hähnen und Schläuchen. Er wird mit einer leichten Drehung handfest verbunden.</dd>
+      <dt>Dreiwegehahn</dt><dd>Hahn mit drei Anschlüssen. Mit dem Griff stellt man ein, welche Anschlüsse verbunden oder gesperrt sind.</dd>
+      <dt>OFF-Markierung</dt><dd>Kennzeichnung am Griff des Dreiwegehahns. Der Anschluss, auf den sie zeigt, ist gesperrt.</dd>
+      <dt>Überdruck</dt><dd>Druck, der größer ist als der Luftdruck außen. Er entsteht, wenn sich in einem verschlossenen Gefäß Gas bildet.</dd>
+      <dt>Unterdruck</dt><dd>Druck, der kleiner ist als der Luftdruck außen. Er entsteht, wenn man an einem verschlossenen Kolben zieht.</dd>
+      <dt>Marmor, Calciumcarbonat</dt><dd>Gestein aus Calciumcarbonat (CaCO<sub>3</sub>). Mit Säuren bildet es Kohlenstoffdioxid.</dd>
+      <dt>Salzsäure</dt><dd>Lösung von Chlorwasserstoff in Wasser. Sie reizt oder verätzt je nach Konzentration Haut und Augen.</dd>
+      <dt>Kohlenstoffdioxid</dt><dd>Farbloses Gas (CO<sub>2</sub>), das bei der Reaktion von Carbonaten mit Säuren entsteht.</dd>
+      <dt>Reaktionsgeschwindigkeit</dt><dd>Gibt an, wie schnell sich die Menge eines Stoffes bei einer Reaktion ändert.</dd>
+      <dt>Mittlere Reaktionsgeschwindigkeit</dt><dd>Änderung in einem Zeitabschnitt geteilt durch dessen Dauer, hier v = ΔV : Δt in mL/s.</dd>
+      <dt>Konzentration</dt><dd>Stoffmenge eines gelösten Stoffes pro Volumen Lösung, angegeben in mol/L.</dd>
+      <dt>Zerteilungsgrad</dt><dd>Gibt an, wie fein ein Feststoff zerkleinert ist. Je feiner, desto größer ist die Oberfläche.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="spritzen.js"></script>
+</body>
+</html>

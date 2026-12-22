@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Genom- und Chromosomenmutationen · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zu Genom- und Chromosomenmutationen für die Einführungsphase Biologie: Karyogramme vergleichen, Trisomie 21, Translokationstrisomie, Klinefelter-, Turner- und Katzenschrei-Syndrom, Nondisjunction in der Meiose. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Genom- und Chromosomenmutationen</p>
+<h1>Genom- und <mark>Chromosomen&shy;mutationen</mark></h1>
+  <p>Etwa eines von 700 Kindern wird mit einer Trisomie 21 geboren. In den meisten Fällen besitzt es 47 Chromosomen, manchmal aber auch nur 46. Wie ist das möglich, und wie entstehen solche Veränderungen?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Untersuche die sechs Karyogramme. Lege eine Tabelle an mit den Spalten: Karyogramm, auffällige Stelle, Zahl der Chromosomen, Karyotyp, Bezeichnung.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Ordne die fünf auffälligen Karyogramme den <strong>Genommutationen</strong> und den <strong>Chromosomenmutationen</strong> zu. Begründe deine Zuordnung.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Vergleiche die freie Trisomie 21 mit der Translokationstrisomie 21.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Vergleiche die Folgen einer <strong>Nondisjunction</strong> in der Meiose I und in der Meiose II.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Erkläre mithilfe der Animation, wie der Karyotyp 47, XXY und wie der Karyotyp 45, X entstehen kann.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 3:</strong> Eine gesunde Frau trägt die Translokation 14/21. Ermittle, wie groß der theoretische Anteil der Kinder mit Trisomie 21 unter den lebend geborenen Kindern ist. In Untersuchungen liegt er bei etwa 10 bis 15 %. Stelle eine Vermutung auf, woran der Unterschied liegt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 4:</strong> Beschreibe die vier Formen der Chromosomenmutation und skizziere jeweils das Ergebnis.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 4:</strong> Beurteile, warum eine Deletion meist schwerere Folgen hat als eine Inversion.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Karyogramme vergleichen</button>
+    <button type="button" class="sec" data-teil="2">2 · Fehler in der Meiose</button>
+    <button type="button" class="sec" data-teil="3">3 · Translokation 14/21</button>
+    <button type="button" class="sec" data-teil="4">4 · Chromosomen&shy;mutationen</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Sechs Karyogramme im Vergleich</h2>
+    <p>Wähle ein Karyogramm und tippe auf die Stelle, die dir auffällt.</p>
+    <div class="knoepfe" role="group" aria-label="Karyogramm wählen">
+      <button type="button" class="sec" data-fall="A">A</button>
+      <button type="button" class="sec" data-fall="B">B</button>
+      <button type="button" class="sec" data-fall="C">C</button>
+      <button type="button" class="sec" data-fall="D">D</button>
+      <button type="button" class="sec" data-fall="E">E</button>
+      <button type="button" class="sec" data-fall="F">F</button>
+    </div>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Karyogramm mit 22 Autosomenpaaren und den Gonosomen. Je nach Auswahl ist ein Chromosom zu viel, zu wenig oder verändert."></canvas></div>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" class="sec" id="keine1">Keine Auffälligkeit</button>
+      <button type="button" class="sec" id="zeigen1">Lösung zeigen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p class="stand" id="stand1" aria-live="polite"></p>
+    <p>Eine <strong>Mutation</strong> ist eine dauerhafte Veränderung der Erbinformation. Ändert sich die <strong>Zahl der Chromosomen</strong>, spricht man von einer <strong>Genommutation</strong>. Ist ein Chromosom dreifach vorhanden, heißt das <strong>Trisomie</strong>, fehlt eines der beiden, heißt es <strong>Monosomie</strong>. Ändert sich dagegen der <strong>Bau eines Chromosoms</strong>, liegt eine <strong>Chromosomenmutation</strong> vor. Beides lässt sich im <strong>Karyogramm</strong> erkennen.</p>
+    <p>Menschen mit <strong>Trisomie 21</strong> haben das <strong>Down-Syndrom</strong>. Typisch sind eine verlangsamte körperliche und geistige Entwicklung und eine geringere Muskelspannung, manche Kinder haben einen Herzfehler. Die Ausprägung ist sehr unterschiedlich. Bei etwa 95 % der Betroffenen liegt eine <strong>freie Trisomie 21</strong> mit 47 Chromosomen vor. Bei rund 4 % hängt das zusätzliche Material an einem anderen Chromosom. Das ist die <strong>Translokationstrisomie 21</strong>.</p>
+    <p>Beim <strong>Klinefelter-Syndrom</strong> (47, XXY) entwickeln sich Jungen, die oft groß werden und später meist unfruchtbar sind. Viele wissen lange nichts von ihrer Besonderheit. Beim <strong>Turner-Syndrom</strong> (45, X) entwickeln sich Mädchen, die klein bleiben und deren Eierstöcke meist nicht arbeiten. Mit Hormonen kann man beide behandeln. Das <strong>Katzenschrei-Syndrom</strong> ist sehr selten. Säuglinge schreien wegen eines veränderten Kehlkopfs in hohen Tönen, die an eine Katze erinnern. Die Kinder entwickeln sich deutlich langsamer.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Nondisjunction: Fehler in der Meiose</h2>
+    <p>Wähle, wann der Fehler geschieht, und verfolge, was aus den vier Zellen wird.</p>
+    <div class="knoepfe" role="group" aria-label="Fehler wählen">
+      <button type="button" class="sec" data-fehler="0">Kein Fehler</button>
+      <button type="button" class="sec" data-fehler="1">Fehler in Meiose I</button>
+      <button type="button" class="sec" data-fehler="2">Fehler in Meiose II</button>
+    </div>
+    <div class="knoepfe" role="group" aria-label="Chromosomenpaar wählen">
+      <button type="button" class="sec" data-paar="21">Chromosom 21</button>
+      <button type="button" class="sec" data-paar="X">X-Chromosomen</button>
+    </div>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Meiose mit einem Chromosomenpaar. Bei einer Nondisjunction werden homologe Chromosomen oder Chromatiden nicht getrennt. Danach folgt die Befruchtung."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="12" step="0.05" value="0"><output id="wegWert2">Schritt 1</output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Genommutationen entstehen meist bei der Bildung der Keimzellen. Werden Chromosomen in der <strong>Meiose</strong> nicht richtig getrennt, nennt man das <strong>Nondisjunction</strong>. In der <strong>Meiose I</strong> bleiben die homologen Chromosomen zusammen, in der <strong>Meiose II</strong> die Schwesterchromatiden. In beiden Fällen gibt es Keimzellen mit einem Chromosom zu viel und Keimzellen mit einem Chromosom zu wenig.</p>
+    <p>Nach der <strong>Befruchtung</strong> entsteht aus einer solchen Keimzelle eine <strong>Zygote</strong> mit drei Chromosomen oder nur einem Chromosom dieses Paares. Alle Körperzellen, die durch <strong>Mitose</strong> daraus hervorgehen, tragen denselben Fehler. Die meisten Trisomien und fast alle Monosomien führen sehr früh zu einer Fehlgeburt. Eine Ausnahme ist die Monosomie X, aber auch hier überlebt nur ein kleiner Teil der Embryonen.</p>
+    <p>Mit dem <strong>Alter der Mutter</strong> steigt die Wahrscheinlichkeit für eine Trisomie 21. Bei 20-jährigen Frauen ist etwa eines von 1500 Kindern betroffen, bei 40-jährigen etwa eines von 85. Die Eizellen beginnen die Meiose schon vor der Geburt der Frau und verharren dann jahrzehntelang in der <strong>Prophase I</strong>. In dieser langen Zeit lässt der Zusammenhalt der Chromosomen nach.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Wenn 45 Chromosomen genügen</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="Chromosom 14 und Chromosom 21 verschmelzen. Darunter sind sechs mögliche Keimzellen und das Ergebnis nach der Befruchtung dargestellt."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="12" step="0.05" value="0"><output id="wegWert3">Schritt 1</output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Bei den <strong>akrozentrischen</strong> Chromosomen 13, 14, 15, 21 und 22 ist der kurze Arm sehr klein. Brechen zwei von ihnen nahe am Centromer, können die langen Arme miteinander verschmelzen. Das nennt man <strong>Robertson-Translokation</strong>. Die kurzen Arme gehen verloren. Das schadet nicht, denn ihre Gene liegen auch auf den anderen akrozentrischen Chromosomen.</p>
+    <p>Ein Mensch mit einem solchen Chromosom hat nur 45 Chromosomen, aber fast das gesamte Erbmaterial. Man spricht von einer <strong>balancierten Translokation</strong>. Erst bei der Bildung der Keimzellen kann es Schwierigkeiten geben, weil sich drei statt vier Chromosomen verteilen müssen. Gelangen das verschmolzene Chromosom und ein freies Chromosom 21 in dieselbe Keimzelle, entsteht nach der Befruchtung eine <strong>Translokationstrisomie 21</strong>.</p>
+    <p>Diese Form ist unabhängig vom Alter der Mutter und kann in einer Familie mehrfach auftreten. Deshalb untersucht man nach der Geburt eines Kindes mit Translokationstrisomie auch die Karyogramme der Eltern. Bei etwa der Hälfte der Kinder ist die Translokation neu entstanden.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Vier Formen der Chromosomenmutation</h2>
+    <div class="knoepfe" role="group" aria-label="Mutation wählen">
+      <button type="button" class="sec" data-art="del">Deletion</button>
+      <button type="button" class="sec" data-art="dup">Duplikation</button>
+      <button type="button" class="sec" data-art="inv">Inversion</button>
+      <button type="button" class="sec" data-art="tra">Translokation</button>
+    </div>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" aria-label="Chromosom 5 mit den Abschnitten A bis F. Je nach Auswahl geht ein Abschnitt verloren, wird verdoppelt, umgedreht oder mit Chromosom 8 ausgetauscht."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg4" min="0" max="10" step="0.05" value="0"><output id="wegWert4">Schritt 1</output></label>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play4">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Chromosomen können durch energiereiche Strahlung, durch bestimmte Chemikalien oder durch Fehler beim <strong>Crossing-over</strong> brechen. Meist repariert die Zelle den Schaden. Werden die Bruchstücke falsch zusammengesetzt, ändert sich der Bau des Chromosoms.</p>
+    <p>Bei einer <strong>Deletion</strong> geht ein Abschnitt verloren, bei einer <strong>Duplikation</strong> ist er doppelt vorhanden. In beiden Fällen stimmt die <strong>Menge</strong> der Gene nicht mehr. Bei einer <strong>Inversion</strong> ist ein Abschnitt umgedreht, bei einer <strong>Translokation</strong> liegt er auf einem anderen, nicht homologen Chromosom. Hier ist oft das gesamte Erbmaterial noch vorhanden, nur die Anordnung ist verändert.</p>
+    <p>Beim <strong>Katzenschrei-Syndrom</strong> fehlt das Ende des kurzen Arms von Chromosom 5. Wie viel fehlt, ist unterschiedlich. Je größer das verlorene Stück ist, desto stärker sind meist die Folgen. Wie Merkmale in Familien weitergegeben werden, untersuchst du auf der Seite <a href="../stammbaumanalyse/index.html">Stammbaumanalyse</a>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>A: keine Auffälligkeit, 46 Chromosomen, 46, XY, unauffällig. B: Gonosomen, 47 Chromosomen, 47, XXY, Klinefelter-Syndrom. C: Chromosom 14 mit angehängtem Chromosom 21, 46 Chromosomen, 46, XX, der(14;21)(q10;q10), +21, Translokationstrisomie 21. D: Gonosomen, 45 Chromosomen, 45, X, Turner-Syndrom. E: Chromosom 5, 46 Chromosomen, 46, XX, del(5)(p14), Katzenschrei-Syndrom. F: Chromosom 21, 47 Chromosomen, 47, XY, +21, freie Trisomie 21.</li>
+      <li>Genommutationen sind B, D und F, weil sich die Zahl der Chromosomen ändert, ihr Bau aber gleich bleibt. Chromosomenmutationen sind C und E, weil der Bau einzelner Chromosomen verändert ist. In C ist zusätzlich das Material von Chromosom 21 dreifach vorhanden, die Gesamtzahl bleibt aber bei 46.</li>
+      <li>Gemeinsamkeit: Der lange Arm von Chromosom 21 ist dreifach vorhanden, deshalb entsteht in beiden Fällen ein Down-Syndrom. Unterschiede: Bei der freien Trisomie gibt es drei einzelne Chromosomen 21 und insgesamt 47 Chromosomen, sie entsteht durch Nondisjunction. Bei der Translokationstrisomie ist das dritte Chromosom 21 mit einem anderen Chromosom verschmolzen, insgesamt sind es 46 Chromosomen. Sie kann von einem gesunden Elternteil mit balancierter Translokation vererbt werden.</li>
+      <li>Meiose I: Die homologen Chromosomen werden nicht getrennt. Zwei Zellen enthalten beide homologen Chromosomen, zwei enthalten keines. Alle vier Zellen sind betroffen. Meiose II: In einer der beiden Zellen werden die Schwesterchromatiden nicht getrennt. Eine Zelle enthält zwei Chromosomen, eine keines, die beiden anderen sind unauffällig. Bei einem Fehler in Meiose I sind die beiden Chromosomen homolog, bei einem Fehler in Meiose II sind sie (ohne Crossing-over) genetisch gleich.</li>
+      <li>47, XXY: Durch Nondisjunction entsteht eine Eizelle mit zwei X-Chromosomen, die von einem Spermium mit Y-Chromosom befruchtet wird. Ebenso kann ein Spermium mit X und Y eine normale Eizelle befruchten, dafür kommt nur ein Fehler in der Meiose I des Vaters infrage. 45, X: Eine Keimzelle ohne Gonosom verschmilzt mit einer Keimzelle, die ein X-Chromosom enthält.</li>
+      <li>Von sechs möglichen Keimzellen führen drei zu lebensfähigen Kindern: unauffällig, Überträger, Translokationstrisomie 21. Theoretisch hätte also ein Drittel (etwa 33 %) der lebend geborenen Kinder eine Trisomie 21. Mögliche Gründe für den kleineren Wert: Viele Embryonen mit Trisomie 21 sterben vor der Geburt, und die sechs Keimzelltypen entstehen nicht gleich häufig, weil sich 14, 21 und 14/21 in der Meiose I meist richtig anordnen.</li>
+      <li>Deletion: Ein Abschnitt geht verloren (B C D E F). Duplikation: Ein Abschnitt ist doppelt (A B C D D E F). Inversion: Ein Abschnitt ist umgedreht (A B C E D F). Translokation: Ein Abschnitt liegt auf einem nicht homologen Chromosom (A B C D E T und R S F).</li>
+      <li>Bei einer Deletion fehlen alle Gene des verlorenen Abschnitts auf einem der beiden homologen Chromosomen. Die betroffenen Proteine werden oft in zu geringer Menge gebildet, viele Entwicklungsvorgänge sind gestört. Bei einer Inversion sind alle Gene noch vorhanden. Folgen gibt es vor allem, wenn eine Bruchstelle in einem Gen liegt oder wenn Gene in eine andere Umgebung geraten. Außerdem kann es bei der Meiose zu fehlerhaften Keimzellen kommen. Das Urteil gilt deshalb für den Träger selbst, nicht unbedingt für seine Kinder.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltlicher Schwerpunkt Genetik der Zelle. Passende Kompetenzerwartung: Die Schülerinnen und Schüler erläutern Ursachen und Auswirkungen von Chromosomen- und Genommutationen.</p>
+    <p><strong>Sensibles Thema:</strong> In der Lerngruppe können Menschen mit einer chromosomalen Besonderheit oder ihre Angehörigen sein. Die Seite spricht deshalb von Menschen mit einem Syndrom und nicht von Krankheit oder Defekt. Es empfiehlt sich, die Vielfalt der Ausprägungen anzusprechen und das Thema Pränataldiagnostik nicht nebenbei zu behandeln.</p>
+    <p><strong>Darstellung:</strong> Die Karyogramme sind aus Daten des menschlichen Referenzgenoms gezeichnet und keine Aufnahmen von Personen. In Karyogramm E ist die Deletion recht groß gewählt (ab Bande 5p14), damit sie gut sichtbar ist. Entscheidend für das Syndrom sind die Banden 5p15.2 und 5p15.3.</p>
+    <p><strong>Zahlen:</strong> Trisomie 21 etwa 1 von 700 Lebendgeburten, davon etwa 95 % freie Trisomie und 4 % Translokation. Wiederholungsrisiko bei einer Mutter mit Translokation 14/21 etwa 10 bis 15 %, bei einem Vater deutlich geringer. Altersabhängigkeit nach MSD Manual: 1 von 1476 mit 20 Jahren, 1 von 85 mit 40 Jahren. Rund 80 % der Kinder werden trotzdem von Müttern unter 35 Jahren geboren, weil jüngere Frauen insgesamt mehr Kinder bekommen.</p>
+    <p><strong>Vereinfachungen:</strong> Bei der Bildung der Eizelle entstehen eine große Eizelle und kleine Polkörper statt vier gleicher Zellen. Die Meiose II wird erst nach dem Eindringen des Spermiums abgeschlossen. Mosaike, bei denen nur ein Teil der Zellen betroffen ist, sind nicht dargestellt. Beim Klinefelter-Syndrom stammt das zusätzliche X-Chromosom etwa zur Hälfte aus der väterlichen Meiose, beim Turner-Syndrom fehlt meist das väterliche Gonosom.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Akrozentrisch</dt><dd>Bezeichnung für Chromosomen, deren Centromer nahe an einem Ende liegt.</dd>
+      <dt>Balancierte Translokation</dt><dd>Umbau von Chromosomen, bei dem kein wichtiges Erbmaterial fehlt oder zusätzlich vorhanden ist.</dd>
+      <dt>Chromosomenmutation</dt><dd>Veränderung im Bau eines Chromosoms.</dd>
+      <dt>Deletion</dt><dd>Verlust eines Chromosomenabschnitts.</dd>
+      <dt>Duplikation</dt><dd>Verdopplung eines Chromosomenabschnitts.</dd>
+      <dt>Genommutation</dt><dd>Veränderung der Zahl der Chromosomen.</dd>
+      <dt>Gonosomen</dt><dd>Geschlechtschromosomen, beim Menschen X und Y.</dd>
+      <dt>Inversion</dt><dd>Umkehrung eines Chromosomenabschnitts um 180 Grad.</dd>
+      <dt>Karyogramm</dt><dd>Geordnete Darstellung aller Chromosomen einer Zelle.</dd>
+      <dt>Karyotyp</dt><dd>Kurzschreibweise für Zahl und Besonderheiten der Chromosomen.</dd>
+      <dt>Monosomie</dt><dd>Ein Chromosom ist nur einmal statt zweimal vorhanden.</dd>
+      <dt>Nondisjunction</dt><dd>Ausbleibende Trennung von homologen Chromosomen oder Schwesterchromatiden.</dd>
+      <dt>Robertson-Translokation</dt><dd>Verschmelzung der langen Arme von zwei akrozentrischen Chromosomen.</dd>
+      <dt>Syndrom</dt><dd>Gruppe von Merkmalen, die gemeinsam auftreten und eine gemeinsame Ursache haben.</dd>
+      <dt>Translokation</dt><dd>Verlagerung eines Chromosomenabschnitts auf ein nicht homologes Chromosom.</dd>
+      <dt>Trisomie</dt><dd>Ein Chromosom ist dreimal statt zweimal vorhanden.</dd>
+      <dt>Zygote</dt><dd>Befruchtete Eizelle.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../vererbung.js"></script>
+<script src="mutationen.js"></script>
+</body>
+</html>

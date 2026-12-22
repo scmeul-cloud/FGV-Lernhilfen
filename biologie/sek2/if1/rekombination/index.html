@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rekombination und Karyogramm · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zu Rekombination und Karyogramm für die Einführungsphase Biologie: zufällige Verteilung der Chromosomen in der Meiose, Crossing-over, Karyogramm des Menschen ordnen und lesen. Mit Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Rekombination und Karyogramm</p>
+<h1><mark>Rekombination</mark> und Karyogramm</h1>
+  <p>Geschwister haben dieselben Eltern und sehen trotzdem verschieden aus. Nur eineiige Zwillinge tragen fast genau dieselbe Erbinformation. Wie kommt es, dass aus den Chromosomen von zwei Menschen immer wieder neue Kombinationen entstehen?</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Lass mehrere Meiosen mit neuer Anordnung ablaufen, bis alle acht Kombinationen gefunden sind. Notiere, wie viele verschiedene Kombinationen eine einzelne Meiose liefert.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre, in welcher Phase der Meiose über die Verteilung entschieden wird. Berechne die Zahl der Kombinationen für vier, fünf und 23 Chromosomenpaare.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Beschreibe den Ablauf des <strong>Crossing-over</strong> in fünf Schritten.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Vergleiche die Keimzellen bei beiden Bruchstellen. Erkläre, warum nur in einem Fall die Allele der Gene A und B neu kombiniert werden.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Nenne die drei Merkmale, nach denen Chromosomen geordnet werden, und vergleiche das Karyogramm einer Frau mit dem eines Mannes.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Ordne die losen Chromosomen zu. Begründe an einem Beispiel, warum die Größe allein nicht ausreicht.</li>
+      <li><span class="niveau">●●●</span> Zwei Gene liegen auf demselben Chromosom, einmal weit voneinander entfernt und einmal dicht nebeneinander. Stelle eine begründete Vermutung auf, in welchem Fall ihre Allele häufiger durch Crossing-over getrennt werden.</li>
+      <li><span class="niveau">●●●</span> Manche Pflanzen und Tiere pflanzen sich ungeschlechtlich fort. Beurteile die Bedeutung der Rekombination für eine Population, deren Umwelt sich verändert.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Zufällige Verteilung</button>
+    <button type="button" class="sec" data-teil="2">2 · Crossing-over</button>
+    <button type="button" class="sec" data-teil="3">3 · Karyogramm</button>
+    <button type="button" class="sec" data-teil="4">4 · Selbst ordnen</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Zufällige Verteilung der Chromosomen</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" aria-label="Meiose einer Zelle mit drei Chromosomenpaaren. Rote Chromosomen stammen von der Mutter, blaue vom Vater. Rechts werden die gefundenen Kombinationen gesammelt."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="10" step="0.05" value="0"><output id="wegWert1">Schritt 1</output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" id="neu1">Neue Anordnung</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p class="stand" id="stand1" aria-live="polite"></p>
+    <p>Jede Körperzelle des Menschen enthält 46 Chromosomen. Sie ist <strong>diploid</strong>, denn jedes Chromosom ist doppelt vorhanden: eines stammt von der Mutter, eines vom Vater. Ein solches Paar nennt man <strong>homologe Chromosomen</strong>. Sie tragen die gleichen Gene, können aber verschiedene Varianten dieser Gene enthalten, die <strong>Allele</strong>.</p>
+    <p>Bei der Bildung der Keimzellen in der <strong>Meiose</strong> wird der Chromosomensatz halbiert. In der <strong>Metaphase I</strong> liegen sich die homologen Chromosomen in der <strong>Äquatorialebene</strong> paarweise gegenüber. Ob dabei das mütterliche oder das väterliche Chromosom auf der linken Seite liegt, ist bei jedem Paar Zufall und unabhängig von den anderen Paaren. In der <strong>Anaphase I</strong> werden die Paare getrennt. So gelangen mütterliche und väterliche Chromosomen in immer neuen Kombinationen in die Keimzellen. Diese <strong>zufällige Verteilung</strong> heißt auch <strong>interchromosomale Rekombination</strong>.</p>
+    <p>Bei drei Paaren gibt es 2 · 2 · 2 = 8 Möglichkeiten. Beim Menschen mit 23 Paaren sind es 2<sup>23</sup>, also mehr als acht Millionen. Bei der <strong>Befruchtung</strong> treffen zwei Keimzellen zufällig zusammen. Allein dadurch sind für die Kinder eines Paares über 70 Billionen Kombinationen möglich.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Crossing-over</h2>
+    <p>Wähle, an welcher Stelle die Chromatiden brechen, und vergleiche die vier Keimzellen.</p>
+    <div class="knoepfe" role="group" aria-label="Bruchstelle wählen">
+      <button type="button" class="sec" data-bruch="135">Bruch zwischen A und B</button>
+      <button type="button" class="sec" data-bruch="200">Bruch unterhalb von B</button>
+    </div>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" aria-label="Zwei homologe Chromosomen mit den Allelen A und B sowie a und b paaren sich, tauschen Stücke aus und werden auf vier Keimzellen verteilt."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg2" min="0" max="10" step="0.05" value="0"><output id="wegWert2">Schritt 1</output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Gene, die auf demselben Chromosom liegen, werden meist gemeinsam vererbt. Man sagt, sie sind <strong>gekoppelt</strong>. Trotzdem können ihre Allele neu kombiniert werden. In der <strong>Prophase I</strong> lagern sich die homologen Chromosomen genau aneinander. Weil jedes aus zwei <strong>Chromatiden</strong> besteht, liegen vier Chromatiden nebeneinander, eine <strong>Tetrade</strong>.</p>
+    <p>Dabei können zwei <strong>Nicht-Schwesterchromatiden</strong> an der gleichen Stelle brechen und über Kreuz wieder verbunden werden. Dieser Austausch heißt <strong>Crossing-over</strong>. Unter dem Mikroskop erkennt man die Überkreuzung als <strong>Chiasma</strong>. Nach der Trennung enthalten zwei der vier Chromatiden Abschnitte von beiden Eltern. Das nennt man <strong>intrachromosomale Rekombination</strong>.</p>
+    <p>Liegt die Bruchstelle zwischen den <strong>Genorten</strong> A und B, entstehen Keimzellen mit den neuen Kombinationen A und b sowie a und B. Liegt sie außerhalb, wird zwar auch ein Stück ausgetauscht, die Allele dieser beiden Gene bleiben aber in der ursprünglichen Kombination.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Das Karyogramm des Menschen</h2>
+    <p>Starte die Animation oder schiebe den Regler. Am Ende kannst du jedes Paar antippen und vergrößern.</p>
+    <div class="knoepfe" role="group" aria-label="Karyogramm wählen">
+      <button type="button" class="sec" data-sex="XX">Zelle einer Frau</button>
+      <button type="button" class="sec" data-sex="XY">Zelle eines Mannes</button>
+    </div>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" aria-label="46 ungeordnet liegende Chromosomen werden nach Größe, Centromer und Banden zu einem Karyogramm geordnet."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="10" step="0.05" value="0"><output id="wegWert3">Schritt 1</output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Um die Chromosomen eines Menschen zu untersuchen, entnimmt man meist weiße Blutzellen und lässt sie sich teilen. Mit dem Gift <strong>Colchicin</strong> stoppt man die Zellen in der <strong>Metaphase</strong>. Dann sind die Chromosomen am stärksten verdichtet und bestehen aus zwei Chromatiden. Eine Färbung nach Giemsa macht ein Muster aus hellen und dunklen <strong>Banden</strong> sichtbar, das für jedes Chromosom typisch ist.</p>
+    <p>Das Foto dieser Zelle wird anschließend geordnet. Man sortiert die Chromosomen nach ihrer <strong>Größe</strong>, nach der Lage des <strong>Centromers</strong> und nach dem <strong>Bandenmuster</strong>. Das Ergebnis heißt <strong>Karyogramm</strong>. Beim Menschen zeigt es 22 Paare <strong>Autosomen</strong> und ein Paar <strong>Gonosomen</strong>. Üblicherweise findet man bei Frauen zwei X-Chromosomen, bei Männern ein X- und ein Y-Chromosom.</p>
+    <p>Das Centromer teilt ein Chromosom in den kurzen <strong>p-Arm</strong> und den langen <strong>q-Arm</strong>. Liegt es fast in der Mitte, nennt man das Chromosom <strong>metazentrisch</strong>. Liegt es etwas verschoben, heißt es <strong>submetazentrisch</strong>, und wenn es nahe am Ende sitzt, <strong>akrozentrisch</strong>. Die Kurzschreibweise für das Ergebnis ist der <strong>Karyotyp</strong>, zum Beispiel 46, XX oder 46, XY.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Chromosomen selbst zuordnen</h2>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" aria-label="Karyogramm mit sechs Lücken. Rechts liegen sechs lose Chromosomen, die zu ihrem homologen Partner gezogen werden."></canvas></div>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="neu4">Neue Runde</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Vergleiche immer in derselben Reihenfolge: zuerst die Länge, dann die Lage des Centromers und zuletzt das Bandenmuster. Ein Chromosom passt nur dann, wenn alle drei Merkmale mit dem Partner übereinstimmen.</p>
+    <p>Was sich in einem Karyogramm verändert, wenn bei der Meiose ein Fehler geschieht, untersuchst du auf der Seite <a href="../chromosomenmutationen/index.html">Genom- und Chromosomenmutationen</a>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Ohne Crossing-over liefert eine einzelne Meiose vier Keimzellen mit nur zwei verschiedenen Kombinationen. Beide sind genau gegensätzlich, zum Beispiel rot-rot-blau und blau-blau-rot. Man braucht also mindestens vier Meiosen, um alle acht Kombinationen zu finden, durch den Zufall meist mehr.</li>
+      <li>Entschieden wird in der Metaphase I durch die zufällige Anordnung der homologen Paare in der Äquatorialebene, die Trennung erfolgt in der Anaphase I. Vier Paare: 2<sup>4</sup> = 16, fünf Paare: 2<sup>5</sup> = 32, 23 Paare: 2<sup>23</sup> = 8 388 608 Kombinationen.</li>
+      <li>1. Die homologen Chromosomen lagern sich in der Prophase I aneinander. 2. Zwei Nicht-Schwesterchromatiden brechen an der gleichen Stelle. 3. Die Bruchstücke werden über Kreuz verbunden, es entsteht ein Chiasma. 4. In der Anaphase I werden die homologen Chromosomen getrennt. 5. In der Meiose II werden die Chromatiden getrennt, es entstehen vier Keimzellen.</li>
+      <li>Bruch zwischen A und B: Keimzellen AB, Ab, aB und ab, also zwei neue Kombinationen. Bruch unterhalb von B: zweimal AB und zweimal ab. Hier liegen beide Genorte auf derselben Seite der Bruchstelle und bleiben zusammen. Ausgetauscht wird nur der Abschnitt darunter.</li>
+      <li>Größe, Lage des Centromers und Bandenmuster. Beide Karyogramme zeigen 46 Chromosomen und dieselben 22 Autosomenpaare. Bei der Frau besteht das Gonosomenpaar aus zwei gleich großen X-Chromosomen, beim Mann aus einem X- und einem deutlich kleineren Y-Chromosom.</li>
+      <li>Individuelle Lösung. Beispiel: Die Chromosomen 16, 17 und 18 sind ähnlich groß. Chromosom 16 ist metazentrisch, 17 und 18 sind submetazentrisch und unterscheiden sich im Bandenmuster. Ähnlich ist es bei den Chromosomen 8, 9 und 10.</li>
+      <li>Die Allele weit entfernter Gene werden häufiger getrennt. Die Bruchstelle kann fast überall auf dem Chromosom liegen. Je größer der Abstand zwischen zwei Genorten ist, desto wahrscheinlicher liegt eine Bruchstelle dazwischen. Dicht benachbarte Gene werden fast immer gemeinsam vererbt.</li>
+      <li>Durch Rekombination entstehen Nachkommen mit unterschiedlichen Kombinationen von Allelen, die genetische Variabilität steigt. Verändert sich die Umwelt, ist die Wahrscheinlichkeit größer, dass einige Individuen gut angepasst sind und überleben. Ungeschlechtlich entstandene Nachkommen sind genetisch fast gleich, Unterschiede entstehen nur durch Mutationen. In einer gleichbleibenden Umwelt kann das von Vorteil sein, weil bewährte Kombinationen erhalten bleiben und kein Partner nötig ist.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, inhaltlicher Schwerpunkt Genetik der Zelle mit Meiose, Rekombination und Karyogramm. Die Seite setzt den Ablauf der Meiose voraus.</p>
+    <p><strong>Darstellung:</strong> Die Chromosomen sind nach echten Daten gezeichnet. Länge, Lage des Centromers und Banden stammen aus dem menschlichen Referenzgenom. In Teil 1 sind die Chromosomen 2, 8 und 17 dargestellt. Kernhülle, Zellteilungsspindel und Centrosomen sind stark vereinfacht.</p>
+    <p><strong>Vereinfachungen:</strong> Teil 1 zeigt die Verteilung ohne Crossing-over. In Wirklichkeit findet beides in derselben Meiose statt, deshalb sind praktisch alle Keimzellen verschieden. Teil 2 zeigt nur ein Crossing-over, der molekulare Ablauf mit Doppelstrangbrüchen und Reparatur ist weggelassen. Bei der Bildung der Eizelle entstehen statt vier gleich großer Zellen eine Eizelle und kleine Polkörper.</p>
+    <p><strong>Größe und Nummer:</strong> Chromosom 21 ist kürzer als Chromosom 22. Die Nummerierung wurde festgelegt, bevor man die genauen Längen kannte. In der Vergrößerung von Teil 3 lässt sich das ablesen.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Allel</dt><dd>Eine von mehreren möglichen Varianten eines Gens.</dd>
+      <dt>Autosomen</dt><dd>Alle Chromosomen, die keine Geschlechtschromosomen sind. Beim Menschen die Paare 1 bis 22.</dd>
+      <dt>Centromer</dt><dd>Einschnürung eines Chromosoms, an der die Schwesterchromatiden verbunden sind und die Spindelfasern ansetzen.</dd>
+      <dt>Chiasma</dt><dd>Sichtbare Überkreuzung von zwei Chromatiden homologer Chromosomen.</dd>
+      <dt>Chromatide</dt><dd>Einer der beiden gleichen Längsteile eines verdoppelten Chromosoms.</dd>
+      <dt>Crossing-over</dt><dd>Austausch von Abschnitten zwischen Nicht-Schwesterchromatiden homologer Chromosomen.</dd>
+      <dt>Diploid</dt><dd>Mit doppeltem Chromosomensatz.</dd>
+      <dt>Genort</dt><dd>Platz eines Gens auf einem Chromosom.</dd>
+      <dt>Gonosomen</dt><dd>Geschlechtschromosomen, beim Menschen X und Y.</dd>
+      <dt>Haploid</dt><dd>Mit einfachem Chromosomensatz, zum Beispiel in Keimzellen.</dd>
+      <dt>Homologe Chromosomen</dt><dd>Zwei Chromosomen mit den gleichen Genen, eines von der Mutter und eines vom Vater.</dd>
+      <dt>Karyogramm</dt><dd>Geordnete Darstellung aller Chromosomen einer Zelle.</dd>
+      <dt>Karyotyp</dt><dd>Kurzschreibweise für Zahl und Besonderheiten der Chromosomen, zum Beispiel 46, XX.</dd>
+      <dt>Meiose</dt><dd>Kernteilung in zwei Schritten, bei der Keimzellen mit einfachem Chromosomensatz entstehen.</dd>
+      <dt>Rekombination</dt><dd>Neukombination der Erbinformation bei der geschlechtlichen Fortpflanzung.</dd>
+      <dt>Tetrade</dt><dd>Gepaarte homologe Chromosomen mit zusammen vier Chromatiden.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../vererbung.js"></script>
+<script src="rekombination.js"></script>
+</body>
+</html>

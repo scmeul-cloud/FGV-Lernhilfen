@@ -3,10 +3,12 @@
    Eine Aufgabe: {t:Titel, x:Text, f:[Felder], tipp, weg}. Statt einer Aufgabe kann auch eine Funktion stehen,
    die eine Aufgabe mit neuen Zufallszahlen liefert.
    Felder: {l:Beschriftung, a:Lösung, art:'p' (Wahrscheinlichkeit/Anteil) | 'n' (Zahl) | 'w' (Auswahl, o:[…], a:Nummer)}
+   oder art:'L' (Lösungsmenge, a:[…]; Eingabe wie −3; 5 oder „keine“; k:[a,b,c] = Gleichung ax²+bx+c=0 zum Nachprüfen). tol = erlaubte Abweichung bei gerundeten Werten.
+   Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern.
    oder {tafel:[[…]], art} mit Zahlen; Eingabefelder stehen dort als {a:Lösung}. */
 const Mathe=(()=>{
   const m=s=>String(s).replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
-    .replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>');
+    .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>');
   const de=(x,n=4)=>String(+x.toFixed(n)).replace('.',',').replace('-','−');
   const pz=x=>{const v=+(x*100).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -17,18 +19,35 @@ const Mathe=(()=>{
     const zahl=q=>{if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(q))q=q.replace(/\./g,'');q=q.replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(q)?+q:NaN};
     const b=t.split(/[\/:]/);let v=b.length===2?zahl(b[0])/zahl(b[1]):b.length===1?zahl(t):NaN;
     return{v:proz?v/100:v,proz,bruch:b.length===2}}
+  // Lösungsmenge lesen: „−3; 5“, „x1 = −3 und x2 = 5“, „{−3; 5}“, „keine“
+  function menge(f,s){
+    if(!s.trim())return[null,'Hier fehlt noch eine Eingabe.'];
+    const t=s.replace(/^\s*L\s*=/i,'').replace(/[{}]/g,' ').trim(),leer=!t||/^(keine|leer|∅)/i.test(t);
+    if(leer)return f.a.length?[false,'Es gibt mindestens eine Lösung.']:[true,'Richtig!'];
+    if(!/[;]|und|oder/i.test(t)&&/,\s*[-−]|,\s+\d|\d,\d+,/.test(t))return[null,'Trenne die Lösungen mit einem Semikolon, zum Beispiel −2; 5.'];
+    const v=t.replace(/(x\s*=\s*)?±\s*([\d.,\/]+)/g,'-$2;$2').split(/;|und|oder/i).map(q=>q.replace(/^\s*x?_?[12₁₂]?\s*=/i,'').trim()).filter(Boolean).map(q=>(lesen(q)||{v:NaN}).v);
+    if(!v.length||v.some(q=>!isFinite(q)))return[null,'Das kann ich nicht lesen. Schreibe zum Beispiel −2; 5 oder „keine“.'];
+    if(!f.a.length)return[false,'Das stimmt noch nicht. Mach die Probe.'];
+    const nah=(p,q)=>Math.abs(p-q)<=(f.tol||1e-6),da=f.a.filter(a=>v.some(q=>nah(a,q))).length,zuviel=v.some(q=>!f.a.some(a=>nah(a,q)));
+    if(da===f.a.length&&!zuviel)return[true,'Richtig!'];
+    if(da===f.a.length)return[false,'Da ist eine Zahl zu viel dabei.'];
+    if(da)return[false,zuviel?'Eine Zahl stimmt, die andere noch nicht.':'Diese Zahl stimmt, es fehlt aber noch eine.'];
+    const k=t.split(',').map(q=>(lesen(q)||{v:NaN}).v);if(k.length===2&&f.a.length===2&&k.every(q=>f.a.some(a=>nah(a,q))))return[null,'Trenne die Lösungen mit einem Semikolon, zum Beispiel −2; 5.'];
+    if(f.a.every(a=>v.some(q=>nah(-a,q))))return[false,'Achte auf die Vorzeichen.'];
+    return[false,'Das stimmt noch nicht. Mach die Probe.']}
   // Ergebnis: [richtig?, Meldung]
   function pruefen(f,s){
     if(f.art==='w')return s===''?[null,'Wähle eine Antwort aus.']:+s===f.a?[true,'Richtig!']:[false,'Das passt noch nicht.'];
+    if(f.art==='L')return menge(f,s);
     const e=lesen(s);if(!e)return[null,'Hier fehlt noch eine Eingabe.'];
-    if(!isFinite(e.v))return[null,'Das kann ich nicht lesen. Schreibe zum Beispiel 3/8, 0,375 oder 37,5 %.'];
+    if(!isFinite(e.v))return[null,'Das kann ich nicht lesen. Schreibe zum Beispiel '+(f.art==='n'?'−3 oder 2,5.':'3/8, 0,375 oder 37,5 %.')];
     const d=Math.abs(e.v-f.a);
     if(f.art==='p'){
       if(d<=(e.bruch?1e-6:.00051))return[true,'Richtig!'];
       if(!e.proz&&!e.bruch&&Math.abs(e.v/100-f.a)<=.00051)return[false,'Fast! Dir fehlt das Prozentzeichen: Schreibe '+de(e.v)+' %.'];
       if(d<.0055&&!e.bruch)return[false,'Fast! Runde genauer, in Prozent auf eine Nachkommastelle.'];
       return[false,'Das stimmt noch nicht.']}
-    return d<1e-6?[true,'Richtig!']:[false,'Das stimmt noch nicht.']}
+    return d<=(f.tol||1e-6)?[true,'Richtig!']:[false,'Das stimmt noch nicht.']}
 
   // Bilder zu den Aufgaben
   const tafelText=(z)=>'<div class="breit"><table class="vft">'+z.map((r,i)=>'<tr>'+r.map((v,j)=>i&&j?`<td>${m(v)}</td>`:`<th>${m(v)}</th>`).join('')+'</tr>').join('')+'</table></div>';
@@ -36,6 +55,17 @@ const Mathe=(()=>{
     for(let v=o.von;v<=o.bis+1e-9;v+=o.schritt)g+=`<path d="M64 ${Y(v)}H520" stroke="currentColor" opacity=".25"/><text x="56" y="${Y(v)+6}" text-anchor="end">${v}</text>`;
     o.werte.forEach((v,i)=>{const x=92+i*(420/o.werte.length),b=260/o.werte.length;g+=`<rect x="${x}" y="${Y(v)}" width="${b}" height="${250-Y(v)}" fill="#3f78b8" stroke="currentColor" stroke-width="1.5"/><text x="${x+b/2}" y="${Y(v)-7}" text-anchor="middle" font-weight="700">${v}</text><text x="${x+b/2}" y="274" text-anchor="middle">${o.namen[i]}</text>`});
     return`<svg class="bild" viewBox="0 0 540 290" role="img" aria-label="${o.alt}">${g}<path d="M64 24V250H528" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
+  // Term a·x² + b·x + c als Text
+  function term(a,b,c){const g=(k,x,erst)=>k?((k<0?(erst?'−':' − '):erst?'':' + ')+(Math.abs(k)===1&&x?'':de(Math.abs(k)))+x):'';const t=g(a,'x²',true);return(t+g(b,'x',!t)+g(c,'',!t&&!b))||'0'}
+  // Koordinatensystem mit Graphen: x,y = Bereiche, k = Liste aus [a,b,c], punkte = [[x,y,Text]]
+  function graph(o){const[xa,xb]=o.x,[ya,yb]=o.y,B=540,u=(B-20)/(xb-xa),v=o.v?u*o.v:u,H=(yb-ya)*v+20,X=a=>10+(a-xa)*u,Y=b=>10+(yb-b)*v,sy=o.sy||1,id='g'+(++gnr);let g='',z='';
+    for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${de(a)}</text>`}
+    for(let b=Math.ceil(ya/sy)*sy;b<=yb;b+=sy){g+=`<path d="M10 ${Y(b)}H${B-10}" stroke="currentColor" opacity=".18"/>`;if(b&&b<yb)z+=`<text x="${X(0)-7}" y="${Y(b)+6}" text-anchor="end">${de(b)}</text>`}
+    g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">x</text><text x="${X(0)+10}" y="18">y</text>`;
+    let q='';o.k.forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['#3f78b8','#2e8b46'][i]}" stroke-width="3.5"/>`});
+    (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="#c0392b"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
+    return`<svg class="bild" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt}"><clipPath id="${id}"><rect x="10" y="10" width="${B-20}" height="${(H-20).toFixed(0)}"/></clipPath>${g}<g clip-path="url(#${id})">${q}</g><g style="paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${z}</g></svg>`}
+  let gnr=0;
   function baum(o){const svg=(s,x,y,a)=>{ // kleine Formelsetzung im SVG
       const strich=s.startsWith('~'),t=strich?s.slice(1):s;return`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700"${strich?' text-decoration="overline"':''}>${t}</text>`};
     const A=[140,400],B=[70,210,330,470];let g='';const ast=(x1,y1,x2,y2,t)=>{g+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="currentColor" stroke-width="2"/>`;const l=x2<x1;g+=svg(t,(x1+x2)/2+(l?-12:12),(y1+y2)/2+2,l?'end':'start')};
@@ -91,5 +121,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

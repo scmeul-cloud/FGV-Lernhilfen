@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lösen durch Linearfaktorzerlegung · Interaktive Übungen</title>
+<meta name="claude:search" content="Mathematik Klasse 10, Quadratische Gleichungen: Lösen durch Linearfaktorzerlegung. Lernvideo, Erklärtext, Übungsaufgaben mit direkter Kontrolle, Rechenwege und Glossar. Satz von Vieta, zwei passende Zahlen finden.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Quadratische Gleichungen</a> › Lösen durch Linearfaktorzerlegung</p>
+  <h1>Lösen durch <mark>Linearfaktorzerlegung</mark></h1>
+  <p>Oft findest du die Lösungen im Kopf, wenn du zwei passende Zahlen suchst. Hier lernst du, wie du dabei geschickt vorgehst.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Deine Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
+    </ol>
+  </section>
+
+  <h2>Lernvideo</h2>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="linearfaktorzerlegung.mp4"></video>
+
+  <h2 id="uebungen">Übungsaufgaben</h2>
+  <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
+  <div id="liste"></div>
+
+  <h2 id="nachlesen">Zum Nachlesen</h2>
+  <p>Steht eine Gleichung als <strong>Produkt</strong> da, zum Beispiel (x − 3) · (x + 7) = 0, dann liest du die Lösungen direkt ab. Nach dem <strong>Satz vom Nullprodukt</strong> muss eine der Klammern null sein. Die Klammern (x − 3) und (x + 7) heißen <strong>Linearfaktoren</strong>.</p>
+  <p>Aus einer Gleichung in der Form x² + px + q = 0 kannst du oft selbst ein solches Produkt machen. Multiplizierst du (x + r) · (x + s) aus, erhältst du x² + (r + s) · x + r · s. Du suchst also zwei Zahlen r und s, deren <strong>Summe</strong> p und deren <strong>Produkt</strong> q ergibt. Dieser Zusammenhang heißt <strong>Satz von Vieta</strong>. Die Lösungen haben dann das umgekehrte Vorzeichen: L = {−r; −s}.</p>
+  <figure><img src="bild-1.jpg" alt="Merkkasten zum Satz von Vieta: r + s = p und r · s = q" width="1280" height="622" loading="lazy"><figcaption>Die Summe ergibt p, das Produkt ergibt q.</figcaption></figure>
+  <p>Beginne bei der Suche immer mit dem Produkt, denn dafür gibt es bei ganzen Zahlen nur wenige Möglichkeiten. Ist q positiv, haben r und s dasselbe <strong>Vorzeichen</strong>. Ist q negativ, haben sie verschiedene Vorzeichen. Zum Schluss machst du die <strong>Probe</strong>.</p>
+  <figure><img src="bild-2.jpg" alt="Die Gleichung x² + 4x − 21 = 0 mit den Lösungen 3 und −7 und der Probe" width="1280" height="622" loading="lazy"><figcaption>Mit der Probe merkst du sofort, ob ein Vorzeichen falsch ist.</figcaption></figure>
+  <p>Das Verfahren funktioniert auch rückwärts: Zu zwei Lösungen kannst du eine passende Gleichung bauen, indem du die Linearfaktoren aufschreibst und ausmultiplizierst. Findest du keine ganzen Zahlen, hilft dir die pq-Formel aus dem nächsten Teil.</p>
+
+  <h2>Glossar</h2>
+  <dl class="glossar">
+    <dt>Linearfaktor</dt><dd>Faktor der Form (x − n). Er wird null, wenn x = n ist.</dd>
+    <dt>Linearfaktorzerlegung</dt><dd>Umformung eines quadratischen Terms in ein Produkt aus Linearfaktoren.</dd>
+    <dt>Produkt</dt><dd>Ergebnis einer Multiplikation.</dd>
+    <dt>Satz vom Nullprodukt</dt><dd>Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist.</dd>
+    <dt>Satz von Vieta</dt><dd>Aus x² + px + q = (x + r) · (x + s) folgt r + s = p und r · s = q.</dd>
+    <dt>Summe</dt><dd>Ergebnis einer Addition.</dd>
+  </dl>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Für Lehrkräfte</h2>
+    <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Das Video ist noch ohne Ton. Der Sprechertext zum Prüfen:</p>
+    <p>Hallo! In diesem Video zerlegst du quadratische Gleichungen in Linearfaktoren. Damit findest du ganzzahlige Lösungen oft schon im Kopf. Bei der Gleichung (x+2) · (x+4) = 0 kannst du die Lösungen sofort ablesen. Ein Produkt ist null, wenn ein Faktor null ist. Also ist x<sub>1</sub> = −2 und x<sub>2</sub> = −4. Die Klammern (x+2) und (x+4) heißen Linearfaktoren. Was passiert, wenn wir sie ausmultiplizieren? Wir erhalten x² + 4x + 2x + 8, also x² + 6x + 8 = 0. Schau genau hin: Woher kommen die 6 und die 8? Die 6 ist die Summe: 2 + 4 = 6. Die 8 ist das Produkt: 2 · 4 = 8. Das gilt immer. Zu x² + px + q = 0 suchst du zwei Zahlen r und s. Ihre Summe muss p sein, und ihr Produkt muss q sein. Dann gilt (x+r) · (x+s) = 0, und die Lösungen sind −r und −s. Dieser Zusammenhang heißt Satz von Vieta. Nun lösen wir x² + 4x − 21 = 0. Hier ist p = 4 und q = −21. Beginne immer mit dem Produkt: Welche ganzen Zahlen ergeben malgenommen −21? Eine kleine Tabelle hilft. Du schreibst alle Paare auf und berechnest jeweils die Summe. Die Summe 4 passt nur bei −3 und 7. Also ist r = −3 und s = 7. Mit r = −3 und s = 7 lautet die Zerlegung (x−3) · (x+7) = 0. Achtung beim Vorzeichen: Die Lösungen sind die Gegenzahlen, also 3 und −7. Probe mit 3: 9 + 12 − 21 = 0. Das stimmt. Probe mit −7: 49 − 28 − 21 = 0. Das stimmt auch. Die Vorzeichen von p und q helfen dir beim Suchen. Ist q positiv, haben r und s das gleiche Vorzeichen, nämlich das von p. Ist q negativ, haben r und s verschiedene Vorzeichen. Beispiel: Bei x² − 9x + 20 = 0 ist q positiv und p negativ. Es passen −4 und −5, die Lösungen sind 4 und 5. Findest du keine passenden ganzen Zahlen, brauchst du die Lösungsformel aus dem nächsten Video. Vieta funktioniert auch rückwärts. Gesucht ist eine Gleichung mit den Lösungen −1 und 4. Du setzt die Lösungen mit umgekehrtem Vorzeichen ein: (x+1) · (x−4) = 0. Ausmultipliziert ergibt das x² − 3x − 4 = 0. Fassen wir zusammen: Suche zwei Zahlen r und s mit r + s = p und r · s = q. Dann ist (x+r) · (x+s) = 0, und die Lösungen sind −r und −s. Das Verfahren ist schnell, wenn die Lösungen ganze Zahlen sind. Jetzt bist du dran: Löse die Aufgaben unter dem Video!</p>
+  </section>
+  <p><a class="btn" href="../loesungsformel/index.html">Weiter: Die Lösungsformel (pq-Formel)</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script>
+Mathe.uebungen('liste',[
+ {t:'Direkt ablesen',x:'<p>Bestimme jeweils die Lösungsmenge.</p>',f:[{l:'(x − 7) · (x + 2) = 0',art:'L',a:[7,-2],k:[1,-5,-14]},{l:'(x + 5)² = 0',art:'L',a:[-5],k:[1,10,25]},{l:'3 · (x − 1) · (x + 6) = 0',art:'L',a:[1,-6],k:[3,15,-18]}],
+  tipp:'Wann wird eine der Klammern null? Der Faktor 3 kann nicht null werden.',weg:'<p>x − 7 = 0 oder x + 2 = 0, also L = ❴−2; 7❵.</p><p>x + 5 = 0, also L = ❴−5❵.</p><p>x − 1 = 0 oder x + 6 = 0, also L = ❴−6; 1❵.</p>'},
+ {t:'Zwei Zahlen gesucht',x:'<p>Löse x² + 9x + 20 = 0. Suche zuerst die Zahlen r und s mit r + s = 9 und r · s = 20.</p>',f:[{l:'Die kleinere Zahl',art:'n',a:4},{l:'Die größere Zahl',art:'n',a:5},{l:'Lösungsmenge',art:'L',a:[-4,-5],k:[1,9,20]}],
+  tipp:'20 = 1 · 20 = 2 · 10 = 4 · 5. Welche Summe passt?',weg:'<p>4 · 5 = 20 und 4 + 5 = 9. Also ist x² + 9x + 20 = (x + 4) · (x + 5).</p><p>L = ❴−5; −4❵. Achte auf die umgekehrten Vorzeichen.</p>'},
+ {t:'Mit negativen Zahlen',x:'<p>Bestimme jeweils die Lösungsmenge.</p>',f:[{l:'x² − 4x − 12 = 0',art:'L',a:[6,-2],k:[1,-4,-12]},{l:'x² + 2x − 15 = 0',art:'L',a:[3,-5],k:[1,2,-15]},{l:'x² − 11x + 30 = 0',art:'L',a:[5,6],k:[1,-11,30]}],
+  tipp:'Ist das Produkt negativ, haben die beiden Zahlen verschiedene Vorzeichen.',weg:'<p>2 · (−6) = −12 und 2 + (−6) = −4: (x + 2) · (x − 6) = 0, L = ❴−2; 6❵.</p><p>(−3) · 5 = −15 und −3 + 5 = 2: (x − 3) · (x + 5) = 0, L = ❴−5; 3❵.</p><p>(−5) · (−6) = 30 und −5 + (−6) = −11: (x − 5) · (x − 6) = 0, L = ❴5; 6❵.</p>'},
+ {t:'Erst durch die Zahl vor x² teilen',x:'<p>Löse 3x² − 9x − 30 = 0. Bringe die Gleichung zuerst in die Form x² + px + q = 0.</p>',f:[{l:'p =',art:'n',a:-3},{l:'q =',art:'n',a:-10},{l:'Lösungsmenge',art:'L',a:[5,-2],k:[3,-9,-30]}],
+  tipp:'Teile jeden Summanden durch 3.',weg:'<p>Durch 3 teilen: x² − 3x − 10 = 0, also p = −3 und q = −10.</p><p>2 · (−5) = −10 und 2 + (−5) = −3: (x + 2) · (x − 5) = 0, L = ❴−2; 5❵.</p>'},
+ {t:'Eine Gleichung bauen',x:'<p>Eine Gleichung x² + px + q = 0 hat die Lösungen −3 und 7.</p>',f:[{l:'p =',art:'n',a:-4},{l:'q =',art:'n',a:-21}],
+  tipp:'Schreibe die beiden Linearfaktoren auf und multipliziere aus.',weg:'<p>(x + 3) · (x − 7) = x² − 7x + 3x − 21 = x² − 4x − 21. Also p = −4 und q = −21.</p>'},
+ {t:'Knobelaufgabe: Eine Lösung ist bekannt',x:'<p>Die Gleichung x² − 10x + q = 0 hat die Lösung 4.</p><p>Die Gleichung x² + px + 18 = 0 hat die Lösung −3.</p>',f:[{l:'Zweite Lösung der ersten Gleichung',art:'n',a:6},{l:'q =',art:'n',a:24},{l:'Zweite Lösung der zweiten Gleichung',art:'n',a:-6},{l:'p =',art:'n',a:9}],
+  tipp:'Zur Lösung 4 gehört der Linearfaktor (x − 4), also die Zahl −4. Welche Zahl fehlt zur Summe −10?',weg:'<p>Erste Gleichung: −4 + s = −10, also s = −6. Die zweite Lösung ist 6, und q = (−4) · (−6) = 24.</p><p>Zweite Gleichung: Zur Lösung −3 gehört die Zahl 3. 3 · s = 18, also s = 6. Die zweite Lösung ist −6, und p = 3 + 6 = 9.</p>'},
+ ()=>{let r=0,s=0;while(!r||!s||r===-s){r=Mathe.zuf(-9,9);s=Mathe.zuf(-9,9)}const de=Mathe.de,kl=n=>'(x '+(n<0?'−':'+')+' '+Math.abs(n)+')',in_=n=>n<0?'('+de(n)+')':de(n);
+  return{t:'Zwei Zahlen finden',x:'<p>Löse '+Mathe.term(1,r+s,r*s)+' = 0.</p>',f:[{l:'Lösungsmenge',art:'L',a:r===s?[-r]:[-r,-s],k:[1,r+s,r*s]}],tipp:'Suche zwei Zahlen mit dem Produkt '+de(r*s)+' und der Summe '+de(r+s)+'.',
+  weg:'<p>'+in_(r)+' · '+in_(s)+' = '+de(r*s)+' und '+de(r)+' + '+in_(s)+' = '+de(r+s)+'.</p><p>Also '+kl(r)+' · '+kl(s)+' = 0 und L = ❴'+(r===s?de(-r):de(-r)+'; '+de(-s))+'❵.</p>'}}
+]);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Übungstest Daten und Wahrscheinlichkeit · Interaktive Übungen</title>
+<meta name="claude:search" content="Übungstest Mathematik Klasse 10 zu Statistiken, Vierfeldertafel, bedingten Wahrscheinlichkeiten und stochastischer Unabhängigkeit mit automatischer Auswertung, Rechenwegen und drei Fassungen mit verschiedenen Zahlen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Übungstest</p>
+  <h1><mark>Übungstest</mark>: Daten und Wahrscheinlichkeit</h1>
+  <section class="box auftrag" id="aufgaben">
+    <h2>So geht es</h2>
+    <ol class="aufgaben">
+      <li>Rechne alle zehn Aufgaben in deinem Heft. Ein Taschenrechner ist erlaubt. Plane etwa 45 Minuten ein.</li>
+      <li>Trage die Ergebnisse ein. Wahrscheinlichkeiten und Anteile gehen als Bruch (3/8), Dezimalzahl (0,375) oder in Prozent (37,5 %). Runde Prozentwerte auf eine Nachkommastelle.</li>
+      <li>Tippe am Ende auf „Test abgeben“. Dann siehst du deine Punkte, alle Rechenwege und was du noch üben solltest.</li>
+    </ol>
+  </section>
+  <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
+  <div id="test"></div>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script>
+(()=>{
+const S=['Statistiken beurteilen','../statistiken/index.html'],V=['Vierfeldertafel','../vierfeldertafel/index.html'],B=['Bedingte Wahrscheinlichkeiten','../bedingte-wahrscheinlichkeiten/index.html'],U=['Stochastische Unabhängigkeit','../stochastische-unabhaengigkeit/index.html'];
+const{de,pz,tafelText,saeulen,baum}=Mathe,uw=['unabhängig','abhängig'];
+Mathe.test('test',3,v=>{
+  const n=[[500,510,520,530,490],[800,820,840,860,780],[250,255,260,265,245]][v],st=[10,20,5][v],
+    k=[2,4,3][v],
+    s=[[1200,.65,20],[800,.7,12],[1500,.62,15]][v],
+    t=[[180,100,72,48],[250,140,110,66],[160,90,60,27]][v],
+    b=[[.3,.2,.1],[.12,.28,.24],[.18,.42,.1]][v],
+    w=[[.6,.3,.75],[.8,.25,.6],[.4,.15,.45]][v],
+    un=[[.5,.36,.18],[.4,.55,.25],[.7,.3,.21]][v],
+    l=[[12,3],[15,6],[10,4]][v],
+    x=[[.8],[.7],[.95]][v][0],
+    q=[[1000,.05,.9,.1],[2000,.02,.95,.05],[1000,.04,.75,.05]][v];
+  const kr=Math.round(q[0]*q[1]),kp=Math.round(kr*q[2]),ge=q[0]-kr,gp=Math.round(ge*q[3]);
+  const[N,M,I,MI]=t,mi=M-MI,nI=I-MI,nn=N-M-nI,Z=b[0]+b[1],rest=1-Z-b[2],z=(a)=>de(a,4),zw=w[0]*w[1],zg=zw+(1-w[0])*w[2],ok=Math.abs(un[0]*un[1]-un[2])<1e-9;
+  return[
+  {thema:S,t:'Mitgliederzahlen',x:'<p>Ein Fitnessstudio wirbt mit diesem Diagramm.</p>'+saeulen({von:n[4],bis:n[3]+st,schritt:st,werte:n.slice(0,4),namen:['2022','2023','2024','2025'],alt:'Säulendiagramm mit den Werten '+n.slice(0,4).join(', ')+'. Die Achse beginnt bei '+n[4]+'.'}),
+   f:[{l:'Wie viele Male so hoch wie die erste Säule ist die letzte Säule gezeichnet?',art:'n',a:(n[3]-n[4])/(n[0]-n[4])},{l:'Um wie viel Prozent ist die Mitgliederzahl von 2022 bis 2025 wirklich gestiegen?',art:'p',a:(n[3]-n[0])/n[0]}],
+   weg:'<p>Die Achse beginnt bei '+n[4]+'. Gezeichnete Höhen: '+(n[0]-n[4])+' und '+(n[3]-n[4])+', also '+(n[3]-n[4])/(n[0]-n[4])+'-mal so hoch.</p><p>Wirklich: {'+(n[3]-n[0])+'/'+n[0]+'} '+pz((n[3]-n[0])/n[0])+'.</p>'},
+  {thema:S,t:'Würfel im Diagramm',x:'Ein Gewinn ist auf das '+k+'-Fache gestiegen. In der Grafik wird ein Würfel gezeichnet und daneben ein Würfel mit '+k+'-facher Kantenlänge.',
+   f:[{l:'Wie viele Male so groß ist das Volumen des zweiten Würfels?',art:'n',a:k**3},{l:'Der Eindruck ist deshalb',art:'w',o:['übertrieben','passend','untertrieben'],a:0}],weg:'<p>Volumen: '+k+' · '+k+' · '+k+' = '+k**3+'. Der Gewinn ist nur '+k+'-mal so groß, die Grafik übertreibt also.</p>'},
+  {thema:S,t:'Zwei Umfragen',x:'Umfrage A: '+s[0]+' Personen, '+s[1]*100+' % sind für eine neue Sporthalle. Umfrage B: '+s[2]+' Personen, alle sind dafür.',
+   f:[{l:'Welche Umfrage ist aussagekräftiger?',art:'w',o:['Umfrage A','Umfrage B'],a:0},{l:'Wie viele Personen waren in Umfrage A dafür?',art:'n',a:Math.round(s[0]*s[1])}],weg:'<p>Umfrage A hat den viel größeren Stichprobenumfang. '+z(s[1])+' · '+s[0]+' = '+Math.round(s[0]*s[1])+'.</p>'},
+  {thema:V,t:'Tafel ausfüllen',x:'Von '+N+' Jugendlichen haben '+M+' ein Haustier (H). '+I+' haben Geschwister (G). Auf '+MI+' trifft beides zu.',
+   f:[{art:'n',tafel:[['','G','~G','Summe'],['H',MI,{a:mi},M],['~H',{a:nI},{a:nn},{a:N-M}],['Summe',I,{a:N-I},N]]}],weg:'<p>'+M+' − '+MI+' = '+mi+', '+I+' − '+MI+' = '+nI+', '+N+' − '+M+' = '+(N-M)+', '+N+' − '+I+' = '+(N-I)+', '+(N-M)+' − '+nI+' = '+nn+'.</p>'},
+  {thema:V,t:'Anteile berechnen',x:'Benutze die Zahlen aus Aufgabe 4.',f:[{l:'Welcher Anteil von allen hat ein Haustier und Geschwister?',art:'p',a:MI/N},{l:'Welcher Anteil der Jugendlichen mit Haustier hat Geschwister?',art:'p',a:MI/M}],
+   weg:'<p>Von allen: {'+MI+'/'+N+'} '+pz(MI/N)+'. Von denen mit Haustier: {'+MI+'/'+M+'} '+pz(MI/M)+'.</p>'},
+  {thema:B,t:'Bedingte Wahrscheinlichkeiten ablesen',x:tafelText([['','B','~B','Summe'],['A',z(b[0]),z(b[1]),z(Z)],['~A',z(b[2]),z(rest),z(1-Z)],['Summe',z(b[0]+b[2]),z(b[1]+rest),'1']]),
+   f:[{l:'P_A(B) =',art:'p',a:b[0]/Z},{l:'P_B(A) =',art:'p',a:b[0]/(b[0]+b[2])}],weg:'<p>P_A(B) = {'+z(b[0])+'/'+z(Z)+'} '+pz(b[0]/Z)+'. P_B(A) = {'+z(b[0])+'/'+z(b[0]+b[2])+'} '+pz(b[0]/(b[0]+b[2]))+'.</p>'},
+  {thema:B,t:'Baumdiagramm',x:'<p>E und F sind zwei Ereignisse. Ergänze in Gedanken die fehlenden Äste.</p>'+baum({n:['E','~E','F','~F'],p:[z(w[0]),'?',z(w[1]),'?',z(w[2]),'?']}),
+   f:[{l:'P(E∩F) =',art:'p',a:zw},{l:'P(F) =',art:'p',a:zg},{l:'P_F(E) =',art:'p',a:zw/zg}],weg:'<p>P(E∩F) = '+z(w[0])+' · '+z(w[1])+' = '+z(zw)+'. P(F) = '+z(zw)+' + '+z(1-w[0])+' · '+z(w[2])+' = '+z(zg)+'. P_F(E) = {'+z(zw)+'/'+z(zg)+'} '+pz(zw/zg)+'.</p>'},
+  {thema:B,t:'Ein Warnsystem',x:'Eine Fabrik prüft '+q[0]+' Bauteile. '+q[1]*100+' % sind defekt (D). Das Prüfgerät schlägt bei '+q[2]*100+' % der defekten Teile Alarm (A), aber auch bei '+q[3]*100+' % der einwandfreien Teile.',
+   f:[{l:'Bei wie vielen Teilen schlägt das Gerät insgesamt Alarm?',art:'n',a:kp+gp},{l:'Das Gerät schlägt Alarm. Mit welcher Wahrscheinlichkeit ist das Teil wirklich defekt?',art:'p',a:kp/(kp+gp)}],weg:'<p>Defekt: '+kr+', davon mit Alarm '+kp+'. Einwandfrei: '+ge+', davon mit Alarm '+gp+'. Zusammen: '+(kp+gp)+'.</p><p>P_A(D) = {'+kp+'/'+(kp+gp)+'} '+pz(kp/(kp+gp))+'.</p>'},
+  {thema:U,t:'Unabhängigkeit prüfen',x:'Es gilt P(E) = '+z(un[0])+', P(F) = '+z(un[1])+' und P(E∩F) = '+z(un[2])+'.',
+   f:[{l:'P(E) · P(F) =',art:'p',a:un[0]*un[1]},{l:'E und F sind stochastisch',art:'w',o:uw,a:ok?0:1},{l:'P_E(F) =',art:'p',a:un[2]/un[0]}],weg:'<p>'+z(un[0])+' · '+z(un[1])+' = '+z(un[0]*un[1])+'. Das ist '+(ok?'gleich':'nicht gleich')+' P(E∩F), also sind E und F '+uw[ok?0:1]+'. P_E(F) = {'+z(un[2])+'/'+z(un[0])+'} '+pz(un[2]/un[0])+'.</p>'},
+  {thema:U,t:'Zweimal ziehen, zweimal werfen',x:'<p>In einem Beutel liegen '+l[0]+' Kugeln, '+l[1]+' davon sind grün. Es wird zweimal ohne Zurücklegen gezogen.</p><p>Außerdem trifft ein Spieler beim Darts mit '+z(x*100)+' % die Scheibe. Seine beiden Würfe sind unabhängig.</p>',
+   f:[{l:'Die erste Kugel ist grün. Mit welcher Wahrscheinlichkeit ist auch die zweite grün?',art:'p',a:(l[1]-1)/(l[0]-1)},{l:'Die Ereignisse „erste Kugel grün“ und „zweite Kugel grün“ sind stochastisch',art:'w',o:uw,a:1},{l:'Mit welcher Wahrscheinlichkeit trifft der Spieler zweimal?',art:'p',a:x*x},{l:'Mit welcher Wahrscheinlichkeit trifft er mindestens einmal?',art:'p',a:1-(1-x)**2}],
+   weg:'<p>Es sind noch '+(l[0]-1)+' Kugeln, davon '+(l[1]-1)+' grüne: {'+(l[1]-1)+'/'+(l[0]-1)+'} '+pz((l[1]-1)/(l[0]-1))+'. Der erste Zug verändert den zweiten, also abhängig.</p><p>Zweimal treffen: '+z(x)+' · '+z(x)+' = '+z(x*x)+'. Mindestens einmal: 1 − '+z(1-x)+' · '+z(1-x)+' = '+z(1-(1-x)**2)+'.</p>'}
+ ]});
+})();
+</script>
+</body>
+</html>

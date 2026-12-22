@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stochastische Unabhängigkeit · Interaktive Übungen</title>
+<meta name="claude:search" content="Mathematik Klasse 10, Daten und Wahrscheinlichkeit: Stochastische Unabhängigkeit. Lernvideo, Erklärtext, Übungsaufgaben mit direkter Kontrolle, Rechenwege und Glossar. Beeinflussen sich zwei Ereignisse? Prüfen mit Baum und Tafel.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Stochastische Unabhängigkeit</p>
+  <h1>Stochastische <mark>Unabhängigkeit</mark></h1>
+  <p>Beeinflusst ein Ereignis die Wahrscheinlichkeit eines anderen? Das kannst du mit einer einfachen Rechnung prüfen.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Deine Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
+    </ol>
+  </section>
+
+  <h2>Lernvideo</h2>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="stochastische-unabhaengigkeit.mp4"></video>
+
+  <h2 id="uebungen">Übungsaufgaben</h2>
+  <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
+  <div id="liste"></div>
+
+  <h2 id="nachlesen">Zum Nachlesen</h2>
+  <p>In einem Topf liegen 10 Lose, 4 davon gewinnen. Du ziehst zweimal. Legst du das erste Los zurück, ist beim zweiten Zug alles wie vorher: Die Wahrscheinlichkeit für einen Gewinn beträgt wieder <span class="br"><span>4</span><span>10</span></span>. Der erste Zug hat keinen Einfluss. Behältst du das erste Los (<strong>Ziehen ohne Zurücklegen</strong>), ändert sich die Zusammensetzung im Topf, und damit ändert sich auch die Wahrscheinlichkeit.</p>
+  <p>Zwei <strong>Ereignisse</strong> E und F heißen <strong>stochastisch unabhängig</strong>, wenn die <strong>bedingte Wahrscheinlichkeit</strong> P<sub>E</sub>(F) genauso groß ist wie P(F). Das Vorwissen über E bringt dann nichts Neues über F. Daraus folgt eine zweite Formel, mit der man besonders schnell prüfen kann:</p>
+  <p class="formel">P(E∩F) = P(E) · P(F)</p>
+  <figure><img src="bild-1.jpg" alt="Merkkasten mit den beiden Formeln für stochastische Unabhängigkeit" width="1280" height="622" loading="lazy"><figcaption>Zwei gleichwertige Bedingungen für Unabhängigkeit.</figcaption></figure>
+  <p>In der <strong>Vierfeldertafel</strong> multiplizierst du dafür die beiden Randwerte und vergleichst das Ergebnis mit dem inneren Feld. Stimmen die Werte überein, sind die Ereignisse unabhängig. Sonst sind sie <strong>stochastisch abhängig</strong>. Abhängig bedeutet nur, dass es einen <strong>statistischen Zusammenhang</strong> gibt. Es bedeutet nicht, dass das eine die Ursache des anderen ist.</p>
+  <figure><img src="bild-2.jpg" alt="Zwei Vierfeldertafeln, links unabhängige und rechts abhängige Merkmale" width="1280" height="622" loading="lazy"><figcaption>Randwerte multiplizieren und mit dem inneren Feld vergleichen.</figcaption></figure>
+  <p>Manchmal wird die Unabhängigkeit auch als <strong>Modellannahme</strong> benutzt, zum Beispiel bei mehreren Würfen auf einen Basketballkorb. Dann darf man die Wahrscheinlichkeiten einfach multiplizieren. Ob die Annahme zur Wirklichkeit passt, muss man aber überlegen: Nach vielen Fehlwürfen wird vielleicht jemand nervös.</p>
+
+  <h2>Glossar</h2>
+  <dl class="glossar">
+    <dt>bedingte Wahrscheinlichkeit P<sub>E</sub>(F)</dt><dd>Wahrscheinlichkeit für F, wenn E schon eingetreten ist.</dd>
+    <dt>Ereignis</dt><dd>Ergebnis oder Gruppe von Ergebnissen eines Zufallsversuchs.</dd>
+    <dt>Modellannahme</dt><dd>Vereinfachung, mit der man eine Situation berechenbar macht.</dd>
+    <dt>statistischer Zusammenhang</dt><dd>Zwei Merkmale treten auffällig oft oder selten gemeinsam auf. Eine Ursache ist damit nicht bewiesen.</dd>
+    <dt>stochastisch abhängig</dt><dd>Es gilt P(E∩F) ≠ P(E) · P(F).</dd>
+    <dt>stochastisch unabhängig</dt><dd>Es gilt P(E∩F) = P(E) · P(F). Das eine Ereignis ändert die Wahrscheinlichkeit des anderen nicht.</dd>
+    <dt>Ziehen ohne Zurücklegen</dt><dd>Das gezogene Los oder die gezogene Kugel kommt nicht zurück. Die Wahrscheinlichkeiten ändern sich.</dd>
+  </dl>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Für Lehrkräfte</h2>
+    <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Das Video ist noch ohne Ton. Der Sprechertext zum Prüfen:</p>
+    <p>Hallo! In diesem Video geht es um stochastische Unabhängigkeit. Du lernst zu prüfen, ob sich zwei Ereignisse gegenseitig beeinflussen. In einem Topf liegen 10 Lose. 4 davon gewinnen. Du ziehst ein Los, legst es zurück und ziehst noch einmal. E bedeutet: Das erste Los gewinnt. F bedeutet: Das zweite Los gewinnt. Nach dem Zurücklegen sind es wieder 4 Gewinne unter 10 Losen: P<sub>E</sub>(F) = <span class="br"><span>4</span><span>10</span></span>. Das ist genauso groß wie P(F). Das erste Los hat also keinen Einfluss. Jetzt behältst du das erste Los. War es ein Gewinn, sind nur noch 3 Gewinne unter 9 Losen: P<sub>E</sub>(F) = <span class="br"><span>3</span><span>9</span></span>. Insgesamt gilt trotzdem P(F) = <span class="br"><span>4</span><span>10</span></span>. Das zeigt die Rechnung mit beiden Pfaden. P<sub>E</sub>(F) und P(F) sind verschieden. Das erste Los beeinflusst also das zweite. Daraus entsteht die Definition. Zwei Ereignisse E und F heißen stochastisch unabhängig, wenn P<sub>E</sub>(F) = P(F) gilt. Das ist genau dann der Fall, wenn P(E∩F) = P(E) · P(F) gilt. Diese zweite Formel ist zum Prüfen besonders praktisch. Gilt sie nicht, heißen die Ereignisse stochastisch abhängig. Erstes Beispiel: B heißt „trägt eine Brille“ und L heißt „ist Linkshänder oder Linkshänderin“. Multipliziere die beiden Randwerte: 0,3 · 0,1 = 0,03. Im Feld steht auch 0,03. Also sind B und L unabhängig. Zweites Beispiel: die Pralinen mit V für Vollmilch und N für Nuss. Hier ist 0,6 · 0,45 = 0,27. Im Feld steht aber 0,15. Also sind V und N abhängig. Fassen wir zusammen: Unabhängig heißt, das eine Ereignis ändert die Wahrscheinlichkeit des anderen nicht. Zum Prüfen vergleichst du P(E∩F) mit P(E) · P(F). Sind beide Werte gleich, sind die Ereignisse unabhängig. Jetzt bist du dran: Löse die Aufgaben und danach den Übungstest!</p>
+  </section>
+  <p><a class="btn" href="../uebungstest/index.html">Weiter: Übungstest</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script>
+Mathe.uebungen('liste',[
+ {t:'Mit und ohne Zurücklegen',x:'In einem Beutel sind 8 Kugeln, 2 davon sind blau. Du ziehst zweimal. E: Die erste Kugel ist blau. F: Die zweite Kugel ist blau.',
+  f:[{l:'Mit Zurücklegen: P_E(F) =',art:'p',a:.25},{l:'Ohne Zurücklegen: P_E(F) =',art:'p',a:1/7},{l:'In welchem Fall sind E und F stochastisch unabhängig?',art:'w',o:['nur mit Zurücklegen','nur ohne Zurücklegen','in beiden Fällen'],a:0}],
+  tipp:'Überlege, wie viele Kugeln und wie viele blaue Kugeln beim zweiten Zug noch im Beutel sind.',weg:'<p>Mit Zurücklegen: {2/8} = 25 %, genauso groß wie P(F). Ohne Zurücklegen: Es sind noch 7 Kugeln, davon 1 blaue, also {1/7} ≈ 14,3 %.</p><p>Nur mit Zurücklegen hat der erste Zug keinen Einfluss.</p>'},
+ {t:'Mit der Formel rechnen',x:'Die Ereignisse E und F sind stochastisch unabhängig.',
+  f:[{l:'P(E) = 0,4 und P(F) = 0,35. Dann ist P(E∩F) =',art:'p',a:.14},{l:'P(E) = 0,5 und P(E∩F) = 0,3. Dann ist P(F) =',art:'p',a:.6},{l:'P(F) = 0,25. Dann ist P_E(F) =',art:'p',a:.25}],
+  tipp:'Bei Unabhängigkeit gilt P(E∩F) = P(E) · P(F). Stelle die Formel um, wenn P(F) gesucht ist.',weg:'<p>0,4 · 0,35 = 0,14. Umgestellt: P(F) = {0,3/0,5} = 0,6. Bei Unabhängigkeit ist P_E(F) = P(F) = 0,25.</p>'},
+ {t:'Zwei Tafeln prüfen',x:'<p>Tafel 1:</p>'+Mathe.tafelText([['','B','~B','Summe'],['A','0,24','0,36','0,6'],['~A','0,16','0,24','0,4'],['Summe','0,4','0,6','1']])+'<p>Tafel 2:</p>'+Mathe.tafelText([['','D','~D','Summe'],['C','0,2','0,3','0,5'],['~C','0,1','0,4','0,5'],['Summe','0,3','0,7','1']]),
+  f:[{l:'Tafel 1: P(A) · P(B) =',art:'p',a:.24},{l:'Tafel 1: A und B sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:0},{l:'Tafel 2: P(C) · P(D) =',art:'p',a:.15},{l:'Tafel 2: C und D sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:1}],
+  tipp:'Multipliziere die beiden Randwerte und vergleiche mit dem inneren Feld.',weg:'<p>Tafel 1: 0,6 · 0,4 = 0,24. Das ist genau P(A∩B), also unabhängig.</p><p>Tafel 2: 0,5 · 0,3 = 0,15. Im Feld steht aber 0,2, also abhängig.</p>'},
+ {t:'Einmal würfeln',x:'Du wirfst einen normalen Würfel einmal. E: gerade Zahl. F: Zahl größer als 4. G: Zahl größer als 3.',
+  f:[{l:'P(E) · P(F) =',art:'p',a:1/6},{l:'P(E∩F) =',art:'p',a:1/6},{l:'E und F sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:0},{l:'P(E∩G) =',art:'p',a:1/3},{l:'E und G sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:1}],
+  tipp:'Schreibe die passenden Augenzahlen auf: E = {2; 4; 6}, F = {5; 6}, G = {4; 5; 6}.',weg:'<p>P(E) = {3/6}, P(F) = {2/6}. Das Produkt ist {1/6}. Gerade und größer als 4 ist nur die 6, also P(E∩F) = {1/6}. Damit sind E und F unabhängig.</p><p>Gerade und größer als 3 sind 4 und 6, also P(E∩G) = {2/6} = {1/3}. Es ist aber P(E) · P(G) = {1/2} · {1/2} = {1/4}. Damit sind E und G abhängig.</p>'},
+ {t:'Eine Tafel für unabhängige Ereignisse',x:'E und F sind stochastisch unabhängig mit P(E) = 0,3 und P(F) = 0,8. Fülle die Tafel aus.',
+  f:[{art:'p',tafel:[['','F','~F','Summe'],['E',{a:.24},{a:.06},'0,3'],['~E',{a:.56},{a:.14},{a:.7}],['Summe','0,8',{a:.2},'1']]}],
+  tipp:'Beginne mit dem Feld E∩F. Dort steht das Produkt der Randwerte.',weg:'<p>E∩F: 0,3 · 0,8 = 0,24. Der Rest folgt aus den Summen: 0,3 − 0,24 = 0,06, 0,8 − 0,24 = 0,56, 1 − 0,3 = 0,7, 1 − 0,8 = 0,2, 0,7 − 0,56 = 0,14.</p>'},
+ {t:'Freiwürfe',x:'Eine Basketballspielerin trifft bei Freiwürfen mit einer Wahrscheinlichkeit von 90 %. Sie wirft zweimal. Wir nehmen an, dass die Würfe stochastisch unabhängig sind.',
+  f:[{l:'P(beide Würfe treffen) =',art:'p',a:.81},{l:'P(beide Würfe gehen daneben) =',art:'p',a:.01},{l:'P(mindestens ein Treffer) =',art:'p',a:.99},{l:'Wann passt die Annahme nicht gut?',art:'w',o:['Wenn beide Würfe vom gleichen Punkt aus erfolgen.','Wenn die Spielerin nach einem Fehlwurf nervös wird.','Wenn die Trefferquote über 50 % liegt.'],a:1}],
+  tipp:'Bei Unabhängigkeit darfst du multiplizieren. „Mindestens ein Treffer“ ist das Gegenereignis zu „beide daneben“.',weg:'<p>Beide treffen: 0,9 · 0,9 = 0,81. Beide daneben: 0,1 · 0,1 = 0,01. Mindestens ein Treffer: 1 − 0,01 = 0,99.</p><p>Wird die Spielerin nach einem Fehlwurf nervös, beeinflusst der erste Wurf den zweiten.</p>'},
+ ()=>{const z=Mathe.zuf,p=z(2,8),q=z(2,8),un=Math.random()<.5,s=un?0:(z(0,1)?1:-1)*z(2,Math.min(8,2*Math.min(p*q,p*(10-q),(10-p)*q,(10-p)*(10-q))-1)),a=2*p*q+s,A=20*p,B=20*q,d=Mathe.de;return{t:'Unabhängig oder nicht?',x:'<p>200 Personen wurden befragt.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,A-a,A],['~A',B-a,200-A-B+a,200-A],['Summe',B,200-B,200]]),f:[{l:'P(A) · P(B) =',art:'p',a:p*q/100},{l:'P(A∩B) =',art:'p',a:a/200},{l:'A und B sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:un?0:1}],tipp:'Teile die Anzahlen zuerst durch 200.',weg:'P(A) · P(B) = '+d(p/10)+' · '+d(q/10)+' = '+d(p*q/100)+'. P(A∩B) = {'+a+'/200} = '+d(a/200)+'. '+(un?'Die Werte sind gleich, also sind A und B unabhängig.':'Die Werte sind verschieden, also sind A und B abhängig.')}}
+]);
+</script>
+</body>
+</html>

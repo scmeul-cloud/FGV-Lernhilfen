@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bedingte Wahrscheinlichkeiten · Interaktive Übungen</title>
+<meta name="claude:search" content="Mathematik Klasse 10, Daten und Wahrscheinlichkeit: Bedingte Wahrscheinlichkeiten. Lernvideo, Erklärtext, Übungsaufgaben mit direkter Kontrolle, Rechenwege und Glossar. Wahrscheinlichkeiten mit Vorwissen, Formel, Tafel und Baumdiagramm.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Bedingte Wahrscheinlichkeiten</p>
+  <h1>Bedingte <mark>Wahrscheinlichkeiten</mark></h1>
+  <p>Wie ändert sich eine Wahrscheinlichkeit, wenn du schon etwas weißt? Das beschreibt die bedingte Wahrscheinlichkeit.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Deine Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
+    </ol>
+  </section>
+
+  <h2>Lernvideo</h2>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="bedingte-wahrscheinlichkeiten.mp4"></video>
+
+  <h2 id="uebungen">Übungsaufgaben</h2>
+  <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
+  <div id="liste"></div>
+
+  <h2 id="nachlesen">Zum Nachlesen</h2>
+  <p>In einer Schachtel liegen 20 Pralinen, 9 davon haben eine Nuss. Wer blind zugreift, erwischt mit der <strong>Wahrscheinlichkeit</strong> <span class="br"><span>9</span><span>20</span></span> = 45 % eine Nuss. Weiß man aber schon, dass die Praline aus Vollmilch ist, zählen nur noch die 12 Vollmilchpralinen. Darunter sind nur 3 mit Nuss, und die Wahrscheinlichkeit sinkt auf 25 %. Das Vorwissen verändert also die Wahrscheinlichkeit.</p>
+  <figure><img src="bild-1.jpg" alt="Schachtel mit 20 Pralinen, hervorgehoben sind die drei Vollmilchpralinen mit Nuss" width="1280" height="622" loading="lazy"><figcaption>Mit dem Vorwissen „Vollmilch“ zählen nur noch 12 Pralinen.</figcaption></figure>
+  <p>Die Wahrscheinlichkeit für N unter der <strong>Bedingung</strong> V heißt <strong>bedingte Wahrscheinlichkeit</strong>. Man schreibt P<sub>V</sub>(N), in manchen Büchern auch P(N | V). Die Bedingung steht unten am P. Berechnet wird sie so:</p>
+  <p class="formel">P<sub>V</sub>(N) = <span class="br"><span>P(V∩N)</span><span>P(V)</span></span></p>
+  <p>In der <strong>Vierfeldertafel</strong> teilst du das passende innere Feld durch die <strong>Randsumme</strong> der Bedingung. Im <strong>Baumdiagramm</strong> stehen bedingte Wahrscheinlichkeiten immer auf der zweiten Stufe. Multiplizierst du entlang eines Pfades (<strong>Pfadregel</strong>), erhältst du die Wahrscheinlichkeit der Schnittmenge, also P(V) · P<sub>V</sub>(N) = P(V∩N).</p>
+  <figure><img src="bild-2.jpg" alt="Baumdiagramm mit bedingten Wahrscheinlichkeiten auf der zweiten Stufe" width="1280" height="622" loading="lazy"><figcaption>Bedingte Wahrscheinlichkeiten stehen auf der zweiten Stufe.</figcaption></figure>
+  <p>Achte genau auf die Reihenfolge: P<sub>V</sub>(N) und P<sub>N</sub>(V) haben denselben Zähler, aber verschiedene Nenner. Bei medizinischen Tests ist das besonders wichtig. Die Frage „Wie sicher erkennt der Test Kranke?“ hat eine andere Antwort als „Wie wahrscheinlich ist man bei einem positiven Test wirklich krank?“.</p>
+
+  <h2>Glossar</h2>
+  <dl class="glossar">
+    <dt>Baumdiagramm</dt><dd>Darstellung eines mehrstufigen Zufallsversuchs mit Ästen und Pfaden.</dd>
+    <dt>Bedingung</dt><dd>Das Ereignis, von dem man schon weiß, dass es eingetreten ist.</dd>
+    <dt>bedingte Wahrscheinlichkeit P<sub>V</sub>(N)</dt><dd>Wahrscheinlichkeit für N, wenn V schon eingetreten ist.</dd>
+    <dt>Pfadregel</dt><dd>Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.</dd>
+    <dt>Randsumme</dt><dd>Summe einer Zeile oder Spalte in der Vierfeldertafel.</dd>
+    <dt>Schnittmenge V∩N</dt><dd>Beide Ereignisse treten gleichzeitig ein.</dd>
+    <dt>Wahrscheinlichkeit</dt><dd>Zahl zwischen 0 und 1, die angibt, wie sehr man mit einem Ereignis rechnen kann.</dd>
+  </dl>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Für Lehrkräfte</h2>
+    <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Das Video ist noch ohne Ton. Der Sprechertext zum Prüfen:</p>
+    <p>Hallo! In diesem Video geht es um bedingte Wahrscheinlichkeiten. Du lernst, wie Vorwissen eine Wahrscheinlichkeit verändert. In einer Schachtel liegen 20 Pralinen. 12 sind aus Vollmilch, die anderen aus Zartbitter. 9 Pralinen haben eine Nuss. Du nimmst blind eine Praline. Die Wahrscheinlichkeit für eine Nuss ist <span class="br"><span>9</span><span>20</span></span> = 45 %. Jetzt verrät dir jemand: Es ist eine Vollmilchpraline. Dann kommen nur noch 12 Pralinen infrage, und nur 3 davon haben eine Nuss. Die Wahrscheinlichkeit sinkt auf <span class="br"><span>3</span><span>12</span></span> = 25 %. Das nennt man bedingte Wahrscheinlichkeit: die Wahrscheinlichkeit für N unter der Bedingung V. Man schreibt P<sub>V</sub>(N). Die Bedingung steht unten. Dafür gibt es eine Formel: P<sub>V</sub>(N) = <span class="br"><span>P(V∩N)</span><span>P(V)</span></span>. Oben steht die Wahrscheinlichkeit, dass beides zutrifft. Unten steht die Wahrscheinlichkeit der Bedingung. In unserem Beispiel: <span class="br"><span>0,15</span><span>0,6</span></span> = 0,25. Das sind wieder 25 %. Teilt man alle Anzahlen durch 20, stehen in der Tafel Wahrscheinlichkeiten. Für P<sub>V</sub>(N) teilst du das Feld V∩N durch die Summe der Zeile V. Das ergibt <span class="br"><span>0,15</span><span>0,6</span></span> = 25 %. Ist N die Bedingung, teilst du durch die Summe der Spalte N. P<sub>N</sub>(V) = <span class="br"><span>0,15</span><span>0,45</span></span> ≈ 33,3 %. Vorsicht: P<sub>V</sub>(N) und P<sub>N</sub>(V) sind nicht dasselbe! Auch im Baumdiagramm findest du bedingte Wahrscheinlichkeiten. Auf der ersten Stufe stehen P(V) und P(<span class="q">V</span>). Auf der zweiten Stufe stehen die bedingten Wahrscheinlichkeiten, zum Beispiel P<sub>V</sub>(N) = 0,25. Entlang eines Pfades wird multipliziert: 0,6 · 0,25 = 0,15. Das ist genau das Feld V∩N aus der Vierfeldertafel. Fassen wir zusammen: P<sub>V</sub>(N) ist die Wahrscheinlichkeit für N, wenn V schon eingetreten ist. In der Vierfeldertafel teilst du das Feld durch den Rand der Bedingung. Im Baumdiagramm steht sie auf der zweiten Stufe. Jetzt bist du dran: Löse die Aufgaben unter dem Video!</p>
+  </section>
+  <p><a class="btn" href="../stochastische-unabhaengigkeit/index.html">Weiter: Stochastische Unabhängigkeit</a></p>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script>
+Mathe.uebungen('liste',[
+ {t:'Karten ziehen',x:'In einem Stapel liegen 40 Karten. 16 davon sind rot (R). 10 Karten haben einen Stern (S). 6 Karten sind rot und haben einen Stern. Du ziehst blind eine Karte.',
+  f:[{l:'P(S) =',art:'p',a:.25},{l:'Du siehst: Die Karte ist rot. P_R(S) =',art:'p',a:.375},{l:'Du siehst: Die Karte hat einen Stern. P_S(R) =',art:'p',a:.6}],
+  tipp:'Die Bedingung bestimmt, wie viele Karten noch infrage kommen.',weg:'<p>P(S) = {10/40} = 25 %. Von den 16 roten Karten haben 6 einen Stern: P_R(S) = {6/16} = 37,5 %. Von den 10 Sternkarten sind 6 rot: P_S(R) = {6/10} = 60 %.</p>'},
+ {t:'Schreibweise',x:'K bedeutet „ist krank“, T bedeutet „der Test ist positiv“. Ordne den Aussagen die richtige Schreibweise zu.',
+  f:[{l:'Ein Kranker hat mit 95 % einen positiven Test.',art:'w',o:['P(K∩T) = 0,95','P_K(T) = 0,95','P_T(K) = 0,95'],a:1},{l:'Wer einen positiven Test hat, ist mit 16 % wirklich krank.',art:'w',o:['P(K∩T) = 0,16','P_K(T) = 0,16','P_T(K) = 0,16'],a:2},{l:'2 % der Menschen sind krank und haben einen positiven Test.',art:'w',o:['P(K∩T) = 0,02','P_K(T) = 0,02','P_T(K) = 0,02'],a:0}],
+  tipp:'Frage dich: Was weiß man schon? Das ist die Bedingung und steht unten am P.',weg:'<p>„Ein Kranker“: K ist bekannt, also P_K(T). „Wer einen positiven Test hat“: T ist bekannt, also P_T(K). „Sind krank und haben“: beides zusammen, also P(K∩T).</p>'},
+ {t:'Aus der Tafel ablesen',x:'<p>Berechne die bedingten Wahrscheinlichkeiten mit dieser Vierfeldertafel.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A','0,1','0,3','0,4'],['~A','0,35','0,25','0,6'],['Summe','0,45','0,55','1']]),
+  f:[{l:'P_A(B) =',art:'p',a:.25},{l:'P_B(A) =',art:'p',a:.1/.45},{l:'P_~A(B) =',art:'p',a:.35/.6}],
+  tipp:'Teile das innere Feld durch den Rand der Bedingung. Runde in Prozent auf eine Nachkommastelle.',weg:'<p>P_A(B) = {0,1/0,4} = 25 %. P_B(A) = {0,1/0,45} ≈ 22,2 %. P_~A(B) = {0,35/0,6} ≈ 58,3 %.</p>'},
+ {t:'Das Baumdiagramm',x:'<p>Eine Fluglinie weiß: 70 % der Fluggäste reisen privat (E). Von den Privatreisenden haben 20 % einen Fensterplatz gebucht (F), von den anderen 50 %.</p>'+Mathe.baum({n:['E','~E','F','~F'],p:['0,7','?','0,2','?','0,5','?']}),
+  f:[{l:'P(~E) =',art:'p',a:.3},{l:'P_E(~F) =',art:'p',a:.8},{l:'P(E∩F) =',art:'p',a:.14},{l:'P(F) =',art:'p',a:.29}],
+  tipp:'An jeder Verzweigung ergeben die Äste zusammen 1. Für P(F) brauchst du beide Pfade, die zu F führen.',weg:'<p>P(~E) = 1 − 0,7 = 0,3. P_E(~F) = 1 − 0,2 = 0,8. P(E∩F) = 0,7 · 0,2 = 0,14.</p><p>P(F) = 0,7 · 0,2 + 0,3 · 0,5 = 0,14 + 0,15 = 0,29.</p>'},
+ {t:'Den Baum umdrehen',x:'Benutze die Ergebnisse aus Aufgabe 4. Ein zufällig ausgewählter Fluggast hat einen Fensterplatz gebucht.',
+  f:[{l:'Mit welcher Wahrscheinlichkeit reist die Person privat? P_F(E) =',art:'p',a:.14/.29},{l:'Mit welcher Wahrscheinlichkeit reist sie nicht privat? P_F(~E) =',art:'p',a:.15/.29}],
+  tipp:'Jetzt ist F die Bedingung. Teile also durch P(F).',weg:'<p>P_F(E) = {0,14/0,29} ≈ 48,3 %. P_F(~E) = {0,15/0,29} ≈ 51,7 %. Beide zusammen ergeben 100 %.</p>'},
+ {t:'Ein positiver Test',x:'Von 1000 Menschen haben 2 % eine bestimmte Krankheit (K). Ein Schnelltest erkennt 95 % der Kranken (T: Test positiv). Bei den Gesunden zeigt er aber in 10 % der Fälle auch ein positives Ergebnis. Fülle zuerst die Tafel aus.',
+  f:[{art:'n',tafel:[['','T','~T','Summe'],['K',{a:19},{a:1},{a:20}],['~K',{a:98},{a:882},{a:980}],['Summe',{a:117},{a:883},1000]]},{l:'Eine Person hat einen positiven Test. Wie wahrscheinlich ist sie wirklich krank? P_T(K) =',art:'p',a:19/117},{l:'Warum ist dieser Wert so klein?',art:'w',o:['Der Test erkennt kaum Kranke.','Es gibt viel mehr Gesunde als Kranke, daher sind die meisten positiven Tests falsch.','Weil 95 % und 10 % zusammen nicht 100 % ergeben.'],a:1}],
+  tipp:'2 % von 1000 sind 20 Kranke. Der Test erkennt 95 % von diesen 20. Von den 980 Gesunden sind 10 % positiv.',weg:'<p>Kranke: 20, davon positiv 0,95 · 20 = 19 und negativ 1. Gesunde: 980, davon positiv 0,1 · 980 = 98 und negativ 882. Positiv insgesamt: 19 + 98 = 117.</p><p>P_T(K) = {19/117} ≈ 16,2 %. Es gibt so viele Gesunde, dass die 98 falschen Ergebnisse die 19 richtigen deutlich überwiegen.</p>'},
+ ()=>{const z=Mathe.zuf,a=z(5,40),b=z(5,40),c=z(5,40),d=z(5,40);return{t:'Bedingte Wahrscheinlichkeiten',x:'<p>Lies aus der Tafel ab und berechne.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,b,a+b],['~A',c,d,c+d],['Summe',a+c,b+d,a+b+c+d]]),f:[{l:'P_A(B) =',art:'p',a:a/(a+b)},{l:'P_B(A) =',art:'p',a:a/(a+c)}],tipp:'Die Bedingung steht unten am P. Ihr Rand kommt in den Nenner.',weg:'P_A(B) = {'+a+'/'+(a+b)+'} '+Mathe.pz(a/(a+b))+' und P_B(A) = {'+a+'/'+(a+c)+'} '+Mathe.pz(a/(a+c))}}
+]);
+</script>
+</body>
+</html>

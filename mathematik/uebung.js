@@ -1,0 +1,95 @@
+/* Übungen mit direkter Kontrolle und Übungstests für Mathematik.
+   Schreibweise in Texten: ~A = A mit Strich, _A = tiefgestellt, {a/b} = Bruch.
+   Eine Aufgabe: {t:Titel, x:Text, f:[Felder], tipp, weg}. Statt einer Aufgabe kann auch eine Funktion stehen,
+   die eine Aufgabe mit neuen Zufallszahlen liefert.
+   Felder: {l:Beschriftung, a:Lösung, art:'p' (Wahrscheinlichkeit/Anteil) | 'n' (Zahl) | 'w' (Auswahl, o:[…], a:Nummer)}
+   oder {tafel:[[…]], art} mit Zahlen; Eingabefelder stehen dort als {a:Lösung}. */
+const Mathe=(()=>{
+  const m=s=>String(s).replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
+    .replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>');
+  const de=(x,n=4)=>String(+x.toFixed(n)).replace('.',',').replace('-','−');
+  const pz=x=>{const v=+(x*100).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
+  const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
+  function lesen(s){
+    let t=s.replace(/[\s=≈]/g,'').replace(/−/g,'-');if(!t)return null;
+    const proz=/%$/.test(t);t=t.replace(/%$/,'').replace(/prozent$/i,'');
+    const zahl=q=>{if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(q))q=q.replace(/\./g,'');q=q.replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(q)?+q:NaN};
+    const b=t.split(/[\/:]/);let v=b.length===2?zahl(b[0])/zahl(b[1]):b.length===1?zahl(t):NaN;
+    return{v:proz?v/100:v,proz,bruch:b.length===2}}
+  // Ergebnis: [richtig?, Meldung]
+  function pruefen(f,s){
+    if(f.art==='w')return s===''?[null,'Wähle eine Antwort aus.']:+s===f.a?[true,'Richtig!']:[false,'Das passt noch nicht.'];
+    const e=lesen(s);if(!e)return[null,'Hier fehlt noch eine Eingabe.'];
+    if(!isFinite(e.v))return[null,'Das kann ich nicht lesen. Schreibe zum Beispiel 3/8, 0,375 oder 37,5 %.'];
+    const d=Math.abs(e.v-f.a);
+    if(f.art==='p'){
+      if(d<=(e.bruch?1e-6:.00051))return[true,'Richtig!'];
+      if(!e.proz&&!e.bruch&&Math.abs(e.v/100-f.a)<=.00051)return[false,'Fast! Dir fehlt das Prozentzeichen: Schreibe '+de(e.v)+' %.'];
+      if(d<.0055&&!e.bruch)return[false,'Fast! Runde genauer, in Prozent auf eine Nachkommastelle.'];
+      return[false,'Das stimmt noch nicht.']}
+    return d<1e-6?[true,'Richtig!']:[false,'Das stimmt noch nicht.']}
+
+  // Bilder zu den Aufgaben
+  const tafelText=(z)=>'<div class="breit"><table class="vft">'+z.map((r,i)=>'<tr>'+r.map((v,j)=>i&&j?`<td>${m(v)}</td>`:`<th>${m(v)}</th>`).join('')+'</tr>').join('')+'</table></div>';
+  function saeulen(o){const Y=v=>250-(v-o.von)/(o.bis-o.von)*210;let g='';
+    for(let v=o.von;v<=o.bis+1e-9;v+=o.schritt)g+=`<path d="M64 ${Y(v)}H520" stroke="currentColor" opacity=".25"/><text x="56" y="${Y(v)+6}" text-anchor="end">${v}</text>`;
+    o.werte.forEach((v,i)=>{const x=92+i*(420/o.werte.length),b=260/o.werte.length;g+=`<rect x="${x}" y="${Y(v)}" width="${b}" height="${250-Y(v)}" fill="#3f78b8" stroke="currentColor" stroke-width="1.5"/><text x="${x+b/2}" y="${Y(v)-7}" text-anchor="middle" font-weight="700">${v}</text><text x="${x+b/2}" y="274" text-anchor="middle">${o.namen[i]}</text>`});
+    return`<svg class="bild" viewBox="0 0 540 290" role="img" aria-label="${o.alt}">${g}<path d="M64 24V250H528" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
+  function baum(o){const svg=(s,x,y,a)=>{ // kleine Formelsetzung im SVG
+      const strich=s.startsWith('~'),t=strich?s.slice(1):s;return`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700"${strich?' text-decoration="overline"':''}>${t}</text>`};
+    const A=[140,400],B=[70,210,330,470];let g='';const ast=(x1,y1,x2,y2,t)=>{g+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="currentColor" stroke-width="2"/>`;const l=x2<x1;g+=svg(t,(x1+x2)/2+(l?-12:12),(y1+y2)/2+2,l?'end':'start')};
+    const kn=(x,y,t)=>{g+=`<circle cx="${x}" cy="${y}" r="19" fill="var(--bg2)" stroke="currentColor" stroke-width="2"/>`+svg(t,x,y+6,'middle')};
+    A.forEach((x,i)=>ast(270,16,x,100,o.p[i]));B.forEach((x,i)=>ast(A[i>>1],100,x,210,o.p[2+i]));A.forEach((x,i)=>kn(x,100,o.n[i]));B.forEach((x,i)=>kn(x,210,o.n[2+i%2]));
+    return`<svg class="bild" viewBox="0 0 540 236" role="img" aria-label="Zweistufiges Baumdiagramm">${g}</svg>`}
+
+  // Felder einer Aufgabe aufbauen; liefert Liste {f,ein,meld}
+  let nr=0;
+  function felder(a,ziel){const liste=[];
+    for(const f of a.f){
+      if(f.tafel){const box=document.createElement('div');box.className='breit';let h='<table class="vft">';const q=[];
+        f.tafel.forEach((r,i)=>{h+='<tr>';r.forEach((v,j)=>{if(!i||!j)h+=`<th>${m(v)}</th>`;else if(typeof v==='object'){q.push([v,f.tafel[i][0],f.tafel[0][j]]);h+='<td><input type="text" autocomplete="off" autocapitalize="off"></td>'}else h+=`<td>${m(v)}</td>`});h+='</tr>'});
+        box.innerHTML=h+'</table>';ziel.append(box);const meld=document.createElement('p');meld.className='meld';meld.setAttribute('role','status');ziel.append(meld);
+        box.querySelectorAll('input').forEach((ein,k)=>{const w=t=>t.replace('~','nicht ');ein.setAttribute('aria-label',`Zeile ${w(q[k][1])}, Spalte ${w(q[k][2])}`);liste.push({f:{art:f.art,a:q[k][0].a},ein,meld,tafel:true})});continue}
+      const d=document.createElement('div');d.className='feld';const id='f'+(++nr);
+      d.innerHTML=`<label for="${id}">${m(f.l)}</label>`+(f.art==='w'?`<select id="${id}"><option value="">bitte wählen</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`:`<input id="${id}" type="text" autocomplete="off" autocapitalize="off">`)+'<span class="meld" role="status"></span>';
+      if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
+        const sel=d.querySelector('select'),g=document.createElement('div');g.className='wahl';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',d.querySelector('label').textContent);d.classList.add('lang');sel.hidden=true;
+        f.o.forEach((o,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="${id}"> <span>${m(o)}</span>`;l.firstChild.addEventListener('change',()=>{sel.value=i;sel.classList.remove('gut','falsch')});g.append(l)});sel.after(g)}
+      ziel.append(d);liste.push({f,ein:d.querySelector('select,input'),meld:d.querySelector('.meld')})}
+    return liste}
+  function auswerten(liste){let ok=0,offen=0;const tm=new Map();
+    for(const q of liste){const[r,t]=pruefen(q.f,q.ein.value);q.ein.classList.toggle('gut',r===true);q.ein.classList.toggle('falsch',r===false);q.ein.setAttribute('aria-invalid',r===false);
+      if(r)ok++;if(r===null)offen++;
+      if(q.tafel){const e=tm.get(q.meld)||[0,0,0];e[0]++;if(r)e[1]++;if(r===null)e[2]++;tm.set(q.meld,e)}else{q.meld.textContent=t;q.meld.className='meld '+(r?'ja':'nein')}}
+    for(const[el,[n,r,o]]of tm){el.textContent=r===n?'Alle Felder sind richtig!':`${r} von ${n} Feldern sind richtig.`+(o?' Einige Felder sind noch leer.':'');el.className='meld '+(r===n?'ja':'nein')}
+    return{ok,offen,alle:ok===liste.length}}
+  const knopf=(t,k,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(k)b.className=k;b.addEventListener('click',fn);return b};
+  const kasten=(k,h)=>{const d=document.createElement('div');d.className=k;d.innerHTML=h;return d};
+
+  function uebungen(id,aufgaben){const ziel=document.getElementById(id),stand=document.createElement('p');stand.className='stand';stand.setAttribute('role','status');ziel.append(stand);
+    const fest=aufgaben.filter(a=>typeof a!=='function').length,fertig=new Set();const zeig=()=>{stand.textContent=fertig.size===fest?`Super, du hast alle ${fest} Aufgaben gelöst!`:`${fertig.size} von ${fest} Aufgaben gelöst`};zeig();
+    aufgaben.forEach((q,i)=>{const karte=document.createElement('section');karte.className='ueb';ziel.append(karte);
+      const bau=()=>{const a=typeof q==='function'?q():q;let versuche=0;karte.className='ueb';karte.innerHTML=`<h3>${typeof q==='function'?'Training':'Aufgabe '+(i+1)}: ${a.t}</h3>${m2(a.x)}`;
+        const L=felder(a,karte),kn=document.createElement('div');kn.className='knoepfe';
+        const weg=kasten('weg',`<p><strong>Rechenweg</strong></p>${m2(a.weg)}`),tipp=kasten('tipp',`<p><strong>Tipp:</strong> ${m(a.tipp)}</p>`);weg.hidden=tipp.hidden=true;
+        const zeigWeg=knopf('Rechenweg zeigen','sec',()=>{weg.hidden=!weg.hidden;zeigWeg.textContent=weg.hidden?'Rechenweg zeigen':'Rechenweg ausblenden'});zeigWeg.hidden=true;
+        const los=()=>{const e=auswerten(L);if(e.offen<L.length&&!e.alle)versuche++;if(e.alle){karte.classList.add('fertig');if(typeof q!=='function'){fertig.add(i);zeig()}}else karte.classList.remove('fertig');if(e.alle||versuche>1)zeigWeg.hidden=false};
+        kn.append(knopf('Kontrollieren','',los),knopf('Tipp','sec',()=>{tipp.hidden=!tipp.hidden}),zeigWeg);if(typeof q==='function')kn.append(knopf('Neue Zahlen','sec',bau));
+        L.forEach(l=>l.ein.addEventListener('keydown',ev=>{if(ev.key==='Enter')los()}));
+        karte.append(kn,tipp,weg,kasten('nur-lehrer weg',`<p><strong>Lösung</strong></p>${m2(a.weg)}`))};bau()})}
+  const m2=s=>{const t=m(s);return/^<(p|div|svg)/.test(t)?t:`<p>${t}</p>`};
+
+  /* Übungstest: Rückmeldung erst nach dem Abgeben. varianten(v) liefert die Aufgaben der Fassung v (0, 1, …), jede mit thema:[Name,Link] */
+  function test(id,anzahl,varianten){const ziel=document.getElementById(id);let v=0;
+    const bau=()=>{ziel.innerHTML='';const A=varianten(v);const alle=A.map((a,i)=>{const k=document.createElement('section');k.className='ueb';k.innerHTML=`<h3>Aufgabe ${i+1}: ${a.t}</h3>${m2(a.x)}`;ziel.append(k);const L=felder(a,k);k.querySelector('h3').insertAdjacentHTML('beforeend',` <small>(${L.length} ${L.length===1?'Punkt':'Punkte'})</small>`);const w=kasten('weg',`<p><strong>Rechenweg</strong></p>${m2(a.weg)}`);w.hidden=true;k.append(w,kasten('nur-lehrer weg',`<p><strong>Lösung</strong></p>${m2(a.weg)}`));return{a,k,L,w}});
+      const ende=document.createElement('section');ende.className='ueb ergebnis';ende.setAttribute('role','status');ende.innerHTML='<p>Prüfe deine Antworten noch einmal. Nach dem Abgeben kannst du nichts mehr ändern.</p>';let gewarnt=false;
+      const ab=knopf('Test abgeben','',()=>{const leer=alle.flatMap(q=>q.L).filter(l=>!l.ein.value.trim()).length;
+        if(leer&&!gewarnt){gewarnt=true;ende.querySelector('p').textContent=`Es ${leer===1?'ist noch 1 Feld':'sind noch '+leer+' Felder'} leer. Wenn du trotzdem abgeben möchtest, tippe noch einmal auf „Test abgeben“.`;return}
+        let p=0,n=0;const th=new Map();for(const q of alle){const e=auswerten(q.L);p+=e.ok;n+=q.L.length;q.L.forEach(l=>{l.ein.disabled=true;if(!l.tafel&&!l.ein.classList.contains('gut')){l.meld.textContent='Nicht richtig';l.ein.classList.add('falsch')}else if(l.tafel&&!l.ein.classList.contains('gut'))l.ein.classList.add('falsch')});q.w.hidden=false;if(e.alle)q.k.classList.add('fertig');
+          const s=th.get(q.a.thema[0])||{l:q.a.thema[1],p:0,n:0};s.p+=e.ok;s.n+=q.L.length;th.set(q.a.thema[0],s)}
+        const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
+        ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
+      ende.append(ab);ziel.append(ende)};bau()}
+  return{uebungen,test,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

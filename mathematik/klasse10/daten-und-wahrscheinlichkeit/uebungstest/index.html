@@ -24,6 +24,7 @@
 </header>
 <main class="wrap">
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Übungstest</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../stochastische-unabhaengigkeit/index.html"><small>← Vorheriger Abschnitt</small>Stochastische Unabhängigkeit</a><a class="vor" href="../../quadratische-gleichungen/index.html"><small>Nächstes Thema →</small>Quadratische Gleichungen</a></nav>
   <h1><mark>Übungstest</mark>: Daten und Wahrscheinlichkeit</h1>
   <section class="box auftrag" id="aufgaben">
     <h2>So geht es</h2>
@@ -34,8 +35,9 @@
     </ol>
   </section>
   <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
-  <div id="test"></div>
   <section id="blatt"></section>
+  <div id="test"></div>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../stochastische-unabhaengigkeit/index.html"><small>← Vorheriger Abschnitt</small>Stochastische Unabhängigkeit</a><a class="vor" href="../../quadratische-gleichungen/index.html"><small>Nächstes Thema →</small>Quadratische Gleichungen</a></nav>
 </main>
 <footer>
   <div class="wrap">
@@ -49,7 +51,7 @@
 <script>
 (()=>{
 const S=['Statistiken beurteilen','../statistiken/index.html'],V=['Vierfeldertafel','../vierfeldertafel/index.html'],B=['Bedingte Wahrscheinlichkeiten','../bedingte-wahrscheinlichkeiten/index.html'],U=['Stochastische Unabhängigkeit','../stochastische-unabhaengigkeit/index.html'];
-const{de,pz,tafelText,saeulen,baum}=Mathe,uw=['unabhängig','abhängig'];
+const{de,pz,tafelText,saeulen,baum,weg:W}=Mathe,uw=['unabhängig','abhängig'];
 Mathe.test('test',3,v=>{
   const n=[[500,510,520,530,490],[800,820,840,860,780],[250,255,260,265,245]][v],st=[10,20,5][v],
     k=[2,4,3][v],
@@ -66,26 +68,26 @@ Mathe.test('test',3,v=>{
   return[
   {thema:S,t:'Mitgliederzahlen',x:'<p>Ein Fitnessstudio wirbt mit diesem Diagramm.</p>'+saeulen({von:n[4],bis:n[3]+st,schritt:st,werte:n.slice(0,4),namen:['2022','2023','2024','2025'],alt:'Säulendiagramm mit den Werten '+n.slice(0,4).join(', ')+'. Die Achse beginnt bei '+n[4]+'.'}),
    f:[{l:'Wie viele Male so hoch wie die erste Säule ist die letzte Säule gezeichnet?',art:'n',a:(n[3]-n[4])/(n[0]-n[4])},{l:'Um wie viel Prozent ist die Mitgliederzahl von 2022 bis 2025 wirklich gestiegen?',art:'p',a:(n[3]-n[0])/n[0]}],
-   weg:'<p>Die Achse beginnt bei '+n[4]+'. Gezeichnete Höhen: '+(n[0]-n[4])+' und '+(n[3]-n[4])+', also '+(n[3]-n[4])/(n[0]-n[4])+'-mal so hoch.</p><p>Wirklich: {'+(n[3]-n[0])+'/'+n[0]+'} '+pz((n[3]-n[0])/n[0])+'.</p>'},
+   weg:W.T('a','Die Achse beginnt bei '+n[4]+'. Gezeichnet ist nur der Teil darüber.')+W.R('Höhe 2022 = '+n[0]+' − '+n[4],'= '+(n[0]-n[4]))+W.R('Höhe 2025 = '+n[3]+' − '+n[4],'= '+(n[3]-n[4]))+W.R('Vergleich = '+(n[3]-n[4])+' : '+(n[0]-n[4]),'= '+(n[3]-n[4])/(n[0]-n[4]))+W.A('Die letzte Säule ist '+(n[3]-n[4])/(n[0]-n[4])+'-mal so hoch gezeichnet wie die erste.')+W.T('b','Teile die Zunahme durch den alten Wert.')+W.R('Zunahme = '+n[3]+' − '+n[0],'= '+(n[3]-n[0]))+W.R(W.an('Anstieg',n[3]-n[0],n[0]))+W.A('In Wirklichkeit ist die Mitgliederzahl nur um '+pz((n[3]-n[0])/n[0]).slice(2)+' gestiegen.')},
   {thema:S,t:'Würfel im Diagramm',x:'Ein Gewinn ist auf das '+k+'-Fache gestiegen. In der Grafik wird ein Würfel gezeichnet und daneben ein Würfel mit '+k+'-facher Kantenlänge.',
-   f:[{l:'Wie viele Male so groß ist das Volumen des zweiten Würfels?',art:'n',a:k**3},{l:'Der Eindruck ist deshalb',art:'w',o:['übertrieben','passend','untertrieben'],a:0}],weg:'<p>Volumen: '+k+' · '+k+' · '+k+' = '+k**3+'. Der Gewinn ist nur '+k+'-mal so groß, die Grafik übertreibt also.</p>'},
+   f:[{l:'Wie viele Male so groß ist das Volumen des zweiten Würfels?',art:'n',a:k**3},{l:'Der Eindruck ist deshalb',art:'w',o:['übertrieben','passend','untertrieben'],a:0}],weg:W.T('a','Länge, Breite und Höhe werden jeweils '+k+'-mal so groß.')+W.R('Faktor des Volumens = '+k+' · '+k+' · '+k,'= '+k*k+' · '+k,'= '+k**3)+W.A('Das Volumen ist '+k**3+'-mal so groß.')+W.T('b','Der Gewinn ist nur '+k+'-mal so groß.')+W.A('Der Eindruck ist übertrieben.')},
   {thema:S,t:'Zwei Umfragen',x:'Umfrage A: '+s[0]+' Personen, '+s[1]*100+' % sind für eine neue Sporthalle. Umfrage B: '+s[2]+' Personen, alle sind dafür.',
-   f:[{l:'Welche Umfrage ist aussagekräftiger?',art:'w',o:['Umfrage A','Umfrage B'],a:0},{l:'Wie viele Personen waren in Umfrage A dafür?',art:'n',a:Math.round(s[0]*s[1])}],weg:'<p>Umfrage A hat den viel größeren Stichprobenumfang. '+z(s[1])+' · '+s[0]+' = '+Math.round(s[0]*s[1])+'.</p>'},
+   f:[{l:'Welche Umfrage ist aussagekräftiger?',art:'w',o:['Umfrage A','Umfrage B'],a:0},{l:'Wie viele Personen waren in Umfrage A dafür?',art:'n',a:Math.round(s[0]*s[1])}],weg:W.T('a','Vergleiche die Stichprobenumfänge: '+s[0]+' Personen sind viel mehr als '+s[2]+' Personen.')+W.A('Umfrage A ist aussagekräftiger.')+W.T('b','Berechne '+z(s[1]*100)+' % von '+s[0]+'.')+W.R('Personen = '+z(s[1])+' · '+s[0],'= '+Math.round(s[0]*s[1]))+W.A('In Umfrage A waren '+Math.round(s[0]*s[1])+' Personen dafür.')},
   {thema:V,t:'Tafel ausfüllen',x:'Von '+N+' Jugendlichen haben '+M+' ein Haustier (H). '+I+' haben Geschwister (G). Auf '+MI+' trifft beides zu.',
-   f:[{art:'n',tafel:[['','G','~G','Summe'],['H',MI,{a:mi},M],['~H',{a:nI},{a:nn},{a:N-M}],['Summe',I,{a:N-I},N]]}],weg:'<p>'+M+' − '+MI+' = '+mi+', '+I+' − '+MI+' = '+nI+', '+N+' − '+M+' = '+(N-M)+', '+N+' − '+I+' = '+(N-I)+', '+(N-M)+' − '+nI+' = '+nn+'.</p>'},
+   f:[{art:'n',tafel:[['','G','~G','Summe'],['H',MI,{a:mi},M],['~H',{a:nI},{a:nn},{a:N-M}],['Summe',I,{a:N-I},N]]}],weg:W.P('Jede Lücke ist der Unterschied zwischen der Randsumme und dem bekannten Feld.')+W.R('H∩~G = '+M+' − '+MI,'= '+mi)+W.R('~H∩G = '+I+' − '+MI,'= '+nI)+W.R('Summe ~H = '+N+' − '+M,'= '+(N-M))+W.R('Summe ~G = '+N+' − '+I,'= '+(N-I))+W.R('~H∩~G = '+(N-M)+' − '+nI,'= '+nn)},
   {thema:V,t:'Anteile berechnen',x:'Benutze die Zahlen aus Aufgabe 4.',f:[{l:'Welcher Anteil von allen hat ein Haustier und Geschwister?',art:'p',a:MI/N},{l:'Welcher Anteil der Jugendlichen mit Haustier hat Geschwister?',art:'p',a:MI/M}],
-   weg:'<p>Von allen: {'+MI+'/'+N+'} '+pz(MI/N)+'. Von denen mit Haustier: {'+MI+'/'+M+'} '+pz(MI/M)+'.</p>'},
+   weg:W.T('a','Der Grundwert sind alle '+N+' Jugendlichen.')+W.R(W.an('Anteil',MI,N))+W.T('b','Der Grundwert sind nur die '+M+' Jugendlichen mit Haustier.')+W.R(W.an('Anteil',MI,M))+W.A(pz(MI/N).slice(2)+' von allen haben ein Haustier und Geschwister. Von denen mit Haustier haben '+pz(MI/M).slice(2)+' Geschwister.')},
   {thema:B,t:'Bedingte Wahrscheinlichkeiten ablesen',x:tafelText([['','B','~B','Summe'],['A',z(b[0]),z(b[1]),z(Z)],['~A',z(b[2]),z(rest),z(1-Z)],['Summe',z(b[0]+b[2]),z(b[1]+rest),'1']]),
-   f:[{l:'P_A(B) =',art:'p',a:b[0]/Z},{l:'P_B(A) =',art:'p',a:b[0]/(b[0]+b[2])}],weg:'<p>P_A(B) = {'+z(b[0])+'/'+z(Z)+'} '+pz(b[0]/Z)+'. P_B(A) = {'+z(b[0])+'/'+z(b[0]+b[2])+'} '+pz(b[0]/(b[0]+b[2]))+'.</p>'},
+   f:[{l:'P_A(B) =',art:'p',a:b[0]/Z},{l:'P_B(A) =',art:'p',a:b[0]/(b[0]+b[2])}],weg:W.T('a','Die Bedingung ist A. Teile durch die Summe der Zeile A.')+W.R('P_A(B) = {P(A∩B)/P(A)}',W.an('',b[0],Z).map(q=>q.trim()))+W.T('b','Die Bedingung ist B. Teile durch die Summe der Spalte B.')+W.R('P_B(A) = {P(A∩B)/P(B)}',W.an('',b[0],b[0]+b[2]).map(q=>q.trim()))},
   {thema:B,t:'Baumdiagramm',x:'<p>E und F sind zwei Ereignisse. Ergänze in Gedanken die fehlenden Äste.</p>'+baum({n:['E','~E','F','~F'],p:[z(w[0]),'?',z(w[1]),'?',z(w[2]),'?']}),
-   f:[{l:'P(E∩F) =',art:'p',a:zw},{l:'P(F) =',art:'p',a:zg},{l:'P_F(E) =',art:'p',a:zw/zg}],weg:'<p>P(E∩F) = '+z(w[0])+' · '+z(w[1])+' = '+z(zw)+'. P(F) = '+z(zw)+' + '+z(1-w[0])+' · '+z(w[2])+' = '+z(zg)+'. P_F(E) = {'+z(zw)+'/'+z(zg)+'} '+pz(zw/zg)+'.</p>'},
+   f:[{l:'P(E∩F) =',art:'p',a:zw},{l:'P(F) =',art:'p',a:zg},{l:'P_F(E) =',art:'p',a:zw/zg}],weg:W.T('a','Entlang eines Pfades wird multipliziert.')+W.R('P(E∩F) = P(E) · P_E(F)','= '+z(w[0])+' · '+z(w[1]),'= '+z(zw),pz(zw))+W.T('b','Zwei Pfade führen zu F. Berechne beide und addiere sie.')+W.R('P(~E) = 1 − '+z(w[0]),'= '+z(1-w[0]))+W.R('P(~E∩F) = '+z(1-w[0])+' · '+z(w[2]),'= '+z(zg-zw))+W.R('P(F) = '+z(zw)+' + '+z(zg-zw),'= '+z(zg),pz(zg))+W.T('c','Die Bedingung ist jetzt F. Teile durch P(F).')+W.R('P_F(E) = {P(E∩F)/P(F)}',W.an('',zw,zg).map(q=>q.trim()))},
   {thema:B,t:'Ein Warnsystem',x:'Eine Fabrik prüft '+q[0]+' Bauteile. '+q[1]*100+' % sind defekt (D). Das Prüfgerät schlägt bei '+q[2]*100+' % der defekten Teile Alarm (A), aber auch bei '+q[3]*100+' % der einwandfreien Teile.',
-   f:[{l:'Bei wie vielen Teilen schlägt das Gerät insgesamt Alarm?',art:'n',a:kp+gp},{l:'Das Gerät schlägt Alarm. Mit welcher Wahrscheinlichkeit ist das Teil wirklich defekt?',art:'p',a:kp/(kp+gp)}],weg:'<p>Defekt: '+kr+', davon mit Alarm '+kp+'. Einwandfrei: '+ge+', davon mit Alarm '+gp+'. Zusammen: '+(kp+gp)+'.</p><p>P_A(D) = {'+kp+'/'+(kp+gp)+'} '+pz(kp/(kp+gp))+'.</p>'},
+   f:[{l:'Bei wie vielen Teilen schlägt das Gerät insgesamt Alarm?',art:'n',a:kp+gp},{l:'Das Gerät schlägt Alarm. Mit welcher Wahrscheinlichkeit ist das Teil wirklich defekt?',art:'p',a:kp/(kp+gp)}],weg:W.T('a','Berechne zuerst, wie viele Teile defekt und wie viele einwandfrei sind.')+W.R('Defekt = '+z(q[1])+' · '+q[0],'= '+kr)+W.R('Einwandfrei = '+q[0]+' − '+kr,'= '+ge)+W.R('Alarm bei defekt = '+z(q[2])+' · '+kr,'= '+kp)+W.R('Alarm bei einwandfrei = '+z(q[3])+' · '+ge,'= '+gp)+W.R('Alarm insgesamt = '+kp+' + '+gp,'= '+(kp+gp))+W.A('Das Gerät schlägt bei '+(kp+gp)+' Teilen Alarm.')+W.T('b','Es zählen nur noch die '+(kp+gp)+' Teile mit Alarm.')+W.R(W.an('P_A(D)',kp,kp+gp))+W.A('Ein Teil mit Alarm ist mit einer Wahrscheinlichkeit von '+pz(kp/(kp+gp)).slice(2)+' wirklich defekt.')},
   {thema:U,t:'Unabhängigkeit prüfen',x:'Es gilt P(E) = '+z(un[0])+', P(F) = '+z(un[1])+' und P(E∩F) = '+z(un[2])+'.',
-   f:[{l:'P(E) · P(F) =',art:'p',a:un[0]*un[1]},{l:'E und F sind stochastisch',art:'w',o:uw,a:ok?0:1},{l:'P_E(F) =',art:'p',a:un[2]/un[0]}],weg:'<p>'+z(un[0])+' · '+z(un[1])+' = '+z(un[0]*un[1])+'. Das ist '+(ok?'gleich':'nicht gleich')+' P(E∩F), also sind E und F '+uw[ok?0:1]+'. P_E(F) = {'+z(un[2])+'/'+z(un[0])+'} '+pz(un[2]/un[0])+'.</p>'},
+   f:[{l:'P(E) · P(F) =',art:'p',a:un[0]*un[1]},{l:'E und F sind stochastisch',art:'w',o:uw,a:ok?0:1},{l:'P_E(F) =',art:'p',a:un[2]/un[0]}],weg:W.T('a')+W.R('P(E) · P(F) = '+z(un[0])+' · '+z(un[1]),'= '+z(un[0]*un[1]),pz(un[0]*un[1]))+W.T('b','Vergleiche mit P(E∩F) = '+z(un[2])+'. Die Werte sind '+(ok?'gleich':'verschieden')+'.')+W.A('E und F sind stochastisch '+uw[ok?0:1]+'.')+W.T('c','Teile durch die Wahrscheinlichkeit der Bedingung E.')+W.R('P_E(F) = {P(E∩F)/P(E)}',W.an('',un[2],un[0]).map(q=>q.trim()))},
   {thema:U,t:'Zweimal ziehen, zweimal werfen',x:'<p>In einem Beutel liegen '+l[0]+' Kugeln, '+l[1]+' davon sind grün. Es wird zweimal ohne Zurücklegen gezogen.</p><p>Außerdem trifft ein Spieler beim Darts mit '+z(x*100)+' % die Scheibe. Seine beiden Würfe sind unabhängig.</p>',
    f:[{l:'Die erste Kugel ist grün. Mit welcher Wahrscheinlichkeit ist auch die zweite grün?',art:'p',a:(l[1]-1)/(l[0]-1)},{l:'Die Ereignisse „erste Kugel grün“ und „zweite Kugel grün“ sind stochastisch',art:'w',o:uw,a:1},{l:'Mit welcher Wahrscheinlichkeit trifft der Spieler zweimal?',art:'p',a:x*x},{l:'Mit welcher Wahrscheinlichkeit trifft er mindestens einmal?',art:'p',a:1-(1-x)**2}],
-   weg:'<p>Es sind noch '+(l[0]-1)+' Kugeln, davon '+(l[1]-1)+' grüne: {'+(l[1]-1)+'/'+(l[0]-1)+'} '+pz((l[1]-1)/(l[0]-1))+'. Der erste Zug verändert den zweiten, also abhängig.</p><p>Zweimal treffen: '+z(x)+' · '+z(x)+' = '+z(x*x)+'. Mindestens einmal: 1 − '+z(1-x)+' · '+z(1-x)+' = '+z(1-(1-x)**2)+'.</p>'}
+   weg:W.T('a','Eine grüne Kugel fehlt jetzt.')+W.R('Alle Kugeln = '+l[0]+' − 1','= '+(l[0]-1))+W.R('Grüne Kugeln = '+l[1]+' − 1','= '+(l[1]-1))+W.R(W.an('P(zweite grün)',l[1]-1,l[0]-1))+W.T('b','Der erste Zug verändert die Wahrscheinlichkeit für den zweiten Zug.')+W.A('Die Ereignisse sind stochastisch abhängig.')+W.T('c','Die Würfe sind unabhängig. Du darfst multiplizieren.')+W.R('P(zwei Treffer) = '+z(x)+' · '+z(x),'= '+z(x*x),pz(x*x))+W.T('d','„Mindestens einmal“ ist das Gegenereignis zu „zweimal daneben“.')+W.R('P(daneben) = 1 − '+z(x),'= '+z(1-x))+W.R('P(zweimal daneben) = '+z(1-x)+' · '+z(1-x),'= '+z((1-x)**2))+W.R('P(mindestens einmal) = 1 − '+z((1-x)**2),'= '+z(1-(1-x)**2),pz(1-(1-x)**2))+W.A('Der Spieler trifft mit einer Wahrscheinlichkeit von '+pz(1-(1-x)**2).slice(2)+' mindestens einmal.')}
  ]});
 })();
 Mathe.arbeitsblatt({test:true,titel:'Übungstest',thema:'Daten und Wahrscheinlichkeit'});

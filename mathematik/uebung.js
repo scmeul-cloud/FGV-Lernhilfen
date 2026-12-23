@@ -7,10 +7,36 @@
    Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern.
    oder {tafel:[[…]], art} mit Zahlen; Eingabefelder stehen dort als {a:Lösung}. */
 const Mathe=(()=>{
-  const m=s=>String(s).replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
+  const m=s=>String(s).replace(/(<strong>[a-f]\)<\/strong>) <\/p><p>/g,'$1 ').replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
     .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>');
   const de=(x,n=4)=>String(+x.toFixed(n)).replace('.',',').replace('-','−');
-  const pz=x=>{const v=+(x*100).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
+  const pz=x=>{const v=+(x*100+1e-9).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
+  /* Rechenwege Schritt für Schritt (Mathe.weg):
+     R('2x + 6 = 0 | − 6','2x = −6 | : 2','x = −3') setzt die Zeilen untereinander: Gleichheitszeichen in einer Spalte, rechts nach dem Strich der Rechenschritt.
+     P = erklärender Satz, A = Antwortsatz, T(b,Satz) = Teilaufgabe b mit Satz, an(l,z,n) = Zeilen für einen Anteil z/n. */
+  const weg=(()=>{
+    const R=(...z)=>'<div class="rech"><table>'+z.flat().filter(Boolean).map(t=>{const[g,op]=t.split(' | '),k=g.match(/^(.*?) ?([=≈]) (.*)$/)||[0,'','',g];return`<tr><td>${k[1]}</td><td>${k[2]}</td><td>${k[3]}</td><td>${op?`<b>|</b> ${op}`:''}</td></tr>`}).join('')+'</table></div>';
+    const P=t=>`<p>${t}</p>`,A=t=>`<p class="antwort"><strong>Antwort:</strong> ${t}</p>`,T=(b,t='')=>`<p><strong>${b})</strong> ${t}</p>`;
+    const glatt=(x,n=4)=>Math.abs(+x.toFixed(n)-x)<1e-9,ist=(x,n=4)=>(glatt(x,n)?'= ':'≈ ')+de(x,n);
+    const an=(l,z,n)=>[`${l} = {${de(z)}/${de(n)}}`,ist(z/n),pz(z/n)];
+    const plus=n=>n?(n<0?' − ':' + ')+de(Math.abs(n)):'',in_=n=>n<0?`(${de(n)})`:de(n),kl=(d,v='x')=>d?`(${v}${plus(-d)})`:v,gegen=d=>`${d>0?'+':'−'} ${de(Math.abs(d))}`;
+    const L=(...a)=>`L = ❴${a.length?[...new Set(a)].sort((p,q)=>p-q).map(x=>de(x)).join('; '):'\u00a0'}❵`;
+    // Linearfaktor null setzen: x − d = 0
+    const nf=(d,v='x')=>d?[`${v}${plus(-d)} = 0 | ${gegen(d)}`,`${v} = ${de(d)}`]:[`${v} = 0`];
+    const produkt=(r,s,v='x')=>P('Ein Produkt ist null, wenn einer der Faktoren null ist. Du setzt also beide Faktoren gleich null.')+R(nf(r,v))+R(nf(s,v));
+    // Satz von Vieta: x² + px + q = 0 mit den Lösungen r und s
+    const vieta=(r,s,v='x')=>P(`Gesucht sind zwei Zahlen mit dem Produkt ${de(r*s)} und der Summe ${de(-r-s)}. Das sind ${de(-r)} und ${de(-s)}.`)+R(`${in_(-r)} · ${in_(-s)} = ${de(r*s)}`,`${de(-r)} + ${in_(-s)} = ${de(-r-s)}`)+P('Damit schreibst du die Gleichung als Produkt.')
+      +R(`${term(1,-r-s,r*s).replace(/x/g,v)} = 0`,`${kl(r,v)} · ${kl(s,v)} = 0`)+(r===s?P('Beide Klammern sind gleich, also gibt es nur eine Lösung.')+R(nf(r,v)):produkt(r,s,v))+R(L(r,s));
+    // pq-Formel mit allen Zwischenschritten; ohne = Lösungsmenge weglassen
+    const pq=(p,q,v='x',ohne)=>{const h=-p/2,D=h*h-q,w=Math.sqrt(D),P2=p<0?`({${de(p)}/2})`:`{${de(p)}/2}`,a=v+'_1_/_2',k=[`${a} = −{p/2} ± √{({p/2})² − q}`,`= −${P2} ± √{({${de(p)}/2})² − ${in_(q)}}`,`= ${de(h)} ± √{${de(h*h)}${plus(-q)}}`,`= ${de(h)} ± √{${de(D)}}`];
+      const kopf=P(`Lies p und q mit ihren Vorzeichen ab: p = ${de(p)} und q = ${de(q)}. Setze sie in die pq-Formel ein.`);
+      if(D<0)return kopf+R(k)+P('Unter der Wurzel steht eine negative Zahl. Daraus kannst du keine Wurzel ziehen.')+R(L());
+      if(!D)return kopf+R(k,`= ${de(h)} ± 0`)+R(`${v} = ${de(h)}`)+(ohne?'':R(L(h)));
+      const g=glatt(w),n=g?4:2,z=g?'=':'≈';
+      return kopf+R(k,`${z} ${de(h)} ± ${de(w,n)}`)+R(`${v}_1 ${z} ${de(h)} + ${de(w,n)}`,`${z} ${de(h+w,n)}`)+R(`${v}_2 ${z} ${de(h)} − ${de(w,n)}`,`${z} ${de(h-w,n)}`)+(ohne||!g?'':R(L(h-w,h+w)))};
+    // x² = n lösen, rechts die Wurzel
+    const wurzel=(n,v='x')=>{const w=Math.sqrt(n),g=glatt(w),z=g?'=':'≈';return R(`${v}² = ${de(n)} | √`)+P('Es gibt eine positive und eine negative Lösung.')+(g?R(`${v}_1 = √{${de(n)}}`,`= ${de(w)}`)+R(`${v}_2 = −√{${de(n)}}`,`= ${de(-w)}`):R(`${v}_1 = √{${de(n)}}`,`${z} ${de(w,2)}`)+R(`${v}_2 = −√{${de(n)}}`,`${z} ${de(-w,2)}`))};
+    return{R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
   function lesen(s){
@@ -109,7 +135,7 @@ const Mathe=(()=>{
         kn.append(knopf('Kontrollieren','',los),knopf('Tipp','sec',()=>{tipp.hidden=!tipp.hidden}),zeigWeg);if(typeof q==='function')kn.append(knopf('Neue Zahlen','sec',bau));
         L.forEach(l=>l.ein.addEventListener('keydown',ev=>{if(ev.key==='Enter')los()}));
         karte.append(kn,tipp,weg,kasten('nur-lehrer weg',`<p><strong>Lösung</strong></p>${m2(a.weg)}`))};bau()})}
-  const m2=s=>{const t=m(s);return/^<(p|div|svg)/.test(t)?t:`<p>${t}</p>`};
+  const m2=s=>{const t=m(s);return/^<(p|div|svg|table)/.test(t)?t:`<p>${t}</p>`};
 
   /* Übungstest: Rückmeldung erst nach dem Abgeben. varianten(v) liefert die Aufgaben der Fassung v (0, 1, …), jede mit thema:[Name,Link] */
   let fassung,testAufgaben,testWechseln;
@@ -123,5 +149,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

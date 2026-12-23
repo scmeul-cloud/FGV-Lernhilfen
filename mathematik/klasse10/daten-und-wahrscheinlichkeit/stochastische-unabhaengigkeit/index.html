@@ -24,13 +24,14 @@
 </header>
 <main class="wrap">
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Stochastische Unabhängigkeit</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../bedingte-wahrscheinlichkeiten/index.html"><small>← Vorheriger Abschnitt</small>Bedingte Wahrscheinlichkeiten</a><a class="vor" href="../uebungstest/index.html"><small>Nächster Abschnitt →</small>Übungstest</a></nav>
   <h1>Stochastische <mark>Unabhängigkeit</mark></h1>
   <p>Beeinflusst ein Ereignis die Wahrscheinlichkeit eines anderen? Das kannst du mit einer einfachen Rechnung prüfen.</p>
   <section class="box auftrag" id="aufgaben">
     <h2>Deine Aufgaben</h2>
     <ol class="aufgaben">
       <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
-      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft oder auf dem <a href="#blatt">Arbeitsblatt</a> und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
       <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
     </ol>
   </section>
@@ -38,10 +39,11 @@
   <h2>Lernvideo</h2>
   <video controls playsinline preload="metadata" poster="poster.jpg" src="stochastische-unabhaengigkeit.mp4"></video>
 
+  <section id="blatt"></section>
+
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
-  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>In einem Topf liegen 10 Lose, 4 davon gewinnen. Du ziehst zweimal. Legst du das erste Los zurück, ist beim zweiten Zug alles wie vorher: Die Wahrscheinlichkeit für einen Gewinn beträgt wieder <span class="br"><span>4</span><span>10</span></span>. Der erste Zug hat keinen Einfluss. Behältst du das erste Los (<strong>Ziehen ohne Zurücklegen</strong>), ändert sich die Zusammensetzung im Topf, und damit ändert sich auch die Wahrscheinlichkeit.</p>
@@ -68,7 +70,7 @@
     <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Der Sprechertext des Videos:</p>
     <p>Hallo! In diesem Video geht es um stochastische Unabhängigkeit. Du lernst zu prüfen, ob sich zwei Ereignisse gegenseitig beeinflussen. In einem Topf liegen 10 Lose. 4 davon gewinnen. Du ziehst ein Los, legst es zurück und ziehst noch einmal. E bedeutet: Das erste Los gewinnt. F bedeutet: Das zweite Los gewinnt. Nach dem Zurücklegen sind es wieder 4 Gewinne unter 10 Losen: P<sub>E</sub>(F) = <span class="br"><span>4</span><span>10</span></span>. Das ist genauso groß wie P(F). Das erste Los hat also keinen Einfluss. Jetzt behältst du das erste Los. War es ein Gewinn, sind nur noch 3 Gewinne unter 9 Losen: P<sub>E</sub>(F) = <span class="br"><span>3</span><span>9</span></span>. Insgesamt gilt trotzdem P(F) = <span class="br"><span>4</span><span>10</span></span>. Das zeigt die Rechnung mit beiden Pfaden. P<sub>E</sub>(F) und P(F) sind verschieden. Das erste Los beeinflusst also das zweite. Daraus entsteht die Definition. Zwei Ereignisse E und F heißen stochastisch unabhängig, wenn P<sub>E</sub>(F) = P(F) gilt. Das ist genau dann der Fall, wenn P(E∩F) = P(E) · P(F) gilt. Diese zweite Formel ist zum Prüfen besonders praktisch. Gilt sie nicht, heißen die Ereignisse stochastisch abhängig. Erstes Beispiel: B heißt „trägt eine Brille“ und L heißt „ist Linkshänder oder Linkshänderin“. Multipliziere die beiden Randwerte: 0,3 · 0,1 = 0,03. Im Feld steht auch 0,03. Also sind B und L unabhängig. Zweites Beispiel: die Pralinen mit V für Vollmilch und N für Nuss. Hier ist 0,6 · 0,45 = 0,27. Im Feld steht aber 0,15. Also sind V und N abhängig. Fassen wir zusammen: Unabhängig heißt, das eine Ereignis ändert die Wahrscheinlichkeit des anderen nicht. Zum Prüfen vergleichst du P(E∩F) mit P(E) · P(F). Sind beide Werte gleich, sind die Ereignisse unabhängig. Jetzt bist du dran: Löse die Aufgaben und danach den Übungstest!</p>
   </section>
-  <p><a class="btn" href="../uebungstest/index.html">Weiter: Übungstest</a></p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../bedingte-wahrscheinlichkeiten/index.html"><small>← Vorheriger Abschnitt</small>Bedingte Wahrscheinlichkeiten</a><a class="vor" href="../uebungstest/index.html"><small>Nächster Abschnitt →</small>Übungstest</a></nav>
 </main>
 <footer>
   <div class="wrap">
@@ -100,7 +102,7 @@ Mathe.uebungen('liste',[
  {t:'Freiwürfe',x:'Eine Basketballspielerin trifft bei Freiwürfen mit einer Wahrscheinlichkeit von 90 %. Sie wirft zweimal. Wir nehmen an, dass die Würfe stochastisch unabhängig sind.',
   f:[{l:'P(beide Würfe treffen) =',art:'p',a:.81},{l:'P(beide Würfe gehen daneben) =',art:'p',a:.01},{l:'P(mindestens ein Treffer) =',art:'p',a:.99},{l:'Wann passt die Annahme nicht gut?',art:'w',o:['Wenn beide Würfe vom gleichen Punkt aus erfolgen.','Wenn die Spielerin nach einem Fehlwurf nervös wird.','Wenn die Trefferquote über 50 % liegt.'],a:1}],
   tipp:'Bei Unabhängigkeit darfst du multiplizieren. „Mindestens ein Treffer“ ist das Gegenereignis zu „beide daneben“.',weg:'<p>Beide treffen: 0,9 · 0,9 = 0,81. Beide daneben: 0,1 · 0,1 = 0,01. Mindestens ein Treffer: 1 − 0,01 = 0,99.</p><p>Wird die Spielerin nach einem Fehlwurf nervös, beeinflusst der erste Wurf den zweiten.</p>'},
- ()=>{const z=Mathe.zuf,p=z(2,8),q=z(2,8),un=Math.random()<.5,s=un?0:(z(0,1)?1:-1)*z(2,Math.min(8,2*Math.min(p*q,p*(10-q),(10-p)*q,(10-p)*(10-q))-1)),a=2*p*q+s,A=20*p,B=20*q,d=Mathe.de;return{t:'Unabhängig oder nicht?',x:'<p>200 Personen wurden befragt.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,A-a,A],['~A',B-a,200-A-B+a,200-A],['Summe',B,200-B,200]]),f:[{l:'P(A) · P(B) =',art:'p',a:p*q/100},{l:'P(A∩B) =',art:'p',a:a/200},{l:'A und B sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:un?0:1}],tipp:'Teile die Anzahlen zuerst durch 200.',weg:'P(A) · P(B) = '+d(p/10)+' · '+d(q/10)+' = '+d(p*q/100)+'. P(A∩B) = {'+a+'/200} = '+d(a/200)+'. '+(un?'Die Werte sind gleich, also sind A und B unabhängig.':'Die Werte sind verschieden, also sind A und B abhängig.')}}
+ ()=>{const W=Mathe.weg,z=Mathe.zuf,p=z(2,8),q=z(2,8),un=Math.random()<.5,s=un?0:(z(0,1)?1:-1)*z(2,Math.min(8,2*Math.min(p*q,p*(10-q),(10-p)*q,(10-p)*(10-q))-1)),a=2*p*q+s,A=20*p,B=20*q,d=Mathe.de;return{t:'Unabhängig oder nicht?',x:'<p>200 Personen wurden befragt.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,A-a,A],['~A',B-a,200-A-B+a,200-A],['Summe',B,200-B,200]]),f:[{l:'P(A) · P(B) =',art:'p',a:p*q/100},{l:'P(A∩B) =',art:'p',a:a/200},{l:'A und B sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:un?0:1}],tipp:'Teile die Anzahlen zuerst durch 200.',weg:W.T('a','Teile die Randsummen durch 200 und multipliziere.')+W.R('P(A) = {'+A+'/200}','= '+d(p/10))+W.R('P(B) = {'+B+'/200}','= '+d(q/10))+W.R('P(A) · P(B) = '+d(p/10)+' · '+d(q/10),'= '+d(p*q/100),Mathe.pz(p*q/100))+W.T('b')+W.R(W.an('P(A∩B)',a,200))+W.T('c','Vergleiche beide Werte: Sie sind '+(un?'gleich':'verschieden')+'.')+W.A('A und B sind stochastisch '+(un?'unabhängig':'abhängig')+'.')}}
 ]);
 Mathe.arbeitsblatt(Mathe.blaetter['stochastische-unabhaengigkeit']);
 </script>

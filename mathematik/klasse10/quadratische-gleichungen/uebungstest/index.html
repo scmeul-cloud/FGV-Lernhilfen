@@ -24,6 +24,7 @@
 </header>
 <main class="wrap">
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Quadratische Gleichungen</a> › Übungstest</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../probleme-loesen/index.html"><small>← Vorheriger Abschnitt</small>Probleme lösen mit quadratischen Gleichungen</a></nav>
   <h1><mark>Übungstest</mark>: Quadratische Gleichungen</h1>
   <section class="box auftrag" id="aufgaben">
     <h2>So geht es</h2>
@@ -34,8 +35,9 @@
     </ol>
   </section>
   <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
-  <div id="test"></div>
   <section id="blatt"></section>
+  <div id="test"></div>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../probleme-loesen/index.html"><small>← Vorheriger Abschnitt</small>Probleme lösen mit quadratischen Gleichungen</a></nav>
 </main>
 <footer>
   <div class="wrap">
@@ -49,7 +51,7 @@
 <script>
 (()=>{
 const F=['Darstellungsformen','../darstellungsformen/index.html'],G=['Grafisch lösen','../grafisch-loesen/index.html'],E=['Einfache Gleichungen','../einfache-gleichungen/index.html'],V=['Linearfaktorzerlegung','../linearfaktorzerlegung/index.html'],P=['pq-Formel','../loesungsformel/index.html'],S=['Probleme lösen','../probleme-loesen/index.html'];
-const{de,term,graph}=Mathe,mi=n=>n<0?'('+de(n)+')':de(n),pm=n=>(n<0?'− ':'+ ')+de(Math.abs(n)),kl=n=>'(x '+pm(n)+')',
+const{de,term,graph,weg:W}=Mathe,mi=n=>n<0?'('+de(n)+')':de(n),pm=n=>(n<0?'− ':'+ ')+de(Math.abs(n)),kl=n=>'(x '+pm(n)+')',
   menge=(...z)=>'L = ❴'+z.sort((a,b)=>a-b).map(x=>de(x)).join('; ')+'❵',lsg=(k,a,l,tol)=>({l:l||'Lösungsmenge',art:'L',a,k,tol});
 Mathe.test('test',3,v=>{
   const d=[3,-2,5][v],w=[2,3,1][v],e=-w*w, d2=[-3,4,-5][v],e2=[2,-6,3][v],c2=d2*d2+e2, [r,s]=[[-3,2],[-2,4],[-1,4]][v],
@@ -59,25 +61,25 @@ Mathe.test('test',3,v=>{
     dl=[3,4,6][v],b=[8,9,7][v],A=b*(b+dl),t1=[3,5,7][v],tm=(t1-1)/2,hm=5*(tm+1)*(tm+1);
   return[
   {thema:F,t:'Scheitelpunktform',x:'<p>Gegeben ist f(x) = '+kl(-d)+'² '+pm(e)+'.</p>',f:[{l:'x-Koordinate des Scheitelpunkts',art:'n',a:d},{l:'y-Koordinate des Scheitelpunkts',art:'n',a:e},{l:'y-Achsenabschnitt',art:'n',a:d*d+e},lsg([1,-2*d,d*d+e],[d-w,d+w],'Alle Nullstellen')],
-   weg:'<p>Der Scheitelpunkt ist S('+de(d)+'|'+de(e)+').</p><p>y-Achsenabschnitt: f(0) = '+mi(-d)+'² '+pm(e)+' = '+de(d*d+e)+'.</p><p>Nullstellen: '+kl(-d)+'² = '+w*w+', also x '+pm(-d)+' = '+w+' oder x '+pm(-d)+' = −'+w+'. Die Nullstellen sind '+de(d-w)+' und '+de(d+w)+'.</p>'},
+   weg:W.T('a und b','Lies den Scheitelpunkt ab. In der Klammer drehst du das Vorzeichen um.')+W.A('Der Scheitelpunkt ist S('+de(d)+'|'+de(e)+').')+W.T('c','Setze x = 0 ein.')+W.R('f(0) = (0 '+pm(-d)+')² '+pm(e),'= '+d*d+' '+pm(e),'= '+de(d*d+e))+W.A('Der y-Achsenabschnitt ist '+de(d*d+e)+'.')+W.T('d','Setze f(x) gleich null.')+W.R(kl(-d)+'² '+pm(e)+' = 0 | '+W.gegen(e*-1).replace(/^./,e<0?'+':'−'),kl(-d)+'² = '+w*w+' | √')+W.R('x '+pm(-d)+' = '+w+' | '+W.gegen(d),'x_1 = '+de(d+w))+W.R('x '+pm(-d)+' = −'+w+' | '+W.gegen(d),'x_2 = '+de(d-w))+W.A('Die Nullstellen sind '+de(d-w)+' und '+de(d+w)+'.')},
   {thema:F,t:'Quadratisch ergänzen',x:'<p>Bringe f(x) = '+term(1,-2*d2,c2)+' in die Form f(x) = (x − d)² + e.</p>',f:[{l:'d =',art:'n',a:d2},{l:'e =',art:'n',a:e2}],
-   weg:'<p>f(x) = '+term(1,-2*d2,0)+' + '+d2*d2+' − '+d2*d2+' '+pm(c2)+' = '+kl(-d2)+'² '+pm(e2)+'. Also d = '+de(d2)+' und e = '+de(e2)+'.</p>'},
+   weg:W.P('Halbiere die Zahl vor x und quadriere das Ergebnis. Addiere diese Zahl und ziehe sie gleich wieder ab.')+W.R(2*Math.abs(d2)+' : 2 = '+Math.abs(d2),Math.abs(d2)+'² = '+d2*d2)+W.R('f(x) = '+term(1,-2*d2,c2),'= '+term(1,-2*d2,0)+' + '+d2*d2+' − '+d2*d2+' '+pm(c2),'= '+kl(-d2)+'² − '+d2*d2+' '+pm(c2),'= '+kl(-d2)+'² '+pm(e2))+W.P('Vergleiche mit (x − d)² + e.')+W.R('d = '+de(d2))+W.R('e = '+de(e2))},
   {thema:G,t:'Am Graphen lösen',x:'<p>Das Bild zeigt den Graphen von f(x) = '+term(1,-r-s,r*s)+'. Löse die Gleichung f(x) = 0. Forme sie außerdem zu x² = mx + n um.</p>'+graph({x:[-5,6],y:[-10,5],v:.6,sy:2,k:[[1,-r-s,r*s]],alt:'Parabel, deren Nullstellen abgelesen werden sollen'}),f:[lsg([1,-r-s,r*s],[r,s]),{l:'m =',art:'n',a:r+s},{l:'n =',art:'n',a:-r*s}],
-   weg:'<p>Die Parabel schneidet die x-Achse bei '+de(r)+' und '+de(s)+', also '+menge(r,s)+'.</p><p>Umgestellt: x² = '+term(0,r+s,-r*s)+', also m = '+de(r+s)+' und n = '+de(-r*s)+'.</p>'},
+   weg:W.T('a','Lies ab, wo die Parabel die x-Achse schneidet.')+W.R('x_1 = '+de(r))+W.R('x_2 = '+de(s))+W.R(menge(r,s))+W.T('b und c','Stelle die Gleichung um, bis x² allein steht.')+W.R(term(1,-r-s,r*s)+' = 0 | '+W.gegen(-r*s),term(1,-r-s,0)+' = '+de(-r*s)+' | '+W.gegen(r+s).replace(/^(.) 1?$/,'$1 ').replace(/^./,r+s<0?'−':'+')+'x','x² = '+term(0,r+s,-r*s))+W.R('m = '+de(r+s))+W.R('n = '+de(-r*s))},
   {thema:E,t:'Einfache Gleichungen',x:'<p>Bestimme jeweils die Lösungsmenge.</p>',f:[lsg([a4,0,-a4*n4*n4],[-n4,n4],term(a4,0,-a4*n4*n4)+' = 0'),lsg([a5,-a5*n5,0],[0,n5],term(a5,-a5*n5,0)+' = 0')],
-   weg:'<p>x² = '+n4*n4+', also '+menge(-n4,n4)+'.</p><p>'+(a5>1?a5:'')+'x · '+kl(-n5)+' = 0, also x = 0 oder x = '+de(n5)+': '+menge(0,n5)+'.</p>'},
+   weg:W.T('a','Stelle nach x² um und ziehe die Wurzel.')+W.R(term(a4,0,-a4*n4*n4)+' = 0 | + '+a4*n4*n4,a4+'x² = '+a4*n4*n4+' | : '+a4)+W.wurzel(n4*n4)+W.R(menge(-n4,n4))+W.T('b',a5>1?'Teile zuerst durch '+a5+' und klammere dann x aus.':'Klammere x aus.')+W.R(term(a5,-a5*n5,0)+' = 0'+(a5>1?' | : '+a5:''),a5>1&&term(1,-n5,0)+' = 0','x · '+kl(-n5)+' = 0')+W.produkt(0,n5)+W.R(menge(0,n5))},
   {thema:V,t:'Zwei Zahlen finden',x:'<p>Löse mit dem Satz von Vieta.</p>',f:[lsg([1,-g-h,g*h],[g,h],term(1,-g-h,g*h)+' = 0'),lsg([1,-g2-h2,g2*h2],[g2,h2],term(1,-g2-h2,g2*h2)+' = 0')],
-   weg:'<p>'+kl(-g)+' · '+kl(-h)+' = 0, also '+menge(g,h)+'.</p><p>'+kl(-g2)+' · '+kl(-h2)+' = 0, also '+menge(g2,h2)+'.</p>'},
+   weg:W.T('a')+W.vieta(g,h)+W.T('b')+W.vieta(g2,h2)},
   {thema:V,t:'Eine Gleichung bauen',x:'<p>Die Gleichung x² + px + q = 0 hat die Lösungen '+de(i)+' und '+de(j)+'.</p>',f:[{l:'p =',art:'n',a:-i-j},{l:'q =',art:'n',a:i*j}],
-   weg:'<p>'+kl(-i)+' · '+kl(-j)+' = '+term(1,-i-j,i*j)+'. Also p = '+de(-i-j)+' und q = '+de(i*j)+'.</p>'},
+   weg:W.P('Schreibe die Lösungen mit umgekehrtem Vorzeichen in die Linearfaktoren und multipliziere aus.')+W.R(kl(-i)+' · '+kl(-j)+' = x² '+pm(-j)+'x '+pm(-i)+'x '+pm(i*j),'= '+term(1,-i-j,i*j))+W.P('Vergleiche mit x² + px + q.')+W.R('p = '+de(-i-j))+W.R('q = '+de(i*j))},
   {thema:P,t:'pq-Formel',x:'<p>Löse '+term(1,p7,q7)+' = 0. Runde auf zwei Nachkommastellen.</p>',f:[lsg([1,p7,q7],[-p7/2-w7,-p7/2+w7],null,.0051)],
-   weg:'<p>x_1_/_2 = '+de(-p7/2)+' ± √{'+p7*p7/4+' '+pm(-q7)+'} = '+de(-p7/2)+' ± √{'+D7+'}</p><p>x_1 ≈ '+de(-p7/2+w7,2)+' und x_2 ≈ '+de(-p7/2-w7,2)+'</p>'},
+   weg:W.pq(p7,q7)+W.A('Die Lösungen sind ungefähr '+de(-p7/2-w7,2)+' und '+de(-p7/2+w7,2)+'.')},
   {thema:P,t:'Diskriminante',x:'<p>Untersuche zuerst '+term(1,p8,q8)+' = 0. Löse danach '+term(a9,-a9*(k+l),a9*k*l)+' = 0.</p>',f:[{l:'Diskriminante der ersten Gleichung',art:'n',a:D8},{l:'Anzahl ihrer Lösungen',art:'w',o:['keine','eine','zwei'],a:D8<0?0:D8?2:1},lsg([a9,-a9*(k+l),a9*k*l],[k,l],'Lösungsmenge der zweiten Gleichung')],
-   weg:'<p>D = '+mi(p8/2)+'² − '+mi(q8)+' = '+de(D8)+', also '+(D8<0?'keine Lösung':D8?'zwei Lösungen':'eine Lösung')+'.</p><p>Durch '+a9+' teilen: '+term(1,-k-l,k*l)+' = 0. Daraus folgt '+menge(k,l)+'.</p>'},
+   weg:W.T('a und b','Berechne die Diskriminante der ersten Gleichung.')+W.R('D = ({p/2})² − q','= ({'+de(p8)+'/2})² − '+mi(q8),'= '+p8*p8/4+' '+pm(-q8),'= '+de(D8))+W.A('D ist '+(D8<0?'negativ':D8?'positiv':'null')+'. Die erste Gleichung hat '+(D8<0?'keine Lösung':D8?'zwei Lösungen':'eine Lösung')+'.')+W.T('c','Teile die zweite Gleichung durch '+a9+'.')+W.R(term(a9,-a9*(k+l),a9*k*l)+' = 0 | : '+a9,term(1,-k-l,k*l)+' = 0')+W.pq(-k-l,k*l)},
   {thema:S,t:'Der Schulgarten',x:'<p>Ein rechteckiger Schulgarten ist '+dl+' m länger als breit. Er ist '+A+' m² groß.</p>',f:[{l:'Breite (in m)',art:'n',a:b},{l:'Länge (in m)',art:'n',a:b+dl}],
-   weg:'<p>x · (x + '+dl+') = '+A+', also '+term(1,dl,-A)+' = 0. Die Lösungen sind '+b+' und −'+(b+dl)+'.</p><p>Eine Länge ist nicht negativ. Der Garten ist '+b+' m breit und '+(b+dl)+' m lang.</p>'},
+   weg:W.P('x ist die Breite. Dann ist die Länge x + '+dl+'. Stelle die Gleichung für die Fläche auf.')+W.R('x · (x + '+dl+') = '+A,'x² + '+dl+'x = '+A+' | − '+A,term(1,dl,-A)+' = 0')+W.pq(dl,-A,'x',1)+W.P('Eine Länge ist nicht negativ. Berechne jetzt die Länge und mache die Probe.')+W.R(b+' + '+dl+' = '+(b+dl))+W.R(b+' · '+(b+dl)+' = '+A)+W.A('Der Schulgarten ist '+b+' m breit und '+(b+dl)+' m lang.')},
   {thema:S,t:'Die Modellrakete',x:'<p>Eine Modellrakete startet von einem Dach. Ihre Höhe über dem Boden nach t Sekunden ist etwa h(t) = '+term(-5,5*(t1-1),5*t1).replace(/x/g,'t')+' (in Metern).</p>',f:[{l:'Nach wie vielen Sekunden landet sie auf dem Boden?',art:'n',a:t1},{l:'Nach wie vielen Sekunden ist sie am höchsten?',art:'n',a:tm},{l:'Größte Höhe (in m)',art:'n',a:hm}],
-   weg:'<p>h(t) = 0, durch −5 geteilt: '+term(1,1-t1,-t1).replace(/x/g,'t')+' = 0. Die Lösungen sind '+t1+' und −1. Sie landet nach '+t1+' Sekunden.</p><p>Mitte der Nullstellen: (−1 + '+t1+') : 2 = '+de(tm)+'. h('+de(tm)+') = '+de(hm)+'. Die größte Höhe ist '+de(hm)+' m.</p>'}]});
+   weg:W.T('a','Am Boden ist die Höhe null.')+W.R(term(-5,5*(t1-1),5*t1).replace(/x/g,'t')+' = 0 | : (−5)',term(1,1-t1,-t1).replace(/x/g,'t')+' = 0')+W.pq(1-t1,-t1,'t',1)+W.P('Eine Zeit ist nicht negativ.')+W.A('Die Rakete landet nach '+t1+' Sekunden.')+W.T('b','Der höchste Punkt liegt genau in der Mitte zwischen den Nullstellen.')+W.R('t = (−1 + '+t1+') : 2','= '+(t1-1)+' : 2','= '+de(tm))+W.A('Nach '+(tm===1?'einer Sekunde':de(tm)+' Sekunden')+' ist sie am höchsten.')+W.T('c','Setze t = '+de(tm)+' ein.')+W.R('h('+de(tm)+') = −5 · '+de(tm)+'² + '+5*(t1-1)+' · '+de(tm)+' + '+5*t1,'= '+de(-5*tm*tm)+' + '+de(5*(t1-1)*tm)+' + '+5*t1,'= '+de(hm))+W.A('Die größte Höhe beträgt '+de(hm)+' m.')}]});
 })();
 Mathe.arbeitsblatt({test:true,titel:'Übungstest',thema:'Quadratische Gleichungen'});
 </script>

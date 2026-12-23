@@ -24,13 +24,14 @@
 </header>
 <main class="wrap">
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Daten und Wahrscheinlichkeit</a> › Statistiken beurteilen</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="vor" href="../vierfeldertafel/index.html"><small>Nächster Abschnitt →</small>Die Vierfeldertafel</a></nav>
   <h1>Statistiken <mark>beurteilen</mark></h1>
   <p>Grafiken können etwas anderes zeigen als die Zahlen dahinter. Hier lernst du, solche Tricks zu erkennen.</p>
   <section class="box auftrag" id="aufgaben">
     <h2>Deine Aufgaben</h2>
     <ol class="aufgaben">
       <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
-      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft oder auf dem <a href="#blatt">Arbeitsblatt</a> und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
       <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
     </ol>
   </section>
@@ -38,10 +39,11 @@
   <h2>Lernvideo</h2>
   <video controls playsinline preload="metadata" poster="poster.jpg" src="statistiken.mp4"></video>
 
+  <section id="blatt"></section>
+
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
-  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Eine <strong>Statistik</strong> fasst viele Daten übersichtlich zusammen. Oft wird sie mit einem Diagramm dargestellt, damit man das Ergebnis auf einen Blick erfasst. Genau das macht Diagramme aber auch anfällig für <strong>Manipulation</strong>: Die Zahlen stimmen, und trotzdem entsteht ein falscher Eindruck.</p>
@@ -67,7 +69,7 @@
     <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Der Sprechertext des Videos:</p>
     <p>Hallo! In diesem Video geht es um Statistiken. Du lernst drei Tricks kennen, mit denen Grafiken uns täuschen, und wie du sie durchschaust. Ein Schwimmbad zeigt seine Besucherzahlen in einem Säulendiagramm. Es sieht so aus, als wären die Zahlen stark gestiegen. Schau aber auf die Achse: Sie beginnt nicht bei 0, sondern bei 5000. Beginnt die Achse bei 0, sind die Säulen fast gleich hoch. In Wirklichkeit ist die Zahl nur von 5020 auf 5080 gestiegen. Das sind etwa 1,2 %. Ein Verein hat seine Einnahmen verdoppelt: von 1000 € auf 2000 €. In der Grafik wird dafür ein Quadrat mit doppelter Seitenlänge gezeichnet. Die Fläche ist dann aber viermal so groß. Bei einem Würfel mit doppelter Kantenlänge ist das Volumen sogar achtmal so groß. Die Einnahmen haben sich nur verdoppelt. Das Bild übertreibt also. Eine Werbung behauptet: 100 % unserer Kunden sind zufrieden! Das klingt super. Gefragt wurden aber nur 3 Personen. Die Anzahl der Befragten heißt Stichprobenumfang. Bei einer kleinen Stichprobe spielt der Zufall eine große Rolle. Je größer der Stichprobenumfang, desto kleiner sind die zufälligen Schwankungen. Achte also immer darauf, wie viele Personen befragt wurden. Mit fünf Fragen prüfst du jede Statistik. Wer hat die Grafik gemacht, und welches Ziel steckt dahinter? Beginnt die Achse bei 0, und sind die Abstände gleich? Passen Längen, Flächen und Volumen zu den Zahlen? Wie groß ist der Stichprobenumfang? Woher stammen die Daten? Jetzt bist du dran: Löse die Aufgaben unter dem Video!</p>
   </section>
-  <p><a class="btn" href="../vierfeldertafel/index.html">Weiter: Die Vierfeldertafel</a></p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="vor" href="../vierfeldertafel/index.html"><small>Nächster Abschnitt →</small>Die Vierfeldertafel</a></nav>
 </main>
 <footer>
   <div class="wrap">
@@ -97,7 +99,7 @@ Mathe.uebungen('liste',[
  {t:'Schlagzeilen prüfen',x:'Verein A zählte im letzten Jahr 2 Verletzte und in diesem Jahr 4. Verein B zählte erst 200 und dann 220 Verletzte. Eine Zeitung schreibt: „Verletzungen bei Verein A explodieren!“',
   f:[{l:'Um wie viel Prozent stieg die Zahl bei Verein A?',art:'p',a:1},{l:'Um wie viel Prozent stieg die Zahl bei Verein B?',art:'p',a:.1},{l:'Wie viele Verletzte kamen bei Verein B dazu?',art:'n',a:20},{l:'Warum ist die Schlagzeile irreführend?',art:'w',o:['Die Prozentzahl ist falsch berechnet.','Bei sehr kleinen Zahlen ergibt schon ein kleiner Zuwachs einen hohen Prozentsatz.','Prozentzahlen darf man in Zeitungen nicht verwenden.'],a:1}],
   tipp:'Teile jeweils die Zunahme durch den alten Wert.',weg:'<p>A: {2/2} = 1 = 100 %. B: {20/200} = 0,1 = 10 %. Bei B kamen 20 Verletzte dazu, bei A nur 2.</p><p>Der hohe Prozentsatz bei A entsteht nur, weil der Grundwert so klein ist.</p>'},
- ()=>{const a=Mathe.zuf(4,40)*50,p=Mathe.zuf(1,12),b=a+a*p/100;return{t:'Anstieg berechnen',x:'Ein Diagramm zeigt einen scheinbar riesigen Anstieg von '+Mathe.de(a)+' auf '+Mathe.de(b)+'.',f:[{l:'Um wie viel Prozent ist der Wert wirklich gestiegen?',art:'p',a:p/100}],tipp:'Teile die Zunahme durch den alten Wert.',weg:'Zunahme: '+Mathe.de(b)+' − '+Mathe.de(a)+' = '+Mathe.de(b-a)+'. Anteil: {'+Mathe.de(b-a)+'/'+Mathe.de(a)+'} = '+Mathe.de(p/100)+' = '+p+' %.'}}
+ ()=>{const W=Mathe.weg,a=Mathe.zuf(4,40)*50,p=Mathe.zuf(1,12),b=a+a*p/100;return{t:'Anstieg berechnen',x:'Ein Diagramm zeigt einen scheinbar riesigen Anstieg von '+Mathe.de(a)+' auf '+Mathe.de(b)+'.',f:[{l:'Um wie viel Prozent ist der Wert wirklich gestiegen?',art:'p',a:p/100}],tipp:'Teile die Zunahme durch den alten Wert.',weg:W.P('Berechne zuerst die Zunahme und teile sie dann durch den alten Wert.')+W.R('Zunahme = '+Mathe.de(b)+' − '+Mathe.de(a),'= '+Mathe.de(b-a))+W.R(W.an('Anstieg',b-a,a))+W.A('Der Wert ist nur um '+p+' % gestiegen.')}}
 ]);
 Mathe.arbeitsblatt(Mathe.blaetter['statistiken']);
 </script>

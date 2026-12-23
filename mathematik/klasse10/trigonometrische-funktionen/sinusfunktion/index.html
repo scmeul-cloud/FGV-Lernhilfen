@@ -103,8 +103,8 @@ Mathe.uebungen('liste',[
  {t:'Stellen zu einem Wert',rad:1,x:'<p>Gesucht sind Stellen x im Bogenmaß mit sin(x) = 0,6.</p>',
   f:[nr('kleinste positive Stelle',Math.asin(.6)),nr('zweite Stelle',Math.PI-Math.asin(.6)),nr('dritte Stelle',2*Math.PI+Math.asin(.6))],
   tipp:'Nutze sin^{−1} im Modus RAD. Die zweite Stelle ist π − x_1. Für die dritte addierst du 2π zur ersten.',weg:W.T('a')+W.R('sin(x) = 0,6 | sin^{−1}','x_1 = sin^{−1}(0,6)','≈ 0,64')+W.T('b','Der Bogen ist symmetrisch. Rechne im Taschenrechner mit dem genauen Wert für x_1.')+W.R('x_2 = π − x_1','= π − sin^{−1}(0,6)','≈ 2,5')+W.T('c','Nach 2π wiederholt sich der Wert.')+W.R('x_3 = x_1 + 2π','= sin^{−1}(0,6) + 2π','≈ 6,93')},
- ()=>{const z=Mathe.zuf;if(z(0,1)){const g=15*z(1,23);return{t:'In das Bogenmaß umrechnen',x:'<p>Rechne '+g+'° in das Bogenmaß um.</p>',f:[nr('Bogenmaß',g*Math.PI/180)],tipp:'Multipliziere mit {π/180°} und kürze.',weg:W.bogen(g)}}
-  const x=z(2,62)/10;return{t:'In das Gradmaß umrechnen',rad:1,x:'<p>Rechne das Bogenmaß '+d(x)+' in das Gradmaß um.</p>',f:[na('Gradmaß (in °)',x*180/Math.PI)],tipp:'Multipliziere mit {180°/π}.',weg:W.grad(x)}}
+ ()=>{const z=Mathe.zuf;if(z(0,1)){const g=15*z(1,23);return{t:'In das Bogenmaß umrechnen',x:'<p>Rechne '+g+'° in das Bogenmaß um.</p>',f:[nr('Bogenmaß',g*Math.PI/180)],tipp:'Multipliziere mit {π/180°} und kürze.',weg:W.bogen(g)+W.A('Das Bogenmaß ist etwa '+d(g*Math.PI/180,2)+'.')}}
+  const x=z(2,62)/10;return{t:'In das Gradmaß umrechnen',rad:1,x:'<p>Rechne das Bogenmaß '+d(x)+' in das Gradmaß um.</p>',f:[na('Gradmaß (in °)',x*180/Math.PI)],tipp:'Multipliziere mit {180°/π}.',weg:W.grad(x)+W.A('Der Winkel ist '+et(x*180/Math.PI,1)+'° groß.')}}
 ]);
 Mathe.arbeitsblatt(Mathe.blaetter['sinusfunktion']);
 </script>

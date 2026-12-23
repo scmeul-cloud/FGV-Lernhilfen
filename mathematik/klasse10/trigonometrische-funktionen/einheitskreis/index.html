@@ -101,8 +101,8 @@ Mathe.uebungen('liste',[
  {t:'Ein negativer Sinus',x:'<p>Für welche Winkel zwischen 0° und 360° gilt sin(α) = −0,5?</p>',
   f:[n('kleinerer Winkel (in °)',210),n('größerer Winkel (in °)',330)],
   tipp:'Der Taschenrechner zeigt einen negativen Winkel. Zähle 360° dazu.',weg:W.zweiS(-.5)+W.A('Die Winkel sind 210° und 330° groß.')},
- ()=>{const z=Mathe.zuf,v=z(1,9)/10,k=z(0,1);if(k){const a=W.au('cos',v);return{t:'Kosinuswert gegeben',x:'<p>Für welche Winkel zwischen 0° und 360° gilt cos(α) = '+d(v)+'?</p>',f:[na('kleinerer Winkel (in °)',a),na('größerer Winkel (in °)',360-a)],tipp:'Nutze cos^{−1} und rechne danach 360° minus diesen Winkel.',weg:W.zweiC(v)}}
-  const a=W.au('sin',v);return{t:'Sinuswert gegeben',x:'<p>Für welche Winkel zwischen 0° und 360° gilt sin(α) = '+d(v)+'?</p>',f:[na('kleinerer Winkel (in °)',a),na('größerer Winkel (in °)',180-a)],tipp:'Nutze sin^{−1} und rechne danach 180° minus diesen Winkel.',weg:W.zweiS(v)}}
+ ()=>{const z=Mathe.zuf,v=z(1,9)/10,k=z(0,1);if(k){const a=W.au('cos',v);return{t:'Kosinuswert gegeben',x:'<p>Für welche Winkel zwischen 0° und 360° gilt cos(α) = '+d(v)+'?</p>',f:[na('kleinerer Winkel (in °)',a),na('größerer Winkel (in °)',360-a)],tipp:'Nutze cos^{−1} und rechne danach 360° minus diesen Winkel.',weg:W.zweiC(v)+W.A('Die Winkel sind '+et(a,1)+'° und '+d(360-a,1)+'° groß.')}}
+  const a=W.au('sin',v);return{t:'Sinuswert gegeben',x:'<p>Für welche Winkel zwischen 0° und 360° gilt sin(α) = '+d(v)+'?</p>',f:[na('kleinerer Winkel (in °)',a),na('größerer Winkel (in °)',180-a)],tipp:'Nutze sin^{−1} und rechne danach 180° minus diesen Winkel.',weg:W.zweiS(v)+W.A('Die Winkel sind '+et(a,1)+'° und '+d(180-a,1)+'° groß.')}}
 ]);
 Mathe.arbeitsblatt(Mathe.blaetter['einheitskreis']);
 </script>

@@ -102,13 +102,13 @@ const Mathe=(()=>{
   // Felder einer Aufgabe aufbauen; liefert Liste {f,ein,meld}
   let nr=0;
   function felder(a,ziel){const liste=[];
-    for(const f of a.f){
-      if(f.tafel){const box=document.createElement('div');box.className='breit';let h='<table class="vft">';const q=[];
+    for(const[i,f]of a.f.entries()){const nummer=a.f.length>1?`<strong>${'abcdefgh'[i]})</strong> `:''; // a), b), c) wie im Rechenweg
+      if(f.tafel){const box=document.createElement('div');box.className='breit';let h=(nummer?`<p>${nummer}Fülle die Tafel aus.</p>`:'')+'<table class="vft">';const q=[];
         f.tafel.forEach((r,i)=>{h+='<tr>';r.forEach((v,j)=>{if(!i||!j)h+=`<th>${m(v)}</th>`;else if(typeof v==='object'){q.push([v,f.tafel[i][0],f.tafel[0][j]]);h+='<td><input type="text" autocomplete="off" autocapitalize="off"></td>'}else h+=`<td>${m(v)}</td>`});h+='</tr>'});
         box.innerHTML=h+'</table>';ziel.append(box);const meld=document.createElement('p');meld.className='meld';meld.setAttribute('role','status');ziel.append(meld);
         box.querySelectorAll('input').forEach((ein,k)=>{const w=t=>t.replace('~','nicht ');ein.setAttribute('aria-label',`Zeile ${w(q[k][1])}, Spalte ${w(q[k][2])}`);liste.push({f:{art:f.art,a:q[k][0].a},ein,meld,tafel:true})});continue}
       const d=document.createElement('div');d.className='feld';const id='f'+(++nr);
-      d.innerHTML=`<label for="${id}">${m(f.l)}</label>`+(f.art==='w'?`<select id="${id}"><option value="">bitte wählen</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`:`<input id="${id}" type="text" autocomplete="off" autocapitalize="off">`)+'<span class="meld" role="status"></span>';
+      d.innerHTML=`<label for="${id}">${nummer}${m(f.l)}</label>`+(f.art==='w'?`<select id="${id}"><option value="">bitte wählen</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`:`<input id="${id}" type="text" autocomplete="off" autocapitalize="off">`)+'<span class="meld" role="status"></span>';
       if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
         const sel=d.querySelector('select'),g=document.createElement('div');g.className='wahl';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',d.querySelector('label').textContent);d.classList.add('lang');sel.hidden=true;
         f.o.forEach((o,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="${id}"> <span>${m(o)}</span>`;l.firstChild.addEventListener('change',()=>{sel.value=i;sel.classList.remove('gut','falsch')});g.append(l)});sel.after(g)}

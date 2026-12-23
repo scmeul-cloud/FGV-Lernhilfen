@@ -72,3 +72,4 @@ select.falsch+.wahl label:has(:checked){border-color:var(--warn);background:ligh
 select:disabled+.wahl{pointer-events:none}
 @media(max-width:600px){.feld{grid-template-columns:minmax(0,1fr)}.feld select{width:100%}.vft th,.vft td{min-width:58px;padding:4px}.vft th{font-size:16px}.vft input{width:3.6em}}
 [hidden]{display:none!important}
+@media(max-width:600px){.rech td{font-size:.94em}.rech td:nth-child(2){padding:3px 6px}.rech td:last-child{padding-left:12px}.rech b{margin-right:4px}}

@@ -4,11 +4,12 @@
    die eine Aufgabe mit neuen Zufallszahlen liefert.
    Felder: {l:Beschriftung, a:Lösung, art:'p' (Wahrscheinlichkeit/Anteil) | 'n' (Zahl) | 'w' (Auswahl, o:[…], a:Nummer)}
    oder art:'L' (Lösungsmenge, a:[…]; Eingabe wie −3; 5 oder „keine“; k:[a,b,c] = Gleichung ax²+bx+c=0 zum Nachprüfen). tol = erlaubte Abweichung bei gerundeten Werten.
-   Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern, ‹SA′› = Strecke von S bis A′ (Strich darüber).
+   Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern, ‹SA′› = Strecke von S bis A′ (Strich darüber),
+   ^x und ^{−2} = hochgestellt, _{0,8} = lang tiefgestellt, √^3{…} = dritte Wurzel.
    oder {tafel:[[…]], art} mit Zahlen; Eingabefelder stehen dort als {a:Lösung}. */
 const Mathe=(()=>{
-  const m=s=>String(s).replace(/(<strong>[a-f]\)<\/strong>) <\/p><p>/g,'$1 ').replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
-    .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>').replace(/‹([^›]*)›/g,'<span class="q">$1</span>').replace(/′/g,"'");
+  const m=s=>String(s).replace(/(<strong>[a-f]\)<\/strong>) <\/p><p>/g,'$1 ').replace(/√\^(\w)\{/g,'<sup class="wi">$1</sup>√{').replace(/√\^(\w)/g,'<sup class="wi">$1</sup>√').replace(/\^\{([^{}]*)\}/g,(_,a)=>'⟦'+a.replace(/\//g,'⁄')+'⟧').replace(/\^(\w)/g,'⟦$1⟧').replace(/_\{([^{}]*)\}/g,'⦅$1⦆').replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
+    .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>').replace(/‹([^›]*)›/g,'<span class="q">$1</span>').replace(/′/g,"'").replace(/⟦/g,'<sup>').replace(/⟧/g,'</sup>').replace(/⁄/g,'/').replace(/⦅/g,'<sub>').replace(/⦆/g,'</sub>');
   const de=(x,n=4)=>String(+x.toFixed(n)).replace('.',',').replace('-','−');
   const pz=x=>{const v=+(x*100+1e-9).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
   /* Rechenwege Schritt für Schritt (Mathe.weg):
@@ -38,7 +39,9 @@ const Mathe=(()=>{
     const wurzel=(n,v='x')=>{const w=Math.sqrt(n),g=glatt(w),z=g?'=':'≈';return R(`${v}² = ${de(n)} | √`)+P('Es gibt eine positive und eine negative Lösung.')+(g?R(`${v}_1 = √{${de(n)}}`,`= ${de(w)}`)+R(`${v}_2 = −√{${de(n)}}`,`= ${de(-w)}`):R(`${v}_1 = √{${de(n)}}`,`${z} ${de(w,2)}`)+R(`${v}_2 = −√{${de(n)}}`,`${z} ${de(-w,2)}`))};
     // Verhältnisgleichung {x/c} = {n/d} lösen: beide Seiten mal c
     const vg=(c,n,d,v='x')=>{const q=n/d;return R(`{${v}/${de(c)}} = {${de(n)}/${de(d)}} | · ${de(c)}`,`${v} = {${de(n)}/${de(d)}} · ${de(c)}`,glatt(q)&&n%d!==0||q===Math.round(q)?`= ${de(q)} · ${de(c)}`:`= {${de(+(n*c).toFixed(6))}/${de(d)}}`,ist(q*c,2))};
-    return{vg,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
+    // Logarithmus berechnen: v = log_a(b), umgerechnet auf Basis 10
+    const lo=(a,b,v='x')=>{const x=Math.log(b)/Math.log(a);return[`${v} = log_{${de(a)}}(${de(b)})`,`= {log(${de(b)})/log(${de(a)})}`,ist(x,2)]};
+    return{vg,lo,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
   function lesen(s){
@@ -85,12 +88,12 @@ const Mathe=(()=>{
     return`<svg class="bild" viewBox="0 0 540 290" role="img" aria-label="${o.alt}">${g}<path d="M64 24V250H528" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
   // Term a·x² + b·x + c als Text
   function term(a,b,c){const g=(k,x,erst)=>k?((k<0?(erst?'−':' − '):erst?'':' + ')+(Math.abs(k)===1&&x?'':de(Math.abs(k)))+x):'';const t=g(a,'x²',true);return(t+g(b,'x',!t)+g(c,'',!t&&!b))||'0'}
-  // Koordinatensystem mit Graphen: x,y = Bereiche, k = Liste aus [a,b,c], punkte = [[x,y,Text]]
+  // Koordinatensystem mit Graphen: x,y = Bereiche, k = Liste aus [a,b,c], fn = Liste aus [Funktion, Farbe 0/1], nx/ny = Achsennamen, punkte = [[x,y,Text]]
   function graph(o){const[xa,xb]=o.x,[ya,yb]=o.y,B=540,u=(B-20)/(xb-xa),v=o.v?u*o.v:u,H=(yb-ya)*v+20,X=a=>10+(a-xa)*u,Y=b=>10+(yb-b)*v,sy=o.sy||1,id='g'+(++gnr);let g='',z='';
     for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${de(a)}</text>`}
     for(let b=Math.ceil(ya/sy)*sy;b<=yb;b+=sy){g+=`<path d="M10 ${Y(b)}H${B-10}" stroke="currentColor" opacity=".18"/>`;if(b&&b<yb)z+=`<text x="${X(0)-7}" y="${Y(b)+6}" text-anchor="end">${de(b)}</text>`}
-    g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">x</text><text x="${X(0)+10}" y="18">y</text>`;
-    let q='';(o.k||[]).forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
+    g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">${o.nx||'x'}</text><text x="${X(0)+10}" y="18">${o.ny||'y'}</text>`;
+    let q='';(o.fn||[]).forEach(([f,i])=>{let d='';for(let j=0;j<=160;j++){const x=xa+(xb-xa)*j/160,y=f(x);if(y<ya-1||y>yb+(yb-ya))continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});(o.k||[]).forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
     (o.fig||[]).forEach(([p,f,n])=>{const w=['var(--chem)','currentColor'][f],mx=p.reduce((a,c)=>a+c[0],0)/p.length,my=p.reduce((a,c)=>a+c[1],0)/p.length;q+=`<path d="${[...p,p[0]].map(([a,b],i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(b).toFixed(1)).join('')}" fill="none" stroke="${w}" stroke-width="3.5"/>`;
       p.forEach(([a,b],i)=>{const l=Math.hypot(a-mx,b-my)||1;q+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="4.5" fill="${w}"/>`;z+=`<text x="${(X(a)+(a-mx)/l*19).toFixed(1)}" y="${(Y(b)-(b-my)/l*19+6).toFixed(1)}" text-anchor="middle" font-weight="700">${n[i]}</text>`})});
     (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="var(--chem)"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
@@ -137,7 +140,7 @@ const Mathe=(()=>{
         box.querySelectorAll('input').forEach((ein,k)=>{const w=t=>t.replace('~','nicht ');ein.setAttribute('aria-label',`Zeile ${w(q[k][1])}, Spalte ${w(q[k][2])}`);liste.push({f:{art:f.art,a:q[k][0].a},ein,meld,tafel:true})});continue}
       const d=document.createElement('div');d.className='feld';const id='f'+(++nr);
       d.innerHTML=`<label for="${id}">${nummer}${m(f.l)}</label>`+(f.art==='w'?`<select id="${id}"><option value="">bitte wählen</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`:`<input id="${id}" type="text" autocomplete="off" autocapitalize="off">`)+'<span class="meld" role="status"></span>';
-      if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{‹]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
+      if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{‹^]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
         const sel=d.querySelector('select'),g=document.createElement('div');g.className='wahl';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',d.querySelector('label').textContent);d.classList.add('lang');sel.hidden=true;
         f.o.forEach((o,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="${id}"> <span>${m(o)}</span>`;l.firstChild.addEventListener('change',()=>{sel.value=i;sel.classList.remove('gut','falsch')});g.append(l)});sel.after(g)}
       ziel.append(d);liste.push({f,ein:d.querySelector('select,input'),meld:d.querySelector('.meld')})}

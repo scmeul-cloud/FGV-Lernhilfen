@@ -27,6 +27,7 @@
         aus.push({w:w+.6,o:m+.5+z.o+z.u,u:e.o+e.u+.5-m,z:(x,y)=>{x+=.3;z.z(x+(w-z.w)/2,y-m-.5-z.u);e.z(x+(w-e.w)/2,y-m+.5+e.o);d.setDrawColor(s.farbe||TINTE);d.setLineWidth(.25);d.line(x,y-m,x+w,y-m)}});return}
       if(kl.contains('wz')){const i=reihe(zeile(n,s)),v=s.g*PT*.5;aus.push({w:v+i.w+1.4,o:i.o+.7,u:i.u,z:(x,y)=>{x+=.8;d.setDrawColor(s.farbe||TINTE);d.setLineWidth(.28);const h=y-i.o-.4,b=y+i.u*.6;d.lines([[v*.25,-.5],[v*.35,b-y+1.2],[v*.4,h-b]],x,y-.7);d.line(x+v,h,x+v+i.w+.5,h);i.z(x+v+.2,y)}});return}
       if(n.tagName==='SUB'){const i=reihe(zeile(n,{...s,g:s.g*.7})),t=s.g*PT*.2;aus.push({w:i.w+.2,o:i.o-t,u:i.u+t,z:(x,y)=>i.z(x,y+t)});return}
+      if(n.tagName==='SUP'){const i=reihe(zeile(n,{...s,g:s.g*.7})),t=s.g*PT*(kl.contains('wi')?.4:.36);aus.push({w:i.w+(kl.contains('wi')?-.5:.2),o:i.o+t,u:0,z:(x,y)=>i.z(x,y-t)});return}
       if(n.tagName==='BR'){aus.push({umbruch:true,w:0});return}
       const t={...s};if(kl.contains('q'))t.strich=true;if(n.tagName==='STRONG'||n.tagName==='DT')t.fett=true;
       n.childNodes.forEach(c=>knoten(c,t,aus))}

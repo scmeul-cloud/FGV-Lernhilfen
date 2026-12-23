@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wachstum und Wachstumsfaktor · Interaktive Übungen</title>
+<meta name="claude:search" content="Mathematik Klasse 10, Exponentielles Wachstum: Wachstum und Wachstumsfaktor. Lernvideo, Erklärtext, Übungsaufgaben mit direkter Kontrolle, Rechenwege und Glossar. Lineares und exponentielles Wachstum unterscheiden, mit dem Wachstumsfaktor rechnen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Exponentielles Wachstum</a> › Wachstum und Wachstumsfaktor</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="vor" href="../exponentialfunktionen/index.html"><small>Nächster Abschnitt →</small>Exponentialfunktionen</a></nav>
+  <h1>Wachstum und <mark>Wachstumsfaktor</mark></h1>
+  <p>Taschengeld, Sparkonto oder der Wert eines E-Bikes: Hier lernst du zwei Arten von Wachstum kennen und rechnest mit dem Wachstumsfaktor.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Deine Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft oder auf dem <a href="#blatt">Arbeitsblatt</a> und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
+    </ol>
+  </section>
+
+  <h2>Lernvideo</h2>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="wachstum-und-wachstumsfaktor.mp4"></video>
+
+  <section id="blatt"></section>
+
+  <h2 id="uebungen">Übungsaufgaben</h2>
+  <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Einheiten musst du nicht dazuschreiben. Dezimalzahlen schreibst du mit Komma, zum Beispiel 1,05. Runde auf zwei Nachkommastellen, wenn nichts anderes dabeisteht.</p>
+  <div id="liste"></div>
+
+  <h2 id="nachlesen">Zum Nachlesen</h2>
+  <p>Wächst eine Größe in jedem Schritt um den gleichen <strong>Summanden</strong>, heißt das <strong>lineares Wachstum</strong>. Wächst sie in jedem Schritt um den gleichen <strong>Faktor</strong>, heißt das <strong>exponentielles Wachstum</strong>. Das passiert immer dann, wenn sich eine Größe regelmäßig um den gleichen Prozentsatz ändert.</p>
+  <p>Den Prozentsatz nennt man <strong>Wachstumsrate</strong> p. Daraus berechnest du den <strong>Wachstumsfaktor</strong> q. Bei einer <strong>Zunahme</strong> rechnest du q = 1 + p, bei einer <strong>Abnahme</strong> rechnest du q = 1 − p. Kommen zum Beispiel jedes Jahr 5 % dazu, ist q = 1 + 0,05 = 1,05.</p>
+  <figure><img src="bild-1.jpg" alt="Graph einer exponentiellen Zunahme mit q = 1,2 und einer exponentiellen Abnahme mit q = 0,8" width="1280" height="622" loading="lazy"><figcaption>Ist q größer als 1, nimmt der Bestand zu. Liegt q zwischen 0 und 1, nimmt er ab.</figcaption></figure>
+  <p>Den Bestand nach der Zeit t berechnest du mit der Formel B(t) = B(0) · q<sup>t</sup>. Dabei ist B(0) der <strong>Anfangsbestand</strong>. Die Zeit t steht im <strong>Exponenten</strong>. Rechne immer zuerst die <strong>Potenz</strong> aus und multipliziere danach mit dem Anfangsbestand.</p>
+  <p>In einer Wertetabelle erkennst du das Wachstum durch Rechnen. Sind die <strong>Differenzen</strong> benachbarter Werte gleich, ist das Wachstum linear. Sind die <strong>Quotienten</strong> benachbarter Werte gleich, ist es exponentiell. Der Quotient ist dann der Wachstumsfaktor.</p>
+  <figure><img src="bild-2.jpg" alt="Wertetabelle mit verschiedenen Differenzen und gleichen Quotienten" width="1280" height="622" loading="lazy"><figcaption>Gleiche Quotienten zeigen, dass exponentielles Wachstum vorliegt.</figcaption></figure>
+
+  <h2>Glossar</h2>
+  <dl class="glossar">
+    <dt>Abnahme</dt><dd>Ein Bestand wird kleiner. Der Wachstumsfaktor liegt zwischen 0 und 1.</dd>
+    <dt>Anfangsbestand</dt><dd>Wert B(0) zum Zeitpunkt t = 0.</dd>
+    <dt>Differenz</dt><dd>Ergebnis einer Minusaufgabe.</dd>
+    <dt>Exponent</dt><dd>Hochzahl einer Potenz: Bei 1,05<sup>4</sup> ist 4 der Exponent.</dd>
+    <dt>exponentielles Wachstum</dt><dd>Wachstum, bei dem in jedem Schritt mit dem gleichen Faktor multipliziert wird.</dd>
+    <dt>lineares Wachstum</dt><dd>Wachstum, bei dem in jedem Schritt der gleiche Summand dazukommt.</dd>
+    <dt>Potenz</dt><dd>Kurzform für das wiederholte Malnehmen: 1,1<sup>3</sup> = 1,1 · 1,1 · 1,1.</dd>
+    <dt>Quotient</dt><dd>Ergebnis einer Geteiltaufgabe.</dd>
+    <dt>Wachstumsfaktor</dt><dd>Zahl q, mit der der Bestand in jedem Schritt multipliziert wird.</dd>
+    <dt>Wachstumsrate</dt><dd>Prozentsatz p, um den sich der Bestand in jedem Schritt ändert.</dd>
+  </dl>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Für Lehrkräfte</h2>
+    <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Der Sprechertext des Videos:</p>
+    <p>Hallo! In diesem Video vergleichst du zwei Arten von Wachstum. Du lernst, was ein Wachstumsfaktor ist und wie du damit rechnest. Mia bekommt 20 € Taschengeld im Monat. Ihre Eltern machen ihr zwei Angebote. Angebot A: Das Taschengeld steigt jeden Monat um 2 €. Angebot B: Das Taschengeld steigt jeden Monat um 10 %. Am Anfang sind beide Angebote fast gleich. Nach vier Monaten liegt Angebot B aber schon vorn. Bei Angebot A kommt jeden Monat der gleiche Summand dazu, nämlich 2. Nach t Monaten sind es A(t) = 20 + 2 · t. Nach 12 Monaten rechnest du 20 + 2 · 12. Das sind 44 €. Wächst eine Größe immer um den gleichen Summanden, heißt das lineares Wachstum. Bei Angebot B kommen jeden Monat 10 % dazu. Vorher waren es 100 %. Danach sind es 100 % + 10 %, also 110 %. 110 % ist als Dezimalzahl 1,1. Du kannst also einfach mal 1,1 rechnen: 20 · 1,1 = 22. Die Zahl 1,1 heißt Wachstumsfaktor q. Die 10 % heißen Wachstumsrate p. Es gilt q = 1 + p. Jeden Monat wird wieder mit 1,1 multipliziert. Nach vier Monaten sind es 20 · 1,1 · 1,1 · 1,1 · 1,1. Das schreibst du kürzer als Potenz: 20 · 1,1<sup>4</sup>. Es sind etwa 29,28 €. Allgemein gilt B(t) = 20 · 1,1<sup>t</sup>. Nach 12 Monaten sind es 20 · 1,1<sup>12</sup>, also etwa 62,77 €. Wächst eine Größe immer um den gleichen Faktor, heißt das exponentielles Wachstum. Für jedes exponentielle Wachstum gilt die gleiche Formel: B(t) = B(0) · q<sup>t</sup>. B(0) ist der Anfangsbestand. Das ist der Wert zum Zeitpunkt null. q ist der Wachstumsfaktor. t ist die Zeit, zum Beispiel in Monaten oder Jahren. B(t) ist der Bestand nach der Zeit t. Die Zeit steht oben im Exponenten. Daher kommt der Name exponentielles Wachstum. Ein Bestand kann auch exponentiell kleiner werden. Ist q größer als 1, nimmt der Bestand zu. Hier ist q = 1,2. Jedes Mal kommen 20 % dazu. Liegt q zwischen 0 und 1, nimmt der Bestand ab. Hier ist q = 0,8. Es bleiben immer 80 % übrig. Also gehen jedes Mal 20 % weg. Bei einer Abnahme rechnest du q = 1 − p, hier 1 − 0,2 = 0,8. Ein E-Bike kostet neu 2400 €. Jedes Jahr verliert es 15 % an Wert. Wie viel ist es nach 3 Jahren noch wert? Der Anfangswert ist W(0) = 2400. Der Wert nimmt ab. Also ist q = 1 − 0,15 = 0,85. Die Gleichung heißt W(t) = 2400 · 0,85<sup>t</sup>. Setze 3 für t ein und rechne zuerst die Potenz aus: 0,85<sup>3</sup> ist etwa 0,6141. Das Ergebnis ist 1473,90. Das E-Bike ist nach 3 Jahren noch etwa 1473,90 € wert. Hier siehst du eine Tabelle. Um welches Wachstum geht es? Berechne zuerst die Differenzen: Es sind 10, 12 und 14,4. Sie sind verschieden. Das Wachstum ist nicht linear. Teile nun jeden Wert durch den Wert davor: <span class="br"><span>60</span><span>50</span></span> = 1,2. Auch <span class="br"><span>72</span><span>60</span></span> und <span class="br"><span>86,4</span><span>72</span></span> ergeben 1,2. Die Quotienten sind gleich. Also ist das Wachstum exponentiell mit q = 1,2. Mit dem Anfangswert 50 erhältst du B(t) = 50 · 1,2<sup>t</sup>. Fassen wir zusammen: Lineares Wachstum heißt immer gleicher Summand. Exponentielles Wachstum heißt immer gleicher Faktor. Den Bestand berechnest du mit B(t) = B(0) · q<sup>t</sup>. Bei Zunahme ist q = 1 + p, bei Abnahme ist q = 1 − p. Jetzt bist du dran: Löse die Aufgaben unter dem Video!</p>
+  </section>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="vor" href="../exponentialfunktionen/index.html"><small>Nächster Abschnitt →</small>Exponentialfunktionen</a></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
+<script>
+const W=Mathe.weg,d=Mathe.de,n=(l,a)=>({l,art:'n',a:+a.toFixed(6)}),nr=(l,a)=>({l,art:'n',a:+a.toFixed(2),tol:.011}),w=(l,o,a)=>({l,art:'w',o,a});
+Mathe.uebungen('liste',[
+ {t:'Vom Prozentsatz zum Faktor',x:'<p>Bestimme jeweils den Wachstumsfaktor q.</p>',
+  f:[n('Die Zahl der Mitglieder steigt jedes Jahr um 5 %.',1.05),n('Der Vorrat sinkt jede Woche um 12 %.',.88),n('Der Preis steigt jedes Jahr um 0,5 %.',1.005),n('Die Lautstärke sinkt bei jeder Wand um 40 %.',.6)],
+  tipp:'Schreibe den Prozentsatz als Dezimalzahl. Bei einer Zunahme rechnest du 1 plus, bei einer Abnahme 1 minus.',weg:W.T('a','5 % sind 0,05. Es ist eine Zunahme.')+W.R('q = 1 + 0,05','= 1,05')+W.T('b','12 % sind 0,12. Es ist eine Abnahme.')+W.R('q = 1 − 0,12','= 0,88')+W.T('c','0,5 % sind 0,005. Es ist eine Zunahme.')+W.R('q = 1 + 0,005','= 1,005')+W.T('d','40 % sind 0,4. Es ist eine Abnahme.')+W.R('q = 1 − 0,4','= 0,6')},
+ {t:'Vom Faktor zum Prozentsatz',x:'<p>Wie verändert sich der Bestand in jedem Schritt?</p>',
+  f:[w('q = 1,08: Der Bestand',['nimmt zu','nimmt ab'],0),n('Um wie viel Prozent bei q = 1,08?',8),w('q = 0,93: Der Bestand',['nimmt zu','nimmt ab'],1),n('Um wie viel Prozent bei q = 0,93?',7)],
+  tipp:'Vergleiche q mit 1. Der Abstand zu 1 ist die Wachstumsrate p.',weg:W.T('a','1,08 ist größer als 1.')+W.A('Der Bestand nimmt zu.')+W.T('b')+W.R('p = 1,08 − 1','= 0,08','= 8 %')+W.A('Es sind 8 % mehr.')+W.T('c','0,93 ist kleiner als 1.')+W.A('Der Bestand nimmt ab.')+W.T('d')+W.R('p = 1 − 0,93','= 0,07','= 7 %')+W.A('Es sind 7 % weniger.')},
+ {t:'Linear oder exponentiell?',x:'<p>Untersuche die beiden Tabellen.</p>'+Mathe.tafelText([['t','0','1','2','3'],['A(t)','80','92','104','116'],['B(t)','80','100','125','156,25']]),
+  f:[w('Das Wachstum von A ist',['linear','exponentiell'],0),n('Welcher Summand kommt bei A immer dazu?',12),w('Das Wachstum von B ist',['linear','exponentiell'],1),n('Mit welchem Faktor wird bei B immer multipliziert?',1.25)],
+  tipp:'Berechne die Differenzen und die Quotienten von benachbarten Werten.',weg:W.T('a und b','Berechne die Differenzen von A.')+W.R('92 − 80 = 12')+W.R('104 − 92 = 12')+W.R('116 − 104 = 12')+W.A('Es kommt immer 12 dazu. Das Wachstum ist linear.')+W.T('c und d','Bei B sind die Differenzen 20, 25 und 31,25, also verschieden. Berechne deshalb die Quotienten.')+W.R('{100/80} = 1,25')+W.R('{125/100} = 1,25')+W.R('{156,25/125} = 1,25')+W.A('Es wird immer mit 1,25 multipliziert. Das Wachstum ist exponentiell.')},
+ {t:'Das Sparkonto',x:'<p>Auf einem Sparkonto liegen 1500 €. Jedes Jahr kommen 2 % Zinsen dazu.</p>',
+  f:[n('Wachstumsfaktor q',1.02),n('Guthaben nach einem Jahr (in €)',1530),nr('Guthaben nach 5 Jahren (in €)',1500*1.02**5)],
+  tipp:'Stelle die Gleichung G(t) = 1500 · q^t auf und setze t ein.',weg:W.T('a','2 % sind 0,02. Es ist eine Zunahme.')+W.R('q = 1 + 0,02','= 1,02')+W.T('b','Die Gleichung lautet G(t) = 1500 · 1,02^t. Setze t = 1 ein.')+W.R('G(1) = 1500 · 1,02','= 1530')+W.A('Nach einem Jahr sind es 1530 €.')+W.T('c','Setze t = 5 ein. Rechne zuerst die Potenz aus.')+W.R('G(5) = 1500 · 1,02^5',W.ist(1500*1.02**5,2))+W.A('Nach 5 Jahren sind es etwa 1656,12 €.')},
+ {t:'Der Roller verliert an Wert',x:'<p>Ein E-Roller kostet neu 1800 €. Jedes Jahr verliert er 20 % seines Werts.</p>',
+  f:[n('Wachstumsfaktor q',.8),n('Wert nach 3 Jahren (in €)',921.6),n('Wert nach 4 Jahren (in €)',737.28),n('Nach wie vielen ganzen Jahren ist er zum ersten Mal weniger als die Hälfte wert?',4)],
+  tipp:'Es ist eine Abnahme, also q = 1 − p. Die Hälfte von 1800 € sind 900 €.',weg:W.T('a','20 % sind 0,2. Es ist eine Abnahme.')+W.R('q = 1 − 0,2','= 0,8')+W.T('b','Die Gleichung lautet W(t) = 1800 · 0,8^t.')+W.R('W(3) = 1800 · 0,8^3','= 1800 · 0,512','= 921,6')+W.A('Nach 3 Jahren ist er noch 921,60 € wert.')+W.T('c')+W.R('W(4) = 1800 · 0,8^4','= 1800 · 0,4096','= 737,28')+W.A('Nach 4 Jahren ist er noch 737,28 € wert.')+W.T('d','Berechne die Hälfte des Neupreises.')+W.R('1800 : 2 = 900')+W.P('Nach 3 Jahren sind es mehr als 900 €, nach 4 Jahren weniger.')+W.A('Nach 4 Jahren ist er weniger als die Hälfte wert.')},
+ {t:'Zwei Vereine im Vergleich',x:'<p>Zwei Sportvereine haben je 200 Mitglieder. Verein A bekommt jedes Jahr 20 Mitglieder dazu. Verein B wächst jedes Jahr um 8 %. Runde auf ganze Mitglieder.</p>',
+  f:[n('Verein A nach 5 Jahren',300),n('Verein B nach 5 Jahren',294),n('Verein A nach 10 Jahren',400),n('Verein B nach 10 Jahren',432),w('Welcher Verein ist nach 10 Jahren größer?',['Verein A','Verein B'],1)],
+  tipp:'Verein A wächst linear: A(t) = 200 + 20 · t. Verein B wächst exponentiell: B(t) = 200 · 1,08^t.',weg:W.P('Verein A wächst linear, Verein B wächst exponentiell mit q = 1 + 0,08 = 1,08.')+W.T('a')+W.R('A(5) = 200 + 20 · 5','= 300')+W.T('b')+W.R('B(5) = 200 · 1,08^5',W.ist(200*1.08**5,2))+W.A('Verein B hat nach 5 Jahren etwa 294 Mitglieder.')+W.T('c')+W.R('A(10) = 200 + 20 · 10','= 400')+W.T('d')+W.R('B(10) = 200 · 1,08^{10}',W.ist(200*1.08**10,2))+W.A('Verein B hat nach 10 Jahren etwa 432 Mitglieder.')+W.T('e','Am Anfang wächst A schneller. Später überholt B.')+W.A('Nach 10 Jahren ist Verein B größer.')},
+ ()=>{const z=Mathe.zuf,a=z(2,20)*50,p=z(2,30),zu=Math.random()<.5,q=zu?1+p/100:1-p/100,t=z(3,8),B=a*q**t;
+  return{t:'Bestand berechnen',x:'<p>Ein Bestand von '+d(a)+' '+(zu?'nimmt':'nimmt')+' jedes Jahr um '+p+' % '+(zu?'zu':'ab')+'.</p>',f:[n('Wachstumsfaktor q',q),nr('Bestand nach '+t+' Jahren',B)],
+  tipp:zu?'Es ist eine Zunahme, also q = 1 + p.':'Es ist eine Abnahme, also q = 1 − p.',
+  weg:W.T('a',p+' % sind '+d(p/100)+'. Es ist eine '+(zu?'Zunahme':'Abnahme')+'.')+W.R('q = 1 '+(zu?'+ ':'− ')+d(p/100),'= '+d(q))+W.T('b','Setze t = '+t+' in B(t) = '+d(a)+' · '+d(q)+'^t ein.')+W.R('B('+t+') = '+d(a)+' · '+d(q)+'^'+t,W.ist(B,2))+W.A('Der Bestand ist nach '+t+' Jahren '+(Math.abs(B-+B.toFixed(2))<1e-9?'':'etwa ')+d(B,2)+'.')}}
+]);
+Mathe.arbeitsblatt(Mathe.blaetter['wachstum-und-wachstumsfaktor']);
+</script>
+</body>
+</html>

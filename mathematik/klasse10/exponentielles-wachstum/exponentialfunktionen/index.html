@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Exponentialfunktionen · Interaktive Übungen</title>
+<meta name="claude:search" content="Mathematik Klasse 10, Exponentielles Wachstum: Exponentialfunktionen. Lernvideo, Erklärtext, Übungsaufgaben mit direkter Kontrolle, Rechenwege und Glossar. Graphen untersuchen, Gleichungen aufstellen, Verdopplungszeit und Halbwertszeit.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Exponentielles Wachstum</a> › Exponentialfunktionen</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../wachstum-und-wachstumsfaktor/index.html"><small>← Vorheriger Abschnitt</small>Wachstum und Wachstumsfaktor</a><a class="vor" href="../exponentialgleichungen-und-logarithmen/index.html"><small>Nächster Abschnitt →</small>Exponentialgleichungen und Logarithmen</a></nav>
+  <h1><mark>Exponentialfunktionen</mark></h1>
+  <p>Mit Exponentialfunktionen beschreibst du exponentielles Wachstum zu jedem Zeitpunkt. Hier lernst du ihre Graphen kennen und stellst selbst Gleichungen auf.</p>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Deine Aufgaben</h2>
+    <ol class="aufgaben">
+      <li>Sieh dir das <strong>Lernvideo</strong> an. Halte es an, wenn du dir etwas notieren möchtest.</li>
+      <li>Rechne die <a href="#uebungen">Übungsaufgaben</a> in deinem Heft oder auf dem <a href="#blatt">Arbeitsblatt</a> und kontrolliere deine Ergebnisse direkt auf dieser Seite.</li>
+      <li>Wenn du unsicher bist, lies den <a href="#nachlesen">Text zum Nachlesen</a> und nutze die Tipps.</li>
+    </ol>
+  </section>
+
+  <h2>Lernvideo</h2>
+  <video controls playsinline preload="metadata" poster="poster.jpg" src="exponentialfunktionen.mp4"></video>
+
+  <section id="blatt"></section>
+
+  <h2 id="uebungen">Übungsaufgaben</h2>
+  <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Einheiten musst du nicht dazuschreiben. Dezimalzahlen schreibst du mit Komma, zum Beispiel 1,05. Runde auf zwei Nachkommastellen, wenn nichts anderes dabeisteht.</p>
+  <div id="liste"></div>
+
+  <h2 id="nachlesen">Zum Nachlesen</h2>
+  <p>Eine Funktion der Form f(x) = a · q<sup>x</sup> heißt <strong>Exponentialfunktion</strong>. Die Zahl a ist der <strong>Anfangswert</strong>, denn es gilt f(0) = a. Die Zahl q ist der <strong>Wachstumsfaktor</strong>. Er ist immer positiv und nicht 1. Für x darfst du alle Zahlen einsetzen, auch negative Zahlen und Brüche.</p>
+  <p>Dabei helfen dir drei <strong>Potenzregeln</strong>: Es gilt q<sup>0</sup> = 1. Ein negativer <strong>Exponent</strong> bedeutet einen Kehrwert, zum Beispiel 2<sup>−3</sup> = <span class="br"><span>1</span><span>2<sup>3</sup></span></span>. Ein Bruch im Exponenten bedeutet eine <strong>Wurzel</strong>, zum Beispiel 8<sup>1/3</sup> = <sup class="wi">3</sup>√<span class="wz">8</span> = 2.</p>
+  <figure><img src="bild-1.jpg" alt="Drei Exponentialfunktionen mit dem Anfangswert 2: zwei steigen, eine fällt" width="1280" height="622" loading="lazy"><figcaption>Alle Graphen gehen durch den Punkt (0|2) und berühren die x-Achse nie.</figcaption></figure>
+  <p>Der Graph schneidet die <strong>y-Achse</strong> im Punkt (0|a). Ist q größer als 1, steigt der Graph. Liegt q zwischen 0 und 1, fällt er. Er nähert sich der <strong>x-Achse</strong>, berührt sie aber nie.</p>
+  <p>Kennst du zwei Punkte des Graphen, dann kannst du die <strong>Funktionsgleichung</strong> aufstellen. Liegt ein Punkt auf der y-Achse, liest du a direkt ab. Den zweiten Punkt setzt du ein und löst nach q auf. Dabei ziehst du am Ende eine Wurzel.</p>
+  <figure><img src="bild-2.jpg" alt="Rechnung zur Exponentialfunktion durch die Punkte P(0|5) und Q(3|40)" width="1280" height="622" loading="lazy"><figcaption>Aus zwei Punkten berechnest du a und q.</figcaption></figure>
+  <p>Die Zeit, in der sich ein Bestand verdoppelt, heißt <strong>Verdopplungszeit</strong>. Die Zeit, in der er sich halbiert, heißt <strong>Halbwertszeit</strong>. Beide Zeiten sind immer gleich lang, egal wann du anfängst zu messen.</p>
+
+  <h2>Glossar</h2>
+  <dl class="glossar">
+    <dt>Anfangswert</dt><dd>Funktionswert a bei x = 0.</dd>
+    <dt>Exponentialfunktion</dt><dd>Funktion der Form f(x) = a · q<sup>x</sup>. Die Variable steht im Exponenten.</dd>
+    <dt>Funktionsgleichung</dt><dd>Gleichung, mit der du zu jedem x den Funktionswert berechnest.</dd>
+    <dt>Halbwertszeit</dt><dd>Zeit, in der sich ein Bestand halbiert.</dd>
+    <dt>Kehrwert</dt><dd>Beim Kehrwert tauschen Zähler und Nenner ihre Plätze. Der Kehrwert von 2 ist <span class="br"><span>1</span><span>2</span></span>.</dd>
+    <dt>n-te Wurzel</dt><dd><sup class="wi">n</sup>√<span class="wz">b</span> ist die positive Zahl, die n-mal mit sich selbst multipliziert b ergibt.</dd>
+    <dt>Verdopplungszeit</dt><dd>Zeit, in der sich ein Bestand verdoppelt.</dd>
+    <dt>Wachstumsfaktor</dt><dd>Zahl q, mit der der Funktionswert bei jedem Schritt multipliziert wird.</dd>
+  </dl>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Für Lehrkräfte</h2>
+    <p>Die Lösungen mit Rechenweg stehen im Lehrermodus direkt unter jeder Aufgabe. Der Sprechertext des Videos:</p>
+    <p>Hallo! In diesem Video geht es um Exponentialfunktionen und ihre Graphen. Du lernst, wie du die Gleichung findest und was Halbwertszeit bedeutet. Algen bedecken 3 m² eines Teichs. Jede Woche verdoppelt sich die Fläche. Nach x Wochen sind es f(x) = 3 · 2<sup>x</sup> Quadratmeter. Eine solche Funktion heißt Exponentialfunktion. Allgemein schreibt man f(x) = a · q<sup>x</sup>. Die Zahl a ist der Anfangswert, hier 3. Die Zahl q ist der Wachstumsfaktor, hier 2. Er ist immer positiv und nicht 1. Für x darfst du jede Zahl einsetzen, auch negative. f(0) = 3 · 2<sup>0</sup> = 3, denn 2<sup>0</sup> ist 1. f(1) = 3 · 2 = 6, und f(2) = 3 · 2<sup>2</sup> = 12. Bei x = −1 rechnest du 2<sup>−1</sup> = <span class="br"><span>1</span><span>2</span></span>. Also ist f(−1) = 3 · <span class="br"><span>1</span><span>2</span></span> = 1,5. Bei x = −2 ist 2<sup>−2</sup> = <span class="br"><span>1</span><span>2<sup>2</sup></span></span> = <span class="br"><span>1</span><span>4</span></span>. Also ist f(−2) = 0,75. Eine Woche vorher war die Fläche also halb so groß. Der Graph besteht nicht nur aus einzelnen Punkten. Nach einer halben Woche setzt du x = <span class="br"><span>1</span><span>2</span></span> ein. Dabei hilft dir die Wurzel. Es ist f(<span class="br"><span>1</span><span>2</span></span>) = 3 · 2<sup>1/2</sup> = 3 · √<span class="wz">2</span>, also etwa 4,24. Zu jeder Zahl x gehört genau ein Punkt. Deshalb darfst du die Punkte zu einer Kurve verbinden. Hier siehst du drei Exponentialfunktionen mit dem Anfangswert a = 2. Alle Graphen gehen durch den Punkt (0|2). Der Anfangswert steht also auf der y-Achse. Ist q größer als 1, steigt der Graph. Liegt q zwischen 0 und 1, fällt der Graph. Alle Graphen nähern sich der x-Achse, aber sie berühren sie nie. Du siehst den Graphen einer Exponentialfunktion. Gesucht ist die Gleichung. Lies zuerst den Wert bei x = 0 ab. Es ist f(0) = 4, also ist a = 4. Lies dann den Wert bei x = 1 ab. Es ist f(1) = 3. Den Wachstumsfaktor erhältst du mit q = <span class="br"><span>f(1)</span><span>f(0)</span></span> = <span class="br"><span>3</span><span>4</span></span> = 0,75. Die Gleichung lautet f(x) = 4 · 0,75<sup>x</sup>. Mache die Probe bei x = 2: 4 · 0,75<sup>2</sup> = 2,25. Das passt zum Graphen. Der Graph einer Exponentialfunktion geht durch P(0|5) und Q(3|40). Der Punkt P liegt auf der y-Achse. Also ist a = 5. Setze nun Q in die Gleichung ein: 5 · q<sup>3</sup> = 40. Teile auf beiden Seiten durch 5: q<sup>3</sup> = 8. Ziehe auf beiden Seiten die dritte Wurzel: q = <sup class="wi">3</sup>√<span class="wz">8</span> = 2. Die Gleichung lautet f(x) = 5 · 2<sup>x</sup>. Jetzt kennst du A(1|6) und B(3|54). Der Punkt auf der y-Achse fehlt. Setze beide Punkte ein: a · q<sup>3</sup> = 54 und a · q = 6. Teile die erste Gleichung durch die zweite. Dabei fällt a weg. Es bleibt q<sup>2</sup> = 9. q ist positiv, also ist q = 3. Setze q = 3 in a · q = 6 ein: a · 3 = 6. Teile durch 3. Du erhältst a = 2. Die Gleichung lautet f(x) = 2 · 3<sup>x</sup>. Im Blut sind 80 mg eines Medikaments. Nach 4 Stunden sind es noch 40 mg. Nach weiteren 4 Stunden sind es 20 mg, und dann 10 mg. In 4 Stunden halbiert sich die Menge immer. Diese Zeit heißt Halbwertszeit. Bei einer Zunahme heißt die Zeit bis zum doppelten Wert Verdopplungszeit. Den Faktor für eine Stunde findest du mit q<sup>4</sup> = 0,5. Also ist q = <sup class="wi">4</sup>√<span class="wz">0,5</span>, etwa 0,841. Fassen wir zusammen: Eine Exponentialfunktion hat die Form f(x) = a · q<sup>x</sup>. Der Anfangswert a ist der Wert bei x = 0. Bei q größer als 1 steigt der Graph, bei q zwischen 0 und 1 fällt er. Für die Gleichung setzt du zwei Punkte ein und ziehst eine Wurzel. Jetzt bist du dran: Löse die Aufgaben unter dem Video!</p>
+  </section>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../wachstum-und-wachstumsfaktor/index.html"><small>← Vorheriger Abschnitt</small>Wachstum und Wachstumsfaktor</a><a class="vor" href="../exponentialgleichungen-und-logarithmen/index.html"><small>Nächster Abschnitt →</small>Exponentialgleichungen und Logarithmen</a></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
+<script>
+const W=Mathe.weg,d=Mathe.de,n=(l,a)=>({l,art:'n',a:+a.toFixed(6)}),nr=(l,a)=>({l,art:'n',a:+a.toFixed(2),tol:.011}),w=(l,o,a)=>({l,art:'w',o,a});
+Mathe.uebungen('liste',[
+ {t:'Funktionswerte berechnen',x:'<p>Gegeben ist die Exponentialfunktion f(x) = 6 · 2^x.</p>',
+  f:[n('f(0)',6),n('f(3)',48),n('f(−1)',3),n('f(−2)',1.5)],tipp:'Es ist 2^0 = 1 und 2^{−1} = {1/2}.',
+  weg:W.T('a','Hoch null ergibt immer 1.')+W.R('f(0) = 6 · 2^0','= 6 · 1','= 6')+W.T('b')+W.R('f(3) = 6 · 2^3','= 6 · 8','= 48')+W.T('c','Ein negativer Exponent bedeutet Kehrwert.')+W.R('f(−1) = 6 · 2^{−1}','= 6 · {1/2}','= 3')+W.T('d')+W.R('f(−2) = 6 · 2^{−2}','= 6 · {1/2^2}','= 6 · {1/4}','= 1,5')},
+ {t:'Graphen erkennen',x:'<p>Du siehst die Graphen von zwei Exponentialfunktionen.</p>'+Mathe.graph({x:[-4,5],y:[-1,8],v:.72,fn:[[x=>2*1.5**x,0],[x=>2*.6**x,1]],alt:'Blauer steigender und schwarzer fallender Graph, beide durch den Punkt (0|2)'}),
+  f:[n('Anfangswert a von beiden Funktionen',2),w('Der blaue Graph gehört zu',['f(x) = 2 · 1,5^x','f(x) = 2 · 0,6^x','f(x) = 1,5 · 2^x'],0),w('Der schwarze Graph gehört zu',['f(x) = 2 · 1,5^x','f(x) = 2 · 0,6^x','f(x) = 0,6 · 2^x'],1),w('Wie oft schneidet der blaue Graph die x-Achse?',['nie','einmal','zweimal'],0)],
+  tipp:'Der Anfangswert steht auf der y-Achse. Achte darauf, ob der Graph steigt oder fällt.',weg:W.T('a','Lies den Wert auf der y-Achse ab.')+W.R('a = f(0)','= 2')+W.T('b','Der blaue Graph steigt. Also ist q größer als 1, und der Anfangswert ist 2.')+W.A('Er gehört zu f(x) = 2 · 1,5^x.')+W.T('c','Der schwarze Graph fällt. Also liegt q zwischen 0 und 1.')+W.A('Er gehört zu f(x) = 2 · 0,6^x.')+W.T('d','Der Graph nähert sich der x-Achse, berührt sie aber nicht.')+W.A('Er schneidet die x-Achse nie.')},
+ {t:'Die Gleichung ablesen',x:'<p>Lies die beiden Punkte am Graphen ab und bestimme f(x) = a · q^x.</p>'+Mathe.graph({x:[-1,8],y:[-1,7],v:.8,fn:[[x=>5*.6**x,0]],punkte:[[0,5,'(0|5)'],[1,3,'(1|3)']],alt:'Fallender Graph durch die Punkte (0|5) und (1|3)'}),
+  f:[n('Anfangswert a',5),n('Wachstumsfaktor q',.6),n('f(2)',1.8)],tipp:'Es ist a = f(0) und q = {f(1)/f(0)}.',
+  weg:W.T('a')+W.R('a = f(0)','= 5')+W.T('b','Teile den zweiten Wert durch den ersten.')+W.R('q = {f(1)/f(0)}','= {3/5}','= 0,6')+W.A('Die Gleichung lautet f(x) = 5 · 0,6^x.')+W.T('c')+W.R('f(2) = 5 · 0,6^2','= 5 · 0,36','= 1,8')},
+ {t:'Gleichung aus zwei Punkten',x:'<p>Der Graph von f(x) = a · q^x geht durch P(0|4) und Q(3|108).</p>',
+  f:[n('Anfangswert a',4),n('Wachstumsfaktor q',3),n('f(2)',36)],tipp:'P liegt auf der y-Achse. Setze Q ein, teile durch a und ziehe die dritte Wurzel.',
+  weg:W.T('a','P liegt auf der y-Achse.')+W.R('a = 4')+W.T('b','Setze Q(3|108) ein.')+W.R('4 · q^3 = 108 | : 4','q^3 = 27 | √^3','q = √^3{27}','= 3')+W.A('Die Gleichung lautet f(x) = 4 · 3^x.')+W.T('c')+W.R('f(2) = 4 · 3^2','= 4 · 9','= 36')},
+ {t:'Der Anfangswert fehlt',x:'<p>Der Graph von f(x) = a · q^x geht durch A(1|10) und B(3|40).</p>',
+  f:[n('Wachstumsfaktor q',2),n('Anfangswert a',5)],tipp:'Setze beide Punkte ein und teile die Gleichung mit dem größeren Exponenten durch die andere.',
+  weg:W.T('a','Setze beide Punkte ein.')+W.R('a · q^3 = 40')+W.R('a · q = 10')+W.P('Teile die erste Gleichung durch die zweite. Dabei fällt a weg.')+W.R('{a · q^3/a · q} = {40/10}')+W.R('q^2 = 4 | √','q = 2')+W.P('q ist immer positiv. Deshalb gibt es nur diese Lösung.')+W.T('b','Setze q = 2 in a · q = 10 ein.')+W.R('a · 2 = 10 | : 2','a = 5')+W.A('Die Gleichung lautet f(x) = 5 · 2^x.')},
+ {t:'Die Verdopplungszeit',x:'<p>In einer Schale sind 500 Bakterien. Ihre Zahl verdoppelt sich alle 3 Stunden.</p>',
+  f:[n('Bakterien nach 6 Stunden',2000),n('Bakterien nach 9 Stunden',4000),nr('Wachstumsfaktor q für eine Stunde',2**(1/3))],tipp:'In 6 Stunden verdoppelt sich die Zahl zweimal. Für q gilt q^3 = 2.',
+  weg:W.T('a','6 Stunden sind 2 mal 3 Stunden. Die Zahl verdoppelt sich also zweimal.')+W.R('500 · 2 · 2 = 2000')+W.A('Nach 6 Stunden sind es 2000 Bakterien.')+W.T('b','9 Stunden sind 3 mal 3 Stunden.')+W.R('500 · 2 · 2 · 2 = 4000')+W.A('Nach 9 Stunden sind es 4000 Bakterien.')+W.T('c','In 3 Stunden wird dreimal mit q multipliziert. Das ergibt den Faktor 2.')+W.R('q^3 = 2 | √^3')+W.R('q = √^3{2}','≈ 1,26')+W.A('In einer Stunde wächst die Zahl mit dem Faktor 1,26.')},
+ ()=>{const z=Mathe.zuf,a=z(1,8),e=z(2,3),q=[2,3,4,5,.5][z(0,4)],b=a*q**e;
+  return{t:'Gleichung aus zwei Punkten',x:'<p>Der Graph von f(x) = a · q^x geht durch P(0|'+a+') und Q('+e+'|'+d(b)+').</p>',f:[n('Anfangswert a',a),n('Wachstumsfaktor q',q)],tipp:'P liegt auf der y-Achse. Setze dann Q ein und löse nach q auf.',
+  weg:W.T('a','P liegt auf der y-Achse.')+W.R('a = '+a)+W.T('b','Setze Q ein.')+W.R(a+' · q^'+e+' = '+d(b)+' | : '+a,'q^'+e+' = '+d(b/a)+(e===2?' | √':' | √^3'),'q = '+(e===2?'√{':'√^3{')+d(b/a)+'}','= '+d(q))+(e===2?W.P('q ist immer positiv. Deshalb gibt es nur diese Lösung.'):'')+W.A('Die Gleichung lautet f(x) = '+a+' · '+d(q)+'^x.')}}
+]);
+Mathe.arbeitsblatt(Mathe.blaetter['exponentialfunktionen']);
+</script>
+</body>
+</html>

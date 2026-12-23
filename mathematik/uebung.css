@@ -6,7 +6,8 @@ figure img{width:100%;height:auto;display:block;border:2px solid var(--line);bor
 figcaption{font-size:15px;color:var(--muted)}
 /* Formelzeichen */
 .q{text-decoration:overline;text-decoration-thickness:1.5px}
-sub{line-height:0}
+sub,sup{line-height:0}
+sup.wi{margin-right:-.35em;font-weight:600}
 .br{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin:0 .15em}
 .br>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}
 .br>span:last-child{padding:1px .25em 0}

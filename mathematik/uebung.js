@@ -41,7 +41,17 @@ const Mathe=(()=>{
     const vg=(c,n,d,v='x')=>{const q=n/d;return R(`{${v}/${de(c)}} = {${de(n)}/${de(d)}} | · ${de(c)}`,`${v} = {${de(n)}/${de(d)}} · ${de(c)}`,glatt(q)&&n%d!==0||q===Math.round(q)?`= ${de(q)} · ${de(c)}`:`= {${de(+(n*c).toFixed(6))}/${de(d)}}`,ist(q*c,2))};
     // Logarithmus berechnen: v = log_a(b), umgerechnet auf Basis 10
     const lo=(a,b,v='x')=>{const x=Math.log(b)/Math.log(a);return[`${v} = log_{${de(a)}}(${de(b)})`,`= {log(${de(b)})/log(${de(a)})}`,ist(x,2)]};
-    return{vg,lo,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
+    // Trigonometrie: f = 'sin', 'cos' oder 'tan', w = Winkel in Grad; gesuchte Seite v oben oder unten im Bruch, Winkel aus zwei Seiten
+    const tf=(f,w)=>Math[f](w*Math.PI/180),au=(f,x)=>Math['a'+f](x)*180/Math.PI;
+    const oben=(f,w,n,v)=>R(`${f}(${de(w)}°) = {${v}/${de(n)}} | · ${de(n)}`,`${de(n)} · ${f}(${de(w)}°) = ${v}`,`${v} = ${de(n)} · ${f}(${de(w)}°)`,ist(n*tf(f,w),2));
+    const unten=(f,w,z,v)=>R(`${f}(${de(w)}°) = {${de(z)}/${v}} | · ${v}`,`${v} · ${f}(${de(w)}°) = ${de(z)} | : ${f}(${de(w)}°)`,`${v} = {${de(z)}/${f}(${de(w)}°)}`,ist(z/tf(f,w),2));
+    const winkel=(f,z,n,v='α')=>R(`${f}(${v}) = {${de(z)}/${de(n)}} | ${f}^{−1}`,`${v} = ${f}^{−1}({${de(z)}/${de(n)}})`,ist(au(f,z/n),1)+'°');
+    // Satz des Pythagoras: Hypotenuse v aus zwei Katheten oder Kathete v aus Hypotenuse h und Kathete k
+    const hyp=(v,a,b)=>R(`${v}² = ${de(a)}² + ${de(b)}²`,`${v}² = ${de(a*a+b*b)} | √`,`${v} = √{${de(a*a+b*b)}}`,ist(Math.hypot(a,b),2)),kath=(v,h,k)=>R(`${v}² = ${de(h)}² − ${de(k)}²`,`${v}² = ${de(h*h-k*k)} | √`,`${v} = √{${de(h*h-k*k)}}`,ist(Math.sqrt(h*h-k*k),2));
+    // Kosinussatz: Seite v aus zwei Seiten und dem eingeschlossenen Winkel, Winkel v gegenüber von a aus drei Seiten
+    const kosS=(v,b,c,w)=>{const q=b*b+c*c-2*b*c*tf('cos',w);let n=2;while(n<6&&Math.sqrt(+q.toFixed(n)).toFixed(2)!==Math.sqrt(q).toFixed(2))n++;return R(`${v}² = ${de(b)}² + ${de(c)}² − 2 · ${de(b)} · ${de(c)} · cos(${de(w)}°)`,`${v}² = ${de(b*b)} + ${de(c*c)} − ${de(2*b*c)} · cos(${de(w)}°)`,`${v}² ${ist(q,n)} | √`,`${v} = √{${de(q,n)}}`,ist(Math.sqrt(q),2))};
+    const kosW=(v,a,b,c)=>{const s=b*b+c*c,l=a*a-s,n=2*b*c,q=-l/n,t=glatt(q,3)?de(q):(q<0?'−':'')+`{${de(Math.abs(l))}/${de(n)}}`;return R(`${de(a)}² = ${de(b)}² + ${de(c)}² − 2 · ${de(b)} · ${de(c)} · cos(${v})`,`${de(a*a)} = ${de(s)} − ${de(n)} · cos(${v}) | − ${de(s)}`,`${de(l)} = −${de(n)} · cos(${v}) | : (−${de(n)})`,`${t} = cos(${v}) | cos^{−1}`,`${v} = cos^{−1}(${t})`,ist(au('cos',q),1)+'°')};
+    return{tf,au,oben,unten,winkel,hyp,kath,kosS,kosW,vg,lo,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
   function lesen(s){
@@ -100,7 +110,7 @@ const Mathe=(()=>{
     return`<svg class="bild" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt}"><clipPath id="${id}"><rect x="10" y="10" width="${B-20}" height="${(H-20).toFixed(0)}"/></clipPath>${g}<g clip-path="url(#${id})">${q}</g><g style="paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${z}</g></svg>`}
   let gnr=0;
   // Bausteine für Strahlensatzfiguren: Text mit weißem Rand, Maßpfeil
-  const halo=t=>`<g style="paint-order:stroke;stroke:var(--bg2);stroke-width:5px">${t}</g>`,wort=(t,x,y,a='middle')=>t?`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="${a}" font-weight="${/^[a-zA-Z]'?$/.test(t)?700:400}">${t}</text>`:'';
+  const halo=t=>`<g style="paint-order:stroke;stroke:var(--bg2);stroke-width:5px">${t}</g>`,wort=(t,x,y,a='middle')=>t?`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="${a}" font-weight="${/^[a-zA-Zα-ω]'?$/.test(t)?700:400}">${t}</text>`:'';
   const strecke=(p,q,f='currentColor',w=2.5)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${f}" stroke-width="${w}" fill="none"/>`;
   /* Strahlensatzfigur als Skizze (nicht maßstabsgetreu). k = Verhältnis der langen zur kurzen Strecke, art 'V' (S außen) oder 'X' (S in der Mitte), senk = Parallelen senkrecht.
      m = Beschriftungen {sa,aa,sa2,sb,bb,sb2,ab,ab2}; sa2 und sb2 stehen an einem Maßpfeil für die ganze Strecke; namen:false lässt A, B, A', B' weg */
@@ -123,6 +133,21 @@ const Mathe=(()=>{
   // Zwei ähnliche Dreiecke nebeneinander: klein und gross = [unten, rechts, links] als Beschriftung
   function paar(klein,gross,alt){let g='',z='';const d=(x,k,l,f)=>{const P=[[x,220],[x+150*k,220],[x+55*k,220-125*k]];g+=strecke(P[0],P[1],f,3.5)+strecke(P[1],P[2],f,3.5)+strecke(P[2],P[0],f,3.5);z+=wort(l[0],x+75*k,242)+wort(l[1],x+102*k+12,220-62*k-4,'start')+wort(l[2],x+27*k-12,220-62*k-4,'end')};
     d(60,.9,klein,'var(--chem)');d(300,1.4,gross,'currentColor');return`<svg class="bild" data-breit="108" viewBox="0 0 580 262" role="img" aria-label="${alt||'Zwei ähnliche Dreiecke mit den angegebenen Seitenlängen'}">${g}${halo(z)}</svg>`}
+  /* Dreieck als Skizze: P = [A, B, C] in beliebigen Einheiten (y nach oben), s = [a, b, c] Seitenbeschriftung, w = [α, β, γ] Winkelbeschriftung, recht = Ecke mit rechtem Winkel (0 bis 2),
+     n = Namen der Ecken, hoehe = Beschriftung der Höhe von C auf AB (mit p, q für die beiden Stücke), blau = Nummern der blauen Seiten */
+  function dreieck(o){const xs=o.P.map(p=>p[0]),ys=o.P.map(p=>p[1]),x0=Math.min(...xs),y1=Math.max(...ys),br=Math.max(...xs)-x0,ho=y1-Math.min(...ys),f=Math.min(330/br,190/ho),B=540,rx=(B-br*f)/2,H=ho*f+76;
+    const P=o.P.map(([x,y])=>[rx+(x-x0)*f,36+(y1-y)*f]),M=[(P[0][0]+P[1][0]+P[2][0])/3,(P[0][1]+P[1][1]+P[2][1])/3],n=o.n||['A','B','C'];let g='',z='';
+    const bogen=(E,U,V,r,t,re)=>{const a=Math.atan2(U[1]-E[1],U[0]-E[0]);let b=Math.atan2(V[1]-E[1],V[0]-E[0])-a;while(b>Math.PI)b-=2*Math.PI;while(b<-Math.PI)b+=2*Math.PI;let d='';for(let i=0;i<=14;i++)d+=(i?'L':'M')+(E[0]+Math.cos(a+b*i/14)*r).toFixed(1)+' '+(E[1]+Math.sin(a+b*i/14)*r).toFixed(1);
+      g+=`<path d="${d}" fill="none" stroke="currentColor" stroke-width="2"/>`;const m=a+b/2,k=re?r*.55:Math.max(r+12+t.length*3.4,Math.min(120,11/Math.sin(Math.abs(b)/2))),q=[E[0]+Math.cos(m)*k,E[1]+Math.sin(m)*k];if(re)g+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="2.2" fill="currentColor"/>`;else z+=wort(t,q[0],q[1])};
+    [[1,2],[2,0],[0,1]].forEach(([i,j],k)=>{const blau=(o.blau||[]).includes(k);g+=strecke(P[i],P[j],blau?'var(--chem)':'currentColor',blau?4:3);const t=(o.s||[])[k];if(!t)return;const m=[(P[i][0]+P[j][0])/2,(P[i][1]+P[j][1])/2],l=Math.hypot(P[j][0]-P[i][0],P[j][1]-P[i][1]);let q=[(P[j][1]-P[i][1])/l,-(P[j][0]-P[i][0])/l];if((m[0]-M[0])*q[0]+(m[1]-M[1])*q[1]<0)q=[-q[0],-q[1]];
+      const e=Math.abs(q[0])<.35?'middle':q[0]>0?'start':'end';z+=wort(t,m[0]+q[0]*(e==='middle'?0:12),m[1]+q[1]*(e==='middle'?20:14),e)});
+    P.forEach((p,i)=>{const U=P[(i+1)%3],V=P[(i+2)%3],t=(o.w||[])[i];if(o.recht===i)bogen(p,U,V,26,'',true);else if(t)bogen(p,U,V,t.length>2?36:32,t);const l=Math.hypot(p[0]-M[0],p[1]-M[1]);if(n[i])z+=wort(n[i],p[0]+(p[0]-M[0])/l*17,p[1]+(p[1]-M[1])/l*17)});
+    if(o.hoehe){const F=[P[2][0],P[0][1]];g+=strecke(P[2],F,'var(--chem)',3);z+=wort(o.hoehe,F[0]+(o.hs==='l'?-9:9),(P[2][1]+F[1])/2+8,o.hs==='l'?'end':'start');bogen(F,P[1],P[2],20,'',true)}
+    return`<svg class="bild" data-breit="96" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt||'Dreieck mit den angegebenen Größen'}">${g}${halo(z)}</svg>`}
+  // rechtwinkliges Dreieck wie im Video: A links unten, rechter Winkel bei C rechts unten, B darüber; al = Winkel bei A in Grad (nur für die Zeichnung)
+  const rechtw=(al,o={})=>{const w=Math.max(24,Math.min(62,al))*Math.PI/180;return dreieck({recht:2,...o,P:[[0,0],[Math.cos(w),Math.sin(w)],[Math.cos(w),0]]})};
+  // beliebiges Dreieck aus b, c und dem Winkel bei A: A links, B rechts, C oben
+  const dreieckSws=(b,c,al,o={})=>dreieck({...o,P:[[0,0],[c,0],[b*Math.cos(al*Math.PI/180),b*Math.sin(al*Math.PI/180)]]});
   function baum(o){const svg=(s,x,y,a)=>{ // kleine Formelsetzung im SVG
       const strich=s.startsWith('~'),t=strich?s.slice(1):s;return`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700"${strich?' text-decoration="overline"':''}>${t}</text>`};
     const A=[140,400],B=[70,210,330,470];let g='';const ast=(x1,y1,x2,y2,t)=>{g+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="currentColor" stroke-width="2"/>`;const l=x2<x1;g+=svg(t,(x1+x2)/2+(l?-12:12),(y1+y2)/2+2,l?'end':'start')};
@@ -180,5 +205,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,strahl,paar,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,strahl,paar,dreieck,rechtw,dreieckSws,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

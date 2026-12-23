@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Fehlt in einer quadratischen Gleichung ein Teil, brauchst du keine lange Rechnung. Es gibt zwei Typen. Beim ersten Typ fehlt das <strong>lineare Glied</strong>, also der Teil mit x, zum Beispiel in 3x² − 48 = 0. Dann löst du nach x² auf und ziehst die <strong>Wurzel</strong>. Aus x² = 16 folgt x = 4 oder x = −4, denn auch (−4)² ergibt 16. Die negative Lösung wird besonders oft vergessen.</p>
@@ -76,6 +77,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Wurzel ziehen',x:'<p>Bestimme jeweils die Lösungsmenge.</p>',f:[{l:'x² = 81',art:'L',a:[-9,9],k:[1,0,-81]},{l:'4x² − 100 = 0',art:'L',a:[-5,5],k:[4,0,-100]},{l:'x² + 16 = 0',art:'L',a:[],k:[1,0,16]}],
@@ -95,6 +98,7 @@ Mathe.uebungen('liste',[
   if(typ<3)return{t:'Wähle den Weg',x:'<p>Löse '+Mathe.term(a,0,-a*n*n)+' = 0.</p>',f:[{l:'Lösungsmenge',art:'L',a:[-n,n],k:[a,0,-a*n*n]}],tipp:'Hier fehlt der Teil mit x. Du kannst die Wurzel ziehen.',weg:'<p>x² = '+n*n+', also x = '+n+' oder x = −'+n+'. L = ❴−'+n+'; '+n+'❵.</p>'};
   return{t:'Wähle den Weg',x:'<p>Löse '+Mathe.term(a,-a*s*n,0)+' = 0.</p>',f:[{l:'Lösungsmenge',art:'L',a:[0,s*n],k:[a,-a*s*n,0]}],tipp:'Hier fehlt die Zahl ohne x. Du kannst x ausklammern.',weg:'<p>'+(a>1?a:'')+'x · (x '+(s>0?'−':'+')+' '+n+') = 0, also x = 0 oder x = '+de(s*n)+'. L = ❴0; '+de(s*n)+'❵.</p>'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['einfache-gleichungen']);
 </script>
 </body>
 </html>

@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“. Gerundete Lösungen gibst du mit zwei Nachkommastellen an.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Nicht jede quadratische Gleichung lässt sich im Kopf lösen. Mit der <strong>pq-Formel</strong> gelingt es immer. Du bekommst sie, wenn du die Gleichung x² + px + q = 0 mit der <strong>quadratischen Ergänzung</strong> umformst und dann die Wurzel ziehst.</p>
@@ -75,6 +76,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'p und q ablesen',x:'<p>Löse x² − 3x − 28 = 0 mit der pq-Formel.</p>',f:[{l:'p =',art:'n',a:-3},{l:'q =',art:'n',a:-28},{l:'Lösungsmenge',art:'L',a:[7,-4],k:[1,-3,-28]}],
@@ -95,6 +98,7 @@ Mathe.uebungen('liste',[
   return{t:'pq-Formel anwenden',x:'<p>Löse '+Mathe.term(1,p,q)+' = 0. Runde, wenn nötig, auf zwei Nachkommastellen.</p>',f:[{l:'Diskriminante D =',art:'n',a:D},{l:'Lösungsmenge',art:'L',a:D<0?[]:D?[-h+w,-h-w]:[-h],k:[1,p,q],tol:ganz?1e-6:.0051}],
   tipp:'Halbiere p, quadriere das Ergebnis und ziehe q ab. Das ist die Diskriminante.',weg:'<p>p = '+de(p)+' und q = '+de(q)+'.</p><p>D = '+(h<0?'('+de(h)+')':h)+'² − '+(q<0?'('+de(q)+')':q)+' = '+de(D)+'</p>'+(D<0?'<p>D ist negativ, also L = ❴ ❵.</p>':D===0?'<p>D ist null. Die einzige Lösung ist x = '+de(-h)+'.</p>':'<p>x_1_/_2 = '+de(-h)+' ± √{'+D+'}, also x_1 '+(ganz?'= ':'≈ ')+r(-h+w)+' und x_2 '+(ganz?'= ':'≈ ')+r(-h-w)+'.</p>')}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['loesungsformel']);
 </script>
 </body>
 </html>

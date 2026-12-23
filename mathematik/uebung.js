@@ -97,7 +97,8 @@ const Mathe=(()=>{
   const knopf=(t,k,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(k)b.className=k;b.addEventListener('click',fn);return b};
   const kasten=(k,h)=>{const d=document.createElement('div');d.className=k;d.innerHTML=h;return d};
 
-  function uebungen(id,aufgaben){const ziel=document.getElementById(id),stand=document.createElement('p');stand.className='stand';stand.setAttribute('role','status');ziel.append(stand);
+  const training=[]; // Zufallsaufgaben der Seite, auch für das Arbeitsblatt
+  function uebungen(id,aufgaben){training.push(...aufgaben.filter(a=>typeof a==='function'));const ziel=document.getElementById(id),stand=document.createElement('p');stand.className='stand';stand.setAttribute('role','status');ziel.append(stand);
     const fest=aufgaben.filter(a=>typeof a!=='function').length,fertig=new Set();const zeig=()=>{stand.textContent=fertig.size===fest?`Super, du hast alle ${fest} Aufgaben gelöst!`:`${fertig.size} von ${fest} Aufgaben gelöst`};zeig();
     aufgaben.forEach((q,i)=>{const karte=document.createElement('section');karte.className='ueb';ziel.append(karte);
       const bau=()=>{const a=typeof q==='function'?q():q;let versuche=0;karte.className='ueb';karte.innerHTML=`<h3>${typeof q==='function'?'Training':'Aufgabe '+(i+1)}: ${a.t}</h3>${m2(a.x)}`;
@@ -111,7 +112,8 @@ const Mathe=(()=>{
   const m2=s=>{const t=m(s);return/^<(p|div|svg)/.test(t)?t:`<p>${t}</p>`};
 
   /* Übungstest: Rückmeldung erst nach dem Abgeben. varianten(v) liefert die Aufgaben der Fassung v (0, 1, …), jede mit thema:[Name,Link] */
-  function test(id,anzahl,varianten){const ziel=document.getElementById(id);let v=0;
+  let fassung,testAufgaben,testWechseln;
+  function test(id,anzahl,varianten){const ziel=document.getElementById(id);let v=0;fassung=()=>v;testAufgaben=()=>varianten(v);testWechseln=()=>{v=(v+1)%anzahl;bau()};
     const bau=()=>{ziel.innerHTML='';const A=varianten(v);const alle=A.map((a,i)=>{const k=document.createElement('section');k.className='ueb';k.innerHTML=`<h3>Aufgabe ${i+1}: ${a.t}</h3>${m2(a.x)}`;ziel.append(k);const L=felder(a,k);k.querySelector('h3').insertAdjacentHTML('beforeend',` <small>(${L.length} ${L.length===1?'Punkt':'Punkte'})</small>`);const w=kasten('weg',`<p><strong>Rechenweg</strong></p>${m2(a.weg)}`);w.hidden=true;k.append(w,kasten('nur-lehrer weg',`<p><strong>Lösung</strong></p>${m2(a.weg)}`));return{a,k,L,w}});
       const ende=document.createElement('section');ende.className='ueb ergebnis';ende.setAttribute('role','status');ende.innerHTML='<p>Prüfe deine Antworten noch einmal. Nach dem Abgeben kannst du nichts mehr ändern.</p>';let gewarnt=false;
       const ab=knopf('Test abgeben','',()=>{const leer=alle.flatMap(q=>q.L).filter(l=>!l.ein.value.trim()).length;
@@ -121,5 +123,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

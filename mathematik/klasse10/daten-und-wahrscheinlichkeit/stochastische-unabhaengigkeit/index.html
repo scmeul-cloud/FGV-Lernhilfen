@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>In einem Topf liegen 10 Lose, 4 davon gewinnen. Du ziehst zweimal. Legst du das erste Los zurück, ist beim zweiten Zug alles wie vorher: Die Wahrscheinlichkeit für einen Gewinn beträgt wieder <span class="br"><span>4</span><span>10</span></span>. Der erste Zug hat keinen Einfluss. Behältst du das erste Los (<strong>Ziehen ohne Zurücklegen</strong>), ändert sich die Zusammensetzung im Topf, und damit ändert sich auch die Wahrscheinlichkeit.</p>
@@ -77,6 +78,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Mit und ohne Zurücklegen',x:'In einem Beutel sind 8 Kugeln, 2 davon sind blau. Du ziehst zweimal. E: Die erste Kugel ist blau. F: Die zweite Kugel ist blau.',
@@ -99,6 +102,7 @@ Mathe.uebungen('liste',[
   tipp:'Bei Unabhängigkeit darfst du multiplizieren. „Mindestens ein Treffer“ ist das Gegenereignis zu „beide daneben“.',weg:'<p>Beide treffen: 0,9 · 0,9 = 0,81. Beide daneben: 0,1 · 0,1 = 0,01. Mindestens ein Treffer: 1 − 0,01 = 0,99.</p><p>Wird die Spielerin nach einem Fehlwurf nervös, beeinflusst der erste Wurf den zweiten.</p>'},
  ()=>{const z=Mathe.zuf,p=z(2,8),q=z(2,8),un=Math.random()<.5,s=un?0:(z(0,1)?1:-1)*z(2,Math.min(8,2*Math.min(p*q,p*(10-q),(10-p)*q,(10-p)*(10-q))-1)),a=2*p*q+s,A=20*p,B=20*q,d=Mathe.de;return{t:'Unabhängig oder nicht?',x:'<p>200 Personen wurden befragt.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,A-a,A],['~A',B-a,200-A-B+a,200-A],['Summe',B,200-B,200]]),f:[{l:'P(A) · P(B) =',art:'p',a:p*q/100},{l:'P(A∩B) =',art:'p',a:a/200},{l:'A und B sind stochastisch',art:'w',o:['unabhängig','abhängig'],a:un?0:1}],tipp:'Teile die Anzahlen zuerst durch 200.',weg:'P(A) · P(B) = '+d(p/10)+' · '+d(q/10)+' = '+d(p*q/100)+'. P(A∩B) = {'+a+'/200} = '+d(a/200)+'. '+(un?'Die Werte sind gleich, also sind A und B unabhängig.':'Die Werte sind verschieden, also sind A und B abhängig.')}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['stochastische-unabhaengigkeit']);
 </script>
 </body>
 </html>

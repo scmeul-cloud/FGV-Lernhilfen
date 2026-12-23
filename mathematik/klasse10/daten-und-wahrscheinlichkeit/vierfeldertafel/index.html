@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Oft interessieren uns zwei <strong>Merkmale</strong> gleichzeitig, zum Beispiel „ist in einem Sportverein“ (V) und „spielt ein Instrument“ (I). Jede befragte Person hat ein Merkmal oder hat es nicht. Für „nicht“ schreibt man einen Strich über den Buchstaben: <span class="q">V</span> bedeutet „nicht im Verein“. Man nennt <span class="q">V</span> das <strong>Gegenereignis</strong> zu V.</p>
@@ -75,6 +76,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Fahrrad und Mensa',x:'Von 150 Schülerinnen und Schülern kommen 90 mit dem Fahrrad (F). 60 essen in der Mensa (M). 36 machen beides. Ergänze die Vierfeldertafel.',
@@ -97,6 +100,7 @@ Mathe.uebungen('liste',[
   tipp:'Die Gruppen sind verschieden groß. Teile jeweils durch die Größe der Gruppe.',weg:'<p>Mit Training: {60/80} = 75 %. Ohne Training: {24/40} = 60 %.</p><p>Die Anteile sprechen für das Training. Leons Begründung mit den Anzahlen reicht aber nicht, weil die Gruppen verschieden groß sind.</p>'},
  ()=>{const z=Mathe.zuf,a=z(12,60),b=z(12,60),c=z(12,60),d=z(12,60),n=a+b+c+d;return{t:'Tafel ergänzen',x:'Fülle die Lücken aus.',f:[{art:'n',tafel:[['','B','~B','Summe'],['A',a,{a:b},a+b],['~A',{a:c},{a:d},{a:c+d}],['Summe',a+c,{a:b+d},n]]}],tipp:'Zeilen und Spalten müssen jeweils die Randsumme ergeben.',weg:(a+b)+' − '+a+' = '+b+', '+(a+c)+' − '+a+' = '+c+', '+n+' − '+(a+b)+' = '+(c+d)+', '+n+' − '+(a+c)+' = '+(b+d)+' und '+(c+d)+' − '+c+' = '+d+'.'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['vierfeldertafel']);
 </script>
 </body>
 </html>

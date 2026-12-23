@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>In einer Schachtel liegen 20 Pralinen, 9 davon haben eine Nuss. Wer blind zugreift, erwischt mit der <strong>Wahrscheinlichkeit</strong> <span class="br"><span>9</span><span>20</span></span> = 45 % eine Nuss. Weiß man aber schon, dass die Praline aus Vollmilch ist, zählen nur noch die 12 Vollmilchpralinen. Darunter sind nur 3 mit Nuss, und die Wahrscheinlichkeit sinkt auf 25 %. Das Vorwissen verändert also die Wahrscheinlichkeit.</p>
@@ -77,6 +78,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Karten ziehen',x:'In einem Stapel liegen 40 Karten. 16 davon sind rot (R). 10 Karten haben einen Stern (S). 6 Karten sind rot und haben einen Stern. Du ziehst blind eine Karte.',
@@ -99,6 +102,7 @@ Mathe.uebungen('liste',[
   tipp:'2 % von 1000 sind 20 Kranke. Der Test erkennt 95 % von diesen 20. Von den 980 Gesunden sind 10 % positiv.',weg:'<p>Kranke: 20, davon positiv 0,95 · 20 = 19 und negativ 1. Gesunde: 980, davon positiv 0,1 · 980 = 98 und negativ 882. Positiv insgesamt: 19 + 98 = 117.</p><p>P_T(K) = {19/117} ≈ 16,2 %. Es gibt so viele Gesunde, dass die 98 falschen Ergebnisse die 19 richtigen deutlich überwiegen.</p>'},
  ()=>{const z=Mathe.zuf,a=z(5,40),b=z(5,40),c=z(5,40),d=z(5,40);return{t:'Bedingte Wahrscheinlichkeiten',x:'<p>Lies aus der Tafel ab und berechne.</p>'+Mathe.tafelText([['','B','~B','Summe'],['A',a,b,a+b],['~A',c,d,c+d],['Summe',a+c,b+d,a+b+c+d]]),f:[{l:'P_A(B) =',art:'p',a:a/(a+b)},{l:'P_B(A) =',art:'p',a:a/(a+c)}],tipp:'Die Bedingung steht unten am P. Ihr Rand kommt in den Nenner.',weg:'P_A(B) = {'+a+'/'+(a+b)+'} '+Mathe.pz(a/(a+b))+' und P_B(A) = {'+a+'/'+(a+c)+'} '+Mathe.pz(a/(a+c))}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['bedingte-wahrscheinlichkeiten']);
 </script>
 </body>
 </html>

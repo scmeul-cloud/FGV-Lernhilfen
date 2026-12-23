@@ -35,6 +35,7 @@
   </section>
   <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
   <div id="test"></div>
+  <section id="blatt"></section>
 </main>
 <footer>
   <div class="wrap">
@@ -44,6 +45,7 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
 <script>
 (()=>{
 const S=['Statistiken beurteilen','../statistiken/index.html'],V=['Vierfeldertafel','../vierfeldertafel/index.html'],B=['Bedingte Wahrscheinlichkeiten','../bedingte-wahrscheinlichkeiten/index.html'],U=['Stochastische Unabhängigkeit','../stochastische-unabhaengigkeit/index.html'];
@@ -86,6 +88,7 @@ Mathe.test('test',3,v=>{
    weg:'<p>Es sind noch '+(l[0]-1)+' Kugeln, davon '+(l[1]-1)+' grüne: {'+(l[1]-1)+'/'+(l[0]-1)+'} '+pz((l[1]-1)/(l[0]-1))+'. Der erste Zug verändert den zweiten, also abhängig.</p><p>Zweimal treffen: '+z(x)+' · '+z(x)+' = '+z(x*x)+'. Mindestens einmal: 1 − '+z(1-x)+' · '+z(1-x)+' = '+z(1-(1-x)**2)+'.</p>'}
  ]});
 })();
+Mathe.arbeitsblatt({test:true,titel:'Übungstest',thema:'Daten und Wahrscheinlichkeit'});
 </script>
 </body>
 </html>

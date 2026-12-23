@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Steht eine Gleichung als <strong>Produkt</strong> da, zum Beispiel (x − 3) · (x + 7) = 0, dann liest du die Lösungen direkt ab. Nach dem <strong>Satz vom Nullprodukt</strong> muss eine der Klammern null sein. Die Klammern (x − 3) und (x + 7) heißen <strong>Linearfaktoren</strong>.</p>
@@ -75,6 +76,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Direkt ablesen',x:'<p>Bestimme jeweils die Lösungsmenge.</p>',f:[{l:'(x − 7) · (x + 2) = 0',art:'L',a:[7,-2],k:[1,-5,-14]},{l:'(x + 5)² = 0',art:'L',a:[-5],k:[1,10,25]},{l:'3 · (x − 1) · (x + 6) = 0',art:'L',a:[1,-6],k:[3,15,-18]}],
@@ -93,6 +96,7 @@ Mathe.uebungen('liste',[
   return{t:'Zwei Zahlen finden',x:'<p>Löse '+Mathe.term(1,r+s,r*s)+' = 0.</p>',f:[{l:'Lösungsmenge',art:'L',a:r===s?[-r]:[-r,-s],k:[1,r+s,r*s]}],tipp:'Suche zwei Zahlen mit dem Produkt '+de(r*s)+' und der Summe '+de(r+s)+'.',
   weg:'<p>'+in_(r)+' · '+in_(s)+' = '+de(r*s)+' und '+de(r)+' + '+in_(s)+' = '+de(r+s)+'.</p><p>Also '+kl(r)+' · '+kl(s)+' = 0 und L = ❴'+(r===s?de(-r):de(-r)+'; '+de(-s))+'❵.</p>'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['linearfaktorzerlegung']);
 </script>
 </body>
 </html>

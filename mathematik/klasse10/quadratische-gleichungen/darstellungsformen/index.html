@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Negative Zahlen gibst du mit einem Minuszeichen ein. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Der Graph einer <strong>quadratischen Funktion</strong> heißt <strong>Parabel</strong>. Ihr tiefster oder höchster Punkt ist der <strong>Scheitelpunkt</strong>. Die Schnittstellen mit der x-Achse heißen <strong>Nullstellen</strong>, und wo die Parabel die y-Achse trifft, liegt der <strong>y-Achsenabschnitt</strong>.</p>
@@ -78,6 +79,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Scheitelpunkt ablesen',x:'<p>Gegeben sind f(x) = (x − 4)² + 3 und g(x) = 2(x + 1)² − 5.</p>',
@@ -103,6 +106,7 @@ Mathe.uebungen('liste',[
   tipp:'Halbiere die Zahl vor x und quadriere sie. Diese Zahl ergänzt du und ziehst sie wieder ab.',
   weg:'<p>'+2*v+' : 2 = '+v+' und '+v+'² = '+d*d+'.</p><p>f(x) = '+Mathe.term(1,-2*d,0)+' + '+d*d+' − '+d*d+(c?(c<0?' − ':' + ')+Math.abs(c):'')+' = (x '+z+' '+v+')²'+(e?(e<0?' − ':' + ')+Math.abs(e):'')+'</p><p>Also d = '+Mathe.de(d)+' und e = '+Mathe.de(e)+'.</p>'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['darstellungsformen']);
 </script>
 </body>
 </html>

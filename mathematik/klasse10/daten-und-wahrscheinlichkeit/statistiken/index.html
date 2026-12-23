@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Wahrscheinlichkeiten und Anteile kannst du als Bruch (3/8), als Dezimalzahl (0,375) oder in Prozent (37,5 %) eingeben. Runde Prozentwerte auf eine Nachkommastelle.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Eine <strong>Statistik</strong> fasst viele Daten übersichtlich zusammen. Oft wird sie mit einem Diagramm dargestellt, damit man das Ergebnis auf einen Blick erfasst. Genau das macht Diagramme aber auch anfällig für <strong>Manipulation</strong>: Die Zahlen stimmen, und trotzdem entsteht ein falscher Eindruck.</p>
@@ -76,6 +77,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Der steile Anstieg',x:'<p>Ein Streaming-Dienst wirbt mit diesem Diagramm für seine Abos (in Tausend).</p>'+Mathe.saeulen({von:990,bis:1040,schritt:10,werte:[1000,1010,1020,1030],namen:['Jan','Feb','Mär','Apr'],alt:'Säulendiagramm mit den Werten 1000, 1010, 1020 und 1030. Die Achse beginnt bei 990.'}),
@@ -96,6 +99,7 @@ Mathe.uebungen('liste',[
   tipp:'Teile jeweils die Zunahme durch den alten Wert.',weg:'<p>A: {2/2} = 1 = 100 %. B: {20/200} = 0,1 = 10 %. Bei B kamen 20 Verletzte dazu, bei A nur 2.</p><p>Der hohe Prozentsatz bei A entsteht nur, weil der Grundwert so klein ist.</p>'},
  ()=>{const a=Mathe.zuf(4,40)*50,p=Mathe.zuf(1,12),b=a+a*p/100;return{t:'Anstieg berechnen',x:'Ein Diagramm zeigt einen scheinbar riesigen Anstieg von '+Mathe.de(a)+' auf '+Mathe.de(b)+'.',f:[{l:'Um wie viel Prozent ist der Wert wirklich gestiegen?',art:'p',a:p/100}],tipp:'Teile die Zunahme durch den alten Wert.',weg:'Zunahme: '+Mathe.de(b)+' − '+Mathe.de(a)+' = '+Mathe.de(b-a)+'. Anteil: {'+Mathe.de(b-a)+'/'+Mathe.de(a)+'} = '+Mathe.de(p/100)+' = '+p+' %.'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['statistiken']);
 </script>
 </body>
 </html>

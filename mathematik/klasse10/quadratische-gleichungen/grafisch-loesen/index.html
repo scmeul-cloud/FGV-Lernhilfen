@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Zeichne in deinem Heft mit der Parabelschablone, wenn kein Bild dabei ist. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Eine <strong>quadratische Gleichung</strong> ist eine Gleichung, in der x² als höchste Potenz vorkommt, zum Beispiel x² + 2x − 3 = 0. Eine <strong>Lösung</strong> ist eine Zahl, die beim Einsetzen eine wahre Aussage ergibt. Alle Lösungen zusammen bilden die <strong>Lösungsmenge</strong> L.</p>
@@ -76,6 +77,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Nullstellen ablesen',x:'<p>Das Bild zeigt den Graphen von f(x) = x² − x − 6. Löse damit die Gleichung x² − x − 6 = 0.</p>'+Mathe.graph({x:[-4,5],y:[-7,4],v:.65,k:[[1,-1,-6]],alt:'Parabel, die die x-Achse bei −2 und 3 schneidet'}),
@@ -95,6 +98,7 @@ Mathe.uebungen('liste',[
   return{t:'Lösungen ablesen',x:'<p>Löse '+Mathe.term(1,b,c)+' = 0 mit dem Graphen.</p>'+Mathe.graph({x:[-6,6],y:[-7,5],v:.7,k:[[1,b,c]],alt:'Parabel, deren Nullstellen abgelesen werden sollen'}),f:[{l:'Lösungsmenge',art:'L',a:r===s?[r]:[r,s],k:[1,b,c]}],
   tipp:'Lies ab, wo die Parabel die x-Achse schneidet oder berührt.',weg:r===s?'<p>Die Parabel berührt die x-Achse nur bei '+de(r)+'. Also L = ❴'+de(r)+'❵.</p>':'<p>Die Parabel schneidet die x-Achse bei '+de(r)+' und bei '+de(s)+'. Also L = ❴'+de(r)+'; '+de(s)+'❵.</p>'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['grafisch-loesen']);
 </script>
 </body>
 </html>

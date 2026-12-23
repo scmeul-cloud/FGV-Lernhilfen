@@ -35,6 +35,7 @@
   </section>
   <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
   <div id="test"></div>
+  <section id="blatt"></section>
 </main>
 <footer>
   <div class="wrap">
@@ -44,6 +45,7 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
 <script>
 (()=>{
 const F=['Darstellungsformen','../darstellungsformen/index.html'],G=['Grafisch lösen','../grafisch-loesen/index.html'],E=['Einfache Gleichungen','../einfache-gleichungen/index.html'],V=['Linearfaktorzerlegung','../linearfaktorzerlegung/index.html'],P=['pq-Formel','../loesungsformel/index.html'],S=['Probleme lösen','../probleme-loesen/index.html'];
@@ -77,6 +79,7 @@ Mathe.test('test',3,v=>{
   {thema:S,t:'Die Modellrakete',x:'<p>Eine Modellrakete startet von einem Dach. Ihre Höhe über dem Boden nach t Sekunden ist etwa h(t) = '+term(-5,5*(t1-1),5*t1).replace(/x/g,'t')+' (in Metern).</p>',f:[{l:'Nach wie vielen Sekunden landet sie auf dem Boden?',art:'n',a:t1},{l:'Nach wie vielen Sekunden ist sie am höchsten?',art:'n',a:tm},{l:'Größte Höhe (in m)',art:'n',a:hm}],
    weg:'<p>h(t) = 0, durch −5 geteilt: '+term(1,1-t1,-t1).replace(/x/g,'t')+' = 0. Die Lösungen sind '+t1+' und −1. Sie landet nach '+t1+' Sekunden.</p><p>Mitte der Nullstellen: (−1 + '+t1+') : 2 = '+de(tm)+'. h('+de(tm)+') = '+de(hm)+'. Die größte Höhe ist '+de(hm)+' m.</p>'}]});
 })();
+Mathe.arbeitsblatt({test:true,titel:'Übungstest',thema:'Quadratische Gleichungen'});
 </script>
 </body>
 </html>

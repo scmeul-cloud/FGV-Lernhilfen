@@ -41,6 +41,7 @@
   <h2 id="uebungen">Übungsaufgaben</h2>
   <p>Trage deine Ergebnisse ein und tippe auf „Kontrollieren“. Rechne zuerst im Heft. Bei einer Lösungsmenge trennst du die Zahlen mit einem Semikolon, zum Beispiel −2; 5. Die Reihenfolge ist egal. Gibt es keine Lösung, schreibst du „keine“.</p>
   <div id="liste"></div>
+  <section id="blatt"></section>
 
   <h2 id="nachlesen">Zum Nachlesen</h2>
   <p>Bei <strong>Sachaufgaben</strong> helfen dir vier Schritte. Zuerst <strong>verstehst</strong> du die Aufgabe und notierst, was gegeben und was gesucht ist. Dann <strong>planst</strong> du: Du machst eine Skizze, legst eine <strong>Variable</strong> fest und schreibst die anderen Größen als <strong>Terme</strong> auf. Danach <strong>rechnest</strong> du, also stellst du die Gleichung auf und löst sie. Zum Schluss <strong>prüfst</strong> du das Ergebnis und schreibst einen Antwortsatz.</p>
@@ -75,6 +76,8 @@
 </footer>
 <script src="../../../../assets/app.js"></script>
 <script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script src="../blatt.js"></script>
 <script>
 Mathe.uebungen('liste',[
  {t:'Zahlenrätsel',x:'<p>Multipliziert man eine natürliche Zahl x mit der nächstgrößeren Zahl, erhält man 156.</p>',f:[{l:'Lösungsmenge der Gleichung x · (x + 1) = 156',art:'L',a:[12,-13],k:[1,1,-156]},{l:'Die gesuchte natürliche Zahl',art:'n',a:12}],
@@ -93,6 +96,7 @@ Mathe.uebungen('liste',[
   return{t:'Rechteck gesucht',x:'<p>Ein Rechteck ist '+d+' cm länger als breit. Sein Flächeninhalt beträgt '+A+' cm².</p>',f:[{l:'Breite (in cm)',art:'n',a:b},{l:'Länge (in cm)',art:'n',a:b+d}],tipp:'Nenne die Breite x. Dann ist die Länge x + '+d+'.',
   weg:'<p>x · (x + '+d+') = '+A+', also '+Mathe.term(1,d,-A)+' = 0.</p><p>Die Lösungen sind '+b+' und −'+(b+d)+'. Eine Länge ist nicht negativ, also ist das Rechteck '+b+' cm breit und '+(b+d)+' cm lang.</p>'}}
 ]);
+Mathe.arbeitsblatt(Mathe.blaetter['probleme-loesen']);
 </script>
 </body>
 </html>

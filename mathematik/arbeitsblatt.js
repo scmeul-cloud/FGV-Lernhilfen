@@ -54,8 +54,8 @@
     const misch=(f,a)=>{const n=parseInt(f.slice(1),16);return'#'+[16,8,0].map(k=>Math.round(((n>>k)&255)*a+255*(1-a)).toString(16).padStart(2,'0')).join('')};
     function bild(svg,W){ // die Diagramme aus uebung.js als Linien in das PDF zeichnen
       const vb=svg.getAttribute('viewBox').split(' ').map(Number),f=W/vb[2];
-      const FARBEN={'#3f78b8':BLAU,'#c0392b':BLAU,'#2e8b46':TINTE}; // auf Papier nur Blau und Schwarz
-      const farbe=(v,a)=>!v||v==='none'?null:misch(v==='currentColor'?TINTE:v.startsWith('#')?FARBEN[v]||v:'#ffffff',a);
+      const FARBEN={'var(--chem)':BLAU}; // auf Papier nur Blau und Schwarz
+      const farbe=(v,a)=>!v||v==='none'?null:misch(v==='currentColor'?TINTE:FARBEN[v]||(v.startsWith('#')?v:'#ffffff'),a);
       return{h:vb[3]*f+3,b:W,z:(x0,y0)=>{const X=v=>x0+v*f,Y=v=>y0+v*f;
         const geh=(e,halo)=>{const g=k=>e.getAttribute(k),z=k=>+(g(k)||0),a=+(g('opacity')||1),fl=farbe(g('fill'),a),st=farbe(g('stroke'),a);
           if(st)d.setDrawColor(st);if(fl)d.setFillColor(fl);d.setLineWidth(Math.max(.12,(+(g('stroke-width')||1))*f));const art=fl&&st?'FD':fl?'F':'S';

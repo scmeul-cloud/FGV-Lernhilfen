@@ -26,5 +26,5 @@ Zum lokalen Testen: im Ordner `python3 -m http.server` starten und `http://local
 
 ## Design „Laborheft“
 
-Karopapier, Überschriften in Kalam (Handschrift), Fließtext in Source Sans 3, Textmarker-Gelb, Chemie in gedämpftem Tintenblau, Biologie in Moosgrün. Lehrerinhalte erscheinen wie Rotstift-Korrekturen.
+Karopapier, Überschriften in Kalam (Handschrift), Fließtext in Source Sans 3, Textmarker-Gelb, Chemie in gedämpftem Tintenblau, Biologie in Moosgrün, Mathematik in kräftigem Tintenblau mit Schwarz wie auf den Arbeitsblättern. Lehrerinhalte erscheinen wie Rotstift-Korrekturen.
 Die Schriften liegen in `assets/fonts/` (SIL Open Font License, Lizenztexte daneben), es wird nichts von Google geladen.

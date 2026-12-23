@@ -79,7 +79,7 @@ const Mathe=(()=>{
   const tafelText=(z)=>'<div class="breit"><table class="vft">'+z.map((r,i)=>'<tr>'+r.map((v,j)=>i&&j?`<td>${m(v)}</td>`:`<th>${m(v)}</th>`).join('')+'</tr>').join('')+'</table></div>';
   function saeulen(o){const Y=v=>250-(v-o.von)/(o.bis-o.von)*210;let g='';
     for(let v=o.von;v<=o.bis+1e-9;v+=o.schritt)g+=`<path d="M64 ${Y(v)}H520" stroke="currentColor" opacity=".25"/><text x="56" y="${Y(v)+6}" text-anchor="end">${v}</text>`;
-    o.werte.forEach((v,i)=>{const x=92+i*(420/o.werte.length),b=260/o.werte.length;g+=`<rect x="${x}" y="${Y(v)}" width="${b}" height="${250-Y(v)}" fill="#3f78b8" stroke="currentColor" stroke-width="1.5"/><text x="${x+b/2}" y="${Y(v)-7}" text-anchor="middle" font-weight="700">${v}</text><text x="${x+b/2}" y="274" text-anchor="middle">${o.namen[i]}</text>`});
+    o.werte.forEach((v,i)=>{const x=92+i*(420/o.werte.length),b=260/o.werte.length;g+=`<rect x="${x}" y="${Y(v)}" width="${b}" height="${250-Y(v)}" fill="var(--chem)" stroke="currentColor" stroke-width="1.5"/><text x="${x+b/2}" y="${Y(v)-7}" text-anchor="middle" font-weight="700">${v}</text><text x="${x+b/2}" y="274" text-anchor="middle">${o.namen[i]}</text>`});
     return`<svg class="bild" viewBox="0 0 540 290" role="img" aria-label="${o.alt}">${g}<path d="M64 24V250H528" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>`}
   // Term a·x² + b·x + c als Text
   function term(a,b,c){const g=(k,x,erst)=>k?((k<0?(erst?'−':' − '):erst?'':' + ')+(Math.abs(k)===1&&x?'':de(Math.abs(k)))+x):'';const t=g(a,'x²',true);return(t+g(b,'x',!t)+g(c,'',!t&&!b))||'0'}
@@ -88,8 +88,8 @@ const Mathe=(()=>{
     for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${de(a)}</text>`}
     for(let b=Math.ceil(ya/sy)*sy;b<=yb;b+=sy){g+=`<path d="M10 ${Y(b)}H${B-10}" stroke="currentColor" opacity=".18"/>`;if(b&&b<yb)z+=`<text x="${X(0)-7}" y="${Y(b)+6}" text-anchor="end">${de(b)}</text>`}
     g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">x</text><text x="${X(0)+10}" y="18">y</text>`;
-    let q='';o.k.forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['#3f78b8','#2e8b46'][i]}" stroke-width="3.5"/>`});
-    (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="#c0392b"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
+    let q='';o.k.forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
+    (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="var(--chem)"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
     return`<svg class="bild" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt}"><clipPath id="${id}"><rect x="10" y="10" width="${B-20}" height="${(H-20).toFixed(0)}"/></clipPath>${g}<g clip-path="url(#${id})">${q}</g><g style="paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${z}</g></svg>`}
   let gnr=0;
   function baum(o){const svg=(s,x,y,a)=>{ // kleine Formelsetzung im SVG

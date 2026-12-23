@@ -18,7 +18,7 @@
   --line:light-dark(#1f2a24,#c9d2cb);
   --chem:light-dark(#365a87,#93b3dc);        /* gedämpftes Tintenblau (Chemie) */
   --bio:light-dark(#5a7a2a,#a6c66c);         /* Moosgrün (Biologie) */
-  --mathe:light-dark(#a8442a,#f0a07a);       /* Rotstift (Mathematik) */
+  --mathe:light-dark(#1c3f94,#9db8f2);       /* Tintenblau wie auf den Arbeitsblättern (Mathematik) */
   --gelb:#ffe45c;                            /* Textmarker */
   --accent:#ffe45c;
   --marker:light-dark(#ffe45c,rgba(255,228,92,.38));

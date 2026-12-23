@@ -4,11 +4,11 @@
    die eine Aufgabe mit neuen Zufallszahlen liefert.
    Felder: {l:Beschriftung, a:Lösung, art:'p' (Wahrscheinlichkeit/Anteil) | 'n' (Zahl) | 'w' (Auswahl, o:[…], a:Nummer)}
    oder art:'L' (Lösungsmenge, a:[…]; Eingabe wie −3; 5 oder „keine“; k:[a,b,c] = Gleichung ax²+bx+c=0 zum Nachprüfen). tol = erlaubte Abweichung bei gerundeten Werten.
-   Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern.
+   Zusätzlich im Text: √{…} = Wurzel, ❴ ❵ = geschweifte Klammern, ‹SA′› = Strecke von S bis A′ (Strich darüber).
    oder {tafel:[[…]], art} mit Zahlen; Eingabefelder stehen dort als {a:Lösung}. */
 const Mathe=(()=>{
   const m=s=>String(s).replace(/(<strong>[a-f]\)<\/strong>) <\/p><p>/g,'$1 ').replace(/\{((?:[^{}/])+)\/((?:[^{}])+)\}/g,(_,a,b)=>`<span class="br"><span>${m(a)}</span><span>${m(b)}</span></span>`)
-    .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>');
+    .replace(/√\{([^{}]*)\}/g,'√<span class="wz">$1</span>').replace(/❴/g,'{').replace(/❵/g,'}').replace(/_\//g,'<sub>/</sub>').replace(/_~(\w)/g,'<sub><span class="q">$1</span></sub>').replace(/_(\w)/g,'<sub>$1</sub>').replace(/~(\w)/g,'<span class="q">$1</span>').replace(/‹([^›]*)›/g,'<span class="q">$1</span>').replace(/′/g,"'");
   const de=(x,n=4)=>String(+x.toFixed(n)).replace('.',',').replace('-','−');
   const pz=x=>{const v=+(x*100+1e-9).toFixed(1),genau=Math.abs(v-x*100)<1e-9;return(genau?'= ':'≈ ')+de(v,1)+' %'};
   /* Rechenwege Schritt für Schritt (Mathe.weg):
@@ -36,7 +36,9 @@ const Mathe=(()=>{
       return kopf+R(k,`${z} ${de(h)} ± ${de(w,n)}`)+R(`${v}_1 ${z} ${de(h)} + ${de(w,n)}`,`${z} ${de(h+w,n)}`)+R(`${v}_2 ${z} ${de(h)} − ${de(w,n)}`,`${z} ${de(h-w,n)}`)+(ohne||!g?'':R(L(h-w,h+w)))};
     // x² = n lösen, rechts die Wurzel
     const wurzel=(n,v='x')=>{const w=Math.sqrt(n),g=glatt(w),z=g?'=':'≈';return R(`${v}² = ${de(n)} | √`)+P('Es gibt eine positive und eine negative Lösung.')+(g?R(`${v}_1 = √{${de(n)}}`,`= ${de(w)}`)+R(`${v}_2 = −√{${de(n)}}`,`= ${de(-w)}`):R(`${v}_1 = √{${de(n)}}`,`${z} ${de(w,2)}`)+R(`${v}_2 = −√{${de(n)}}`,`${z} ${de(-w,2)}`))};
-    return{R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
+    // Verhältnisgleichung {x/c} = {n/d} lösen: beide Seiten mal c
+    const vg=(c,n,d,v='x')=>{const q=n/d;return R(`{${v}/${de(c)}} = {${de(n)}/${de(d)}} | · ${de(c)}`,`${v} = {${de(n)}/${de(d)}} · ${de(c)}`,glatt(q)&&n%d!==0||q===Math.round(q)?`= ${de(q)} · ${de(c)}`:`= {${de(+(n*c).toFixed(6))}/${de(d)}}`,ist(q*c,2))};
+    return{vg,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
   // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
   function lesen(s){
@@ -88,10 +90,36 @@ const Mathe=(()=>{
     for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${de(a)}</text>`}
     for(let b=Math.ceil(ya/sy)*sy;b<=yb;b+=sy){g+=`<path d="M10 ${Y(b)}H${B-10}" stroke="currentColor" opacity=".18"/>`;if(b&&b<yb)z+=`<text x="${X(0)-7}" y="${Y(b)+6}" text-anchor="end">${de(b)}</text>`}
     g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">x</text><text x="${X(0)+10}" y="18">y</text>`;
-    let q='';o.k.forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
+    let q='';(o.k||[]).forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
+    (o.fig||[]).forEach(([p,f,n])=>{const w=['var(--chem)','currentColor'][f],mx=p.reduce((a,c)=>a+c[0],0)/p.length,my=p.reduce((a,c)=>a+c[1],0)/p.length;q+=`<path d="${[...p,p[0]].map(([a,b],i)=>(i?'L':'M')+X(a).toFixed(1)+' '+Y(b).toFixed(1)).join('')}" fill="none" stroke="${w}" stroke-width="3.5"/>`;
+      p.forEach(([a,b],i)=>{const l=Math.hypot(a-mx,b-my)||1;q+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(b).toFixed(1)}" r="4.5" fill="${w}"/>`;z+=`<text x="${(X(a)+(a-mx)/l*19).toFixed(1)}" y="${(Y(b)-(b-my)/l*19+6).toFixed(1)}" text-anchor="middle" font-weight="700">${n[i]}</text>`})});
     (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="var(--chem)"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
     return`<svg class="bild" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt}"><clipPath id="${id}"><rect x="10" y="10" width="${B-20}" height="${(H-20).toFixed(0)}"/></clipPath>${g}<g clip-path="url(#${id})">${q}</g><g style="paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${z}</g></svg>`}
   let gnr=0;
+  // Bausteine für Strahlensatzfiguren: Text mit weißem Rand, Maßpfeil
+  const halo=t=>`<g style="paint-order:stroke;stroke:var(--bg2);stroke-width:5px">${t}</g>`,wort=(t,x,y,a='middle')=>t?`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="${a}" font-weight="${/^[a-zA-Z]'?$/.test(t)?700:400}">${t}</text>`:'';
+  const strecke=(p,q,f='currentColor',w=2.5)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${f}" stroke-width="${w}" fill="none"/>`;
+  /* Strahlensatzfigur als Skizze (nicht maßstabsgetreu). k = Verhältnis der langen zur kurzen Strecke, art 'V' (S außen) oder 'X' (S in der Mitte), senk = Parallelen senkrecht.
+     m = Beschriftungen {sa,aa,sa2,sb,bb,sb2,ab,ab2}; sa2 und sb2 stehen an einem Maßpfeil für die ganze Strecke; namen:false lässt A, B, A', B' weg */
+  function strahl(o){const M=o.m||{},auf=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t],mitte=(p,q)=>auf(p,q,.5),pk=(p,n,dx,dy)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="currentColor"/>`+(n?`<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" text-anchor="middle" font-weight="700">${n}</text>`:'');
+    const N=o.namen===false?['','','','']:['A','B',"A'","B'"];let g='',z='',S,A,B,C,D,H;
+    if(o.art==='X'){const q=Math.max(.55,Math.min(.95,o.k));S=[285,140];A=[80,240];B=[80,o.senk?52:70];if(o.senk){A=[80,225]}C=auf(A,S,1+q);D=auf(B,S,1+q);H=280;
+      g+=strecke(auf(A,C,-.05),auf(A,C,1.06))+strecke(auf(B,D,-.05),auf(B,D,1.06))+strecke(auf(A,B,-.14),auf(A,B,1.14),'var(--chem)',3.5)+strecke(auf(C,D,-.2),auf(C,D,1.2),'var(--chem)',3.5);
+      const t=(p,q,w,dy)=>{const c=mitte(p,q);z+=wort(w,c[0],c[1]+dy)};t(S,A,M.sa,24);t(S,C,M.sa2,-24);t(S,B,M.sb,-24);t(S,D,M.sb2,24);z+=wort(M.ab,70,mitte(A,B)[1],'end')+wort(M.ab2,C[0]+10,mitte(C,D)[1],'start');
+      g+=pk(A,N[0],-16,N[0]?-8:0)+pk(B,N[1],-16,18)+pk(C,N[2],18,20)+pk(D,N[3],18,-8)+pk(S,'S',0,-14)}
+    else{const q=Math.max(1.45,Math.min(2.3,o.k));S=[40,235];C=[430,235];D=[o.senk?430:372,48];A=auf(S,C,1/q);B=auf(S,D,1/q);H=M.sa2?300:272;
+      g+=strecke(S,auf(S,C,1.12))+strecke(S,auf(S,D,1.1))+strecke(auf(A,B,o.senk?0:-.18),auf(A,B,o.senk?1:1.3),'var(--chem)',3.5)+strecke(auf(C,D,o.senk?0:-.1),auf(C,D,o.senk?1:1.16),'var(--chem)',3.5);
+      z+=wort(M.sa,mitte(S,A)[0],254)+wort(M.aa,mitte(A,C)[0],254);const L=Math.hypot(D[0]-S[0],D[1]-S[1]),n=[(D[1]-S[1])/L,-(D[0]-S[0])/L],neb=(p,d)=>[p[0]+n[0]*d,p[1]+n[1]*d],an=(w,p,d)=>{const c=neb(p,d);z+=wort(w,c[0],c[1])};an(M.sb,mitte(S,B),22);an(M.bb,mitte(B,D),22);
+      const pfeil=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/l*9,(q[1]-p[1])/l*9],sp=(r,s)=>strecke(r,[r[0]+s*u[0]-u[1]*.5,r[1]+s*u[1]+u[0]*.5],'currentColor',1.5)+strecke(r,[r[0]+s*u[0]+u[1]*.5,r[1]+s*u[1]-u[0]*.5],'currentColor',1.5);return strecke(p,q,'currentColor',1.5)+sp(p,1)+sp(q,-1)};
+      if(M.sa2){g+=pfeil([S[0],280],[C[0],280]);z+=wort(M.sa2,235,280)}if(M.sb2){const p=neb(S,46),r=neb(D,46);g+=pfeil(p,r);z+=wort(M.sb2,...mitte(p,r))}
+      z+=wort(M.ab,mitte(A,B)[0]+(o.senk?9:12),mitte(A,B)[1]+6,'start')+wort(M.ab2,mitte(C,D)[0]+(o.senk?9:12),mitte(C,D)[1],'start');
+      g+=pk(S,'S',-16,6)+pk(A,N[0],12,-9)+pk(B,N[1],15,16)+pk(C,N[2],15,-9)+pk(D,N[3],18,16)}
+    const oben=M.sb2&&o.art!=='X'?-26:0;return`<svg class="bild" data-breit="108" viewBox="0 0 540 ${H-oben}" role="img" aria-label="${o.alt||'Strahlensatzfigur mit den angegebenen Maßen'}">${verschiebe(g+halo(z),-oben)}</svg>`}
+  // alles um dy nach unten rücken, ohne transform (das Arbeitsblatt kennt nur einfache Formen)
+  const verschiebe=(t,dy)=>dy?t.replace(/ d="([^"]*)"/g,(_,d)=>` d="${d.replace(/([ML])(-?[\d.]+) (-?[\d.]+)/g,(_,b,x,y)=>b+x+' '+(+y+dy).toFixed(1))}"`).replace(/ (cy|y)="(-?[\d.]+)"/g,(_,a,y)=>` ${a}="${(+y+dy).toFixed(1)}"`):t;
+  // Zwei ähnliche Dreiecke nebeneinander: klein und gross = [unten, rechts, links] als Beschriftung
+  function paar(klein,gross,alt){let g='',z='';const d=(x,k,l,f)=>{const P=[[x,220],[x+150*k,220],[x+55*k,220-125*k]];g+=strecke(P[0],P[1],f,3.5)+strecke(P[1],P[2],f,3.5)+strecke(P[2],P[0],f,3.5);z+=wort(l[0],x+75*k,242)+wort(l[1],x+102*k+12,220-62*k-4,'start')+wort(l[2],x+27*k-12,220-62*k-4,'end')};
+    d(60,.9,klein,'var(--chem)');d(300,1.4,gross,'currentColor');return`<svg class="bild" data-breit="108" viewBox="0 0 580 262" role="img" aria-label="${alt||'Zwei ähnliche Dreiecke mit den angegebenen Seitenlängen'}">${g}${halo(z)}</svg>`}
   function baum(o){const svg=(s,x,y,a)=>{ // kleine Formelsetzung im SVG
       const strich=s.startsWith('~'),t=strich?s.slice(1):s;return`<text x="${x}" y="${y}" text-anchor="${a}" font-weight="700"${strich?' text-decoration="overline"':''}>${t}</text>`};
     const A=[140,400],B=[70,210,330,470];let g='';const ast=(x1,y1,x2,y2,t)=>{g+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="currentColor" stroke-width="2"/>`;const l=x2<x1;g+=svg(t,(x1+x2)/2+(l?-12:12),(y1+y2)/2+2,l?'end':'start')};
@@ -109,7 +137,7 @@ const Mathe=(()=>{
         box.querySelectorAll('input').forEach((ein,k)=>{const w=t=>t.replace('~','nicht ');ein.setAttribute('aria-label',`Zeile ${w(q[k][1])}, Spalte ${w(q[k][2])}`);liste.push({f:{art:f.art,a:q[k][0].a},ein,meld,tafel:true})});continue}
       const d=document.createElement('div');d.className='feld';const id='f'+(++nr);
       d.innerHTML=`<label for="${id}">${nummer}${m(f.l)}</label>`+(f.art==='w'?`<select id="${id}"><option value="">bitte wählen</option>${f.o.map((o,i)=>`<option value="${i}">${o}</option>`).join('')}</select>`:`<input id="${id}" type="text" autocomplete="off" autocapitalize="off">`)+'<span class="meld" role="status"></span>';
-      if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
+      if(f.art==='w'&&f.o.some(o=>o.length>30||/[_~{‹]/.test(o))){ // lange Antworten zum Antippen statt im Auswahlmenü
         const sel=d.querySelector('select'),g=document.createElement('div');g.className='wahl';g.setAttribute('role','radiogroup');g.setAttribute('aria-label',d.querySelector('label').textContent);d.classList.add('lang');sel.hidden=true;
         f.o.forEach((o,i)=>{const l=document.createElement('label');l.innerHTML=`<input type="radio" name="${id}"> <span>${m(o)}</span>`;l.firstChild.addEventListener('change',()=>{sel.value=i;sel.classList.remove('gut','falsch')});g.append(l)});sel.after(g)}
       ziel.append(d);liste.push({f,ein:d.querySelector('select,input'),meld:d.querySelector('.meld')})}
@@ -149,5 +177,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,strahl,paar,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

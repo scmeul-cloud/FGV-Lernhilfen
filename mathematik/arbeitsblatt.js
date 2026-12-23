@@ -86,7 +86,7 @@
       [...e.childNodes].forEach(n=>{const t=(n.tagName||'').toLowerCase();
         if(t==='p'){zu();const b=absatz(zeile(n,s),W,s);if(n.classList.contains('antwort')){b.h+=1.5;b.antwort=true}else b.mit=true;aus.push(b)}
         else if(n.classList&&n.classList.contains('rech')){zu();aus.push(RE[re.indexOf(n)])}
-        else if(t==='svg'){zu();aus.push(bild(n,Math.min(W,82)))}
+        else if(t==='svg'){zu();aus.push(bild(n,Math.min(W,+n.dataset.breit||82)))}
         else if(t==='div'){zu();aus.push(tabelle([...n.querySelectorAll('tr')].map(r=>[...r.children].map(c=>c.innerHTML)),s))}
         else lose.push(n)});zu();return aus}
     return{text,tabelle,bloecke,schrift,breite}}

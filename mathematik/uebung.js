@@ -51,13 +51,23 @@ const Mathe=(()=>{
     // Kosinussatz: Seite v aus zwei Seiten und dem eingeschlossenen Winkel, Winkel v gegenüber von a aus drei Seiten
     const kosS=(v,b,c,w)=>{const q=b*b+c*c-2*b*c*tf('cos',w);let n=2;while(n<6&&Math.sqrt(+q.toFixed(n)).toFixed(2)!==Math.sqrt(q).toFixed(2))n++;return R(`${v}² = ${de(b)}² + ${de(c)}² − 2 · ${de(b)} · ${de(c)} · cos(${de(w)}°)`,`${v}² = ${de(b*b)} + ${de(c*c)} − ${de(2*b*c)} · cos(${de(w)}°)`,`${v}² ${ist(q,n)} | √`,`${v} = √{${de(q,n)}}`,ist(Math.sqrt(q),2))};
     const kosW=(v,a,b,c)=>{const s=b*b+c*c,l=a*a-s,n=2*b*c,q=-l/n,t=glatt(q,3)?de(q):(q<0?'−':'')+`{${de(Math.abs(l))}/${de(n)}}`;return R(`${de(a)}² = ${de(b)}² + ${de(c)}² − 2 · ${de(b)} · ${de(c)} · cos(${v})`,`${de(a*a)} = ${de(s)} − ${de(n)} · cos(${v}) | − ${de(s)}`,`${de(l)} = −${de(n)} · cos(${v}) | : (−${de(n)})`,`${t} = cos(${v}) | cos^{−1}`,`${v} = cos^{−1}(${t})`,ist(au('cos',q),1)+'°')};
-    return{tf,au,oben,unten,winkel,hyp,kath,kosS,kosW,vg,lo,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
+    // Trigonometrische Funktionen: pi(z,n) = gekürztes Vielfaches z/n von π als Text, zweiS/zweiC = beide Winkel zu einem Sinus- oder Kosinuswert
+    const pi=(z,n=1)=>{while(Math.abs(z-Math.round(z))>1e-9||Math.abs(n-Math.round(n))>1e-9){z*=10;n*=10}z=Math.round(z);n=Math.round(n);let a=Math.abs(z),b=n;while(b)[a,b]=[b,a%b];z/=a;n/=a;const k=(Math.abs(z)===1?'':Math.abs(z))+'π';return(z<0?'−':'')+(n===1?k:`{${k}/${n}}`)};
+    const zweiS=v=>{const a=+au('sin',v).toFixed(1),neg=v<0;return R(`sin(α) = ${de(v)} | sin^{−1}`,`α_1 = sin^{−1}(${de(v)})`,ist(au('sin',v),1)+'°')+(neg?P('Dieser Winkel ist negativ. Zähle eine ganze Drehung dazu.')+R(`${de(a)}° + 360° = ${de(a+360,1)}°`)+P('Der zweite Punkt liegt gespiegelt auf der anderen Seite.')+R(`α_2 = 180° − (${de(a)}°)`,`= ${de(180-a,1)}°`):P('Der zweite Punkt liegt gespiegelt auf der linken Seite.')+R(`α_2 = 180° − ${de(a)}°`,`= ${de(180-a,1)}°`))};
+    const zweiC=v=>{const a=+au('cos',v).toFixed(1);return R(`cos(α) = ${de(v)} | cos^{−1}`,`α_1 = cos^{−1}(${de(v)})`,ist(au('cos',v),1)+'°')+P('Der zweite Punkt liegt gespiegelt auf der anderen Seite der x-Achse.')+R(`α_2 = 360° − ${de(a)}°`,`= ${de(360-a,1)}°`)};
+    // Periode aus b, b aus der Periode (Zahl oder Vielfaches von π), Umrechnen zwischen Gradmaß und Bogenmaß
+    const periode=b=>R(`p = {2π/${de(b)}}`,...(pi(2,b)===`{2π/${de(b)}}`?[]:[`= ${pi(2,b)}`]),`≈ ${de(2*Math.PI/b,2)}`);
+    const bAus=(p,mitPi,v='p')=>{const t=mitPi?pi(p):de(p),q=mitPi?2/p:2*Math.PI/p,e=`{2π/${t}}`;return R(`${v} = {2π/b}`,`${t} = {2π/b} | · b`,`${t} · b = 2π | : ${t}`,`b = ${e}`,...(mitPi?[ist(q,2)]:[...(pi(2,p)===e?[]:[`= ${pi(2,p)}`]),`≈ ${de(q,2)}`]))};
+    const bogen=w=>R(`x = ${de(w)}° · {π/180°}`,`= ${pi(w,180)}`,`≈ ${de(w*Math.PI/180,2)}`),grad=(x,t=de(x))=>R(`α = ${t} · {180°/π}`,ist(x*180/Math.PI,1)+'°');
+    // Mittellinie d und Amplitude a aus größtem und kleinstem Wert
+    const mitte=(g,k)=>R(`d = {${de(g)} + ${in_(k)}/2}`,`= {${de(g+k)}/2}`,`= ${de((g+k)/2)}`),ampl=(g,k)=>R(`a = {${de(g)} − ${in_(k)}/2}`,`= {${de(g-k)}/2}`,`= ${de((g-k)/2)}`);
+    return{pi,zweiS,zweiC,periode,bAus,bogen,grad,mitte,ampl,tf,au,oben,unten,winkel,hyp,kath,kosS,kosW,vg,lo,R,P,A,T,an,ist,plus,in_,kl,gegen,L,nf,produkt,vieta,pq,wurzel}})();
   const zuf=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-  // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000
+  // Eingabe lesen: 3/12, 0,25, 25 %, 25% oder 1.000, auch Vielfache von π wie 3π/4 oder 2pi
   function lesen(s){
     let t=s.replace(/[\s=≈]/g,'').replace(/−/g,'-');if(!t)return null;
     const proz=/%$/.test(t);t=t.replace(/%$/,'').replace(/prozent$/i,'');
-    const zahl=q=>{if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(q))q=q.replace(/\./g,'');q=q.replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(q)?+q:NaN};
+    const zahl=q=>{const p=q.match(/^(.*?)\*?(?:π|pi)$/i);if(p)return/^[+-]?$/.test(p[1])?+(p[1]+1)*Math.PI:zahl(p[1])*Math.PI;if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(q))q=q.replace(/\./g,'');q=q.replace(',','.');return/^[+-]?(\d+\.?\d*|\.\d+)$/.test(q)?+q:NaN};
     const b=t.split(/[\/:]/);let v=b.length===2?zahl(b[0])/zahl(b[1]):b.length===1?zahl(t):NaN;
     return{v:proz?v/100:v,proz,bruch:b.length===2}}
   // Lösungsmenge lesen: „−3; 5“, „x1 = −3 und x2 = 5“, „{−3; 5}“, „keine“
@@ -100,7 +110,7 @@ const Mathe=(()=>{
   function term(a,b,c){const g=(k,x,erst)=>k?((k<0?(erst?'−':' − '):erst?'':' + ')+(Math.abs(k)===1&&x?'':de(Math.abs(k)))+x):'';const t=g(a,'x²',true);return(t+g(b,'x',!t)+g(c,'',!t&&!b))||'0'}
   // Koordinatensystem mit Graphen: x,y = Bereiche, k = Liste aus [a,b,c], fn = Liste aus [Funktion, Farbe 0/1], nx/ny = Achsennamen, punkte = [[x,y,Text]]
   function graph(o){const[xa,xb]=o.x,[ya,yb]=o.y,B=540,u=(B-20)/(xb-xa),v=o.v?u*o.v:u,H=(yb-ya)*v+20,X=a=>10+(a-xa)*u,Y=b=>10+(yb-b)*v,sy=o.sy||1,id='g'+(++gnr);let g='',z='';
-    for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${de(a)}</text>`}
+    for(let a=Math.ceil(xa);a<=xb;a++){g+=`<path d="M${X(a)} 10V${H-10}" stroke="currentColor" opacity=".18"/>`;if(a&&a<xb)z+=`<text x="${X(a)}" y="${Y(0)+20}" text-anchor="middle">${o.xl?o.xl(a):de(a)}</text>`}
     for(let b=Math.ceil(ya/sy)*sy;b<=yb;b+=sy){g+=`<path d="M10 ${Y(b)}H${B-10}" stroke="currentColor" opacity=".18"/>`;if(b&&b<yb)z+=`<text x="${X(0)-7}" y="${Y(b)+6}" text-anchor="end">${de(b)}</text>`}
     g+=`<path d="M10 ${Y(0)}H${B-4}M${X(0)} ${H-10}V4M${B-12} ${Y(0)-6}l8 6l-8 6M${X(0)-6} 12l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><text x="${B-14}" y="${Y(0)-10}">${o.nx||'x'}</text><text x="${X(0)+10}" y="18">${o.ny||'y'}</text>`;
     let q='';(o.fn||[]).forEach(([f,i])=>{let d='';for(let j=0;j<=160;j++){const x=xa+(xb-xa)*j/160,y=f(x);if(y<ya-1||y>yb+(yb-ya))continue;d+=(d?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});(o.k||[]).forEach(([a,b,c],i)=>{let d='';for(let j=0;j<=120;j++){const x=xa+(xb-xa)*j/120;d+=(j?'L':'M')+X(x).toFixed(1)+' '+Y(a*x*x+b*x+c).toFixed(1)}q+=`<path d="${d}" fill="none" stroke="${['var(--chem)','currentColor'][i]}" stroke-width="3.5"/>`});
@@ -109,6 +119,15 @@ const Mathe=(()=>{
     (o.punkte||[]).forEach(([a,b,t])=>{q+=`<circle cx="${X(a)}" cy="${Y(b)}" r="6" fill="var(--chem)"/><text x="${X(a)+10}" y="${Y(b)-8}">${t||''}</text>`});
     return`<svg class="bild" viewBox="0 0 ${B} ${H.toFixed(0)}" role="img" aria-label="${o.alt}"><clipPath id="${id}"><rect x="10" y="10" width="${B-20}" height="${(H-20).toFixed(0)}"/></clipPath>${g}<g clip-path="url(#${id})">${q}</g><g style="paint-order:stroke;stroke:var(--bg2);stroke-width:4px">${z}</g></svg>`}
   let gnr=0;
+  // Sinusgraphen: k = Liste aus [a, b, d, Farbe, c] für a·sin(b·(x−c))+d; ohne o.zahl ist die x-Achse in Schritten von π/2 beschriftet
+  function sinus(k,o={}){const s=o.zahl?1:Math.PI/2,xl=a=>{const n=Math.abs(a),v=a<0?'−':'';return v+(n%2?`${n===1?'':n}π/2`:`${n===2?'':n/2}π`)},g=Math.max(...k.map(q=>(q[2]||0)+Math.abs(q[0]))),h=Math.min(...k.map(q=>(q[2]||0)-Math.abs(q[0])));
+    const[x0,x1]=o.x||[0,4.6];return graph({x:[x0-(x1-x0)*.09,x1],y:o.y||[Math.min(h,0)-.6,Math.max(g,0)+.8],v:o.v||1,sy:o.sy,nx:o.nx,ny:o.ny,xl:o.zahl?a=>a<x0?'':de(a):xl,fn:k.map(([a,b,d=0,f=0,c=0])=>[x=>x<x0-1e-9?1e9:a*Math.sin(b*(x*s-c))+d,f]),punkte:o.punkte,alt:o.alt||'Graph einer Sinusfunktion'})}
+  // Einheitskreis mit Zeiger beim Winkel w (Grad): txt = Winkelbeschriftung, lot = Sinus und Kosinus einzeichnen, hoehe / breite = waagerechte / senkrechte Hilfslinie
+  function kreis(w,o={}){const X=270,Y=148,R=112,q=(a,k=1)=>[X+R*k*Math.cos(a*Math.PI/180),Y-R*k*Math.sin(a*Math.PI/180)],b=(a,e,r)=>{let d='';const n=Math.max(4,Math.round(Math.abs(e-a)/6));for(let i=0;i<=n;i++){const p=q(a+(e-a)*i/n,r/R);d+=(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}return d};
+    let g=`<path d="M${X-150} ${Y}H${X+150}M${X} ${Y+140}V8M${X+142} ${Y-6}l8 6l-8 6M${X-6} 16l6-8l6 8" fill="none" stroke="currentColor" stroke-width="2"/><path d="${b(0,360,R)}" fill="none" stroke="currentColor" stroke-width="2.5"/>`,z=wort('1',X+R+10,Y+14)+wort('−1',X-R-14,Y+14)+wort('1',X+12,Y-R-10)+wort('−1',X+16,Y+R+12)+wort('x',X+146,Y-18)+wort('y',X+18,12);
+    if(o.hoehe!=null)g+=strecke([X-140,Y-R*o.hoehe],[X+140,Y-R*o.hoehe],'var(--chem)',2.5);if(o.breite!=null)g+=strecke([X+R*o.breite,14],[X+R*o.breite,Y+134],'var(--chem)',2.5);
+    if(w!=null){const P=q(w);if(o.lot)g+=strecke([P[0],Y],P,'var(--chem)',4)+strecke([X,Y],[P[0],Y],'var(--chem)',4);g+=strecke([X,Y],P,'currentColor',3.5)+`<path d="${b(0,w,30)}" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="${P[0].toFixed(1)}" cy="${P[1].toFixed(1)}" r="5" fill="currentColor"/>`;const m=q(w/2,56/R),e=q(w,1.17);z+=wort(o.txt,m[0],m[1])+wort('P',e[0],e[1])}
+    return`<svg class="bild" data-breit="96" viewBox="0 0 540 296" role="img" aria-label="${o.alt||'Einheitskreis mit einem Zeiger zum Punkt P'}">${g}${halo(z)}</svg>`}
   // Bausteine für Strahlensatzfiguren: Text mit weißem Rand, Maßpfeil
   const halo=t=>`<g style="paint-order:stroke;stroke:var(--bg2);stroke-width:5px">${t}</g>`,wort=(t,x,y,a='middle')=>t?`<text x="${x.toFixed(1)}" y="${(y+6).toFixed(1)}" text-anchor="${a}" font-weight="${/^[a-zA-Zα-ω]'?$/.test(t)?700:400}">${t}</text>`:'';
   const strecke=(p,q,f='currentColor',w=2.5)=>`<path d="M${p[0].toFixed(1)} ${p[1].toFixed(1)}L${q[0].toFixed(1)} ${q[1].toFixed(1)}" stroke="${f}" stroke-width="${w}" fill="none"/>`;
@@ -205,5 +224,5 @@ const Mathe=(()=>{
         const r=Math.round(p/n*100);ende.innerHTML=`<h3>Dein Ergebnis</h3><p class="punkte">${p} von ${n} Punkten</p><div class="balken"><i style="width:${r}%"></i></div><p>${r>=85?'Sehr stark, das Thema sitzt!':r>=60?'Gut gemacht! Schau dir die Themen mit den fehlenden Punkten noch einmal an.':'Hier lohnt sich Üben. Sieh dir die Videos noch einmal an und versuche es dann erneut.'}</p><ul>${[...th].map(([t,s])=>`<li><a href="${s.l}">${t}</a>: ${s.p} von ${s.n} Punkten${s.p<s.n*.7?' <strong>(noch einmal üben)</strong>':''}</li>`).join('')}</ul><p>Bei jeder Aufgabe steht jetzt der Rechenweg.</p>`;
         ende.append(knopf('Neuer Test mit anderen Zahlen','',()=>{v=(v+1)%anzahl;bau();ziel.scrollIntoView()}));ende.scrollIntoView({block:'center'})});
       ende.append(ab);ziel.append(ende)};bau()}
-  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,strahl,paar,dreieck,rechtw,dreieckSws,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
+  return{uebungen,test,training,fassung:()=>fassung(),testAufgaben:()=>testAufgaben(),testWechseln:()=>testWechseln(),weg,term,graph,strahl,paar,sinus,kreis,dreieck,rechtw,dreieckSws,m,de,pz,zuf,tafelText,saeulen,baum,lesen,pruefen}})();
 document.querySelectorAll('[data-formel]').forEach(e=>{e.innerHTML=Mathe.m(e.innerHTML)});

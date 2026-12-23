@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Übungstest Trigonometrische Funktionen · Interaktive Übungen</title>
+<meta name="claude:search" content="Übungstest Mathematik Klasse 10 zu Einheitskreis, Sinusfunktion, Bogenmaß, Transformationen und periodischen Vorgängen mit automatischer Auswertung, Rechenwegen und drei Fassungen mit verschiedenen Zahlen.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../../../uebung.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Mathematik</a> › <a href="../../../sek1.html">Sekundarstufe I</a> › <a href="../../index.html">Klasse 10</a> › <a href="../index.html">Trigonometrische Funktionen</a> › Übungstest</p>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../periodische-vorgaenge/index.html"><small>← Vorheriger Abschnitt</small>Periodische Vorgänge beschreiben</a></nav>
+  <h1><mark>Übungstest</mark>: Trigonometrische Funktionen</h1>
+  <section class="box auftrag" id="aufgaben">
+    <h2>So geht es</h2>
+    <ol class="aufgaben">
+      <li>Rechne alle acht Aufgaben in deinem Heft. Du brauchst einen Taschenrechner. Plane etwa 45 Minuten ein.</li>
+      <li>Trage die Ergebnisse ein. Einheiten musst du nicht dazuschreiben. Dezimalzahlen schreibst du mit Komma, zum Beispiel 0,64. Statt π kannst du auch pi schreiben, zum Beispiel 3pi/4. Runde Winkel im Gradmaß auf eine und alle anderen Ergebnisse auf zwei Nachkommastellen, wenn nichts anderes dabeisteht.</li>
+      <li>Tippe am Ende auf „Test abgeben“. Dann siehst du deine Punkte, alle Rechenwege und was du noch üben solltest.</li>
+    </ol>
+  </section>
+  <p>Die Auswertung bleibt nur auf deinem Gerät. Es wird nichts gespeichert oder verschickt.</p>
+  <section id="blatt"></section>
+  <div id="test"></div>
+  <nav class="nachbarn" aria-label="Abschnitte"><a class="zurueck" href="../periodische-vorgaenge/index.html"><small>← Vorheriger Abschnitt</small>Periodische Vorgänge beschreiben</a></nav>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../uebung.js"></script>
+<script src="../../../arbeitsblatt.js"></script>
+<script>
+(()=>{
+const A=['Sinus und Kosinus am Einheitskreis','../einheitskreis/index.html'],B=['Die Sinusfunktion','../sinusfunktion/index.html'],C=['Transformationen der Sinusfunktion','../transformationen/index.html'],D=['Periodische Vorgänge beschreiben','../periodische-vorgaenge/index.html'];
+const{de:d,weg:W,kreis:KR,sinus:SG}=Mathe,n=(l,a)=>({l,art:'n',a:+a.toFixed(6)}),nr=(l,a)=>({l,art:'n',a:+a.toFixed(2),tol:.011}),na=(l,a)=>({l,art:'n',a:+a.toFixed(1),tol:.11}),w=(l,o,a)=>({l,art:'w',o,a}),VZ=['positiv','negativ'];
+Mathe.test('test',3,v=>{
+  const w1=[35,65,20][v],w2=[160,220,340][v],v3=[.7,.3,.9][v],c3=[.2,.6,.8][v],[g4,b4,t4]=[[60,Math.PI/4,'{π/4}'],[120,Math.PI/6,'{π/6}'],[210,Math.PI/2,'{π/2}']][v],v5=[.5,.7,.3][v],[a6,b6,d6]=[[2,4,1],[3,.5,-1],[1.5,2,2]][v],[a7,p7]=[[3,6],[2,8],[1,5]][v],[g8,k8,T8]=[[18,6,10],[25,5,6],[9,1,8]][v];
+  const D6=(d6<0?'− ':'+ ')+Math.abs(d6),s2=W.tf('sin',w2),c2=W.tf('cos',w2),lage=w2<180?'links oben':w2<270?'links unten':'rechts unten';
+  return[
+  {thema:A,t:'Koordinaten am Einheitskreis',x:'<p>Der Zeiger steht bei '+w1+'°. Berechne die Koordinaten von P.</p>'+KR(w1,{txt:w1+'°',lot:1}),f:[nr('x-Koordinate',W.tf('cos',w1)),nr('y-Koordinate',W.tf('sin',w1))],
+   weg:W.T('a','Die x-Koordinate ist der Kosinus.')+W.R('x = cos('+w1+'°)',W.ist(W.tf('cos',w1),2))+W.T('b','Die y-Koordinate ist der Sinus.')+W.R('y = sin('+w1+'°)',W.ist(W.tf('sin',w1),2))},
+  {thema:A,t:'Vorzeichen',x:'<p>Entscheide mithilfe des Einheitskreises.</p>',f:[w('sin('+w2+'°) ist',VZ,s2<0?1:0),w('cos('+w2+'°) ist',VZ,c2<0?1:0)],
+   weg:W.P('Bei '+w2+'° liegt P '+lage+'.')+W.T('a')+W.R('sin('+w2+'°) '+W.ist(s2,2))+W.T('b')+W.R('cos('+w2+'°) '+W.ist(c2,2))},
+  {thema:A,t:'Zwei Winkel gesucht',x:'<p>Gesucht sind Winkel zwischen 0° und 360°.</p>',f:[na('sin(α) = '+d(v3)+', kleinerer Winkel (in °)',W.au('sin',v3)),na('sin(α) = '+d(v3)+', größerer Winkel (in °)',180-W.au('sin',v3)),na('cos(α) = '+d(c3)+', größerer Winkel (in °)',360-W.au('cos',c3))],
+   weg:W.T('a und b')+W.zweiS(v3)+W.T('c')+W.zweiC(c3)},
+  {thema:B,t:'Grad und Bogen',rad:1,x:'<p>Rechne um. Das Bogenmaß darfst du mit π oder gerundet angeben.</p>',f:[nr(g4+'° im Bogenmaß',g4*Math.PI/180),n(t4+' im Gradmaß (in °)',b4*180/Math.PI),n('Periode der Sinusfunktion im Gradmaß (in °)',360)],
+   weg:W.T('a')+W.bogen(g4)+W.T('b')+W.grad(b4,t4)+W.T('c')+W.A('Nach 360° wiederholen sich die Werte.')},
+  {thema:B,t:'Stellen zu einem Wert',rad:1,x:'<p>Gesucht sind Stellen im Bogenmaß mit sin(x) = '+d(v5)+'.</p>',f:[nr('kleinste positive Stelle',Math.asin(v5)),nr('zweite Stelle',Math.PI-Math.asin(v5))],
+   weg:W.T('a')+W.R('sin(x) = '+d(v5)+' | sin^{−1}','x_1 = sin^{−1}('+d(v5)+')',W.ist(Math.asin(v5),2))+W.T('b')+W.R('x_2 = π − x_1','= π − sin^{−1}('+d(v5)+')',W.ist(Math.PI-Math.asin(v5),2))},
+  {thema:C,t:'Eigenschaften ablesen',rad:1,x:'<p>Gegeben ist f(x) = '+d(a6)+' · sin('+d(b6)+'x) '+D6+'.</p>',f:[n('Amplitude',a6),nr('Periode',2*Math.PI/b6),n('größter Wert',d6+a6)],
+   weg:W.T('a')+W.R('a = '+d(a6))+W.T('b')+W.periode(b6)+W.T('c','Gehe von der Mittellinie y = '+d(d6)+' um die Amplitude nach oben.')+W.R(d(d6)+' + '+d(a6)+' = '+d(d6+a6))},
+  {thema:C,t:'Vom Graphen zur Gleichung',rad:1,x:'<p>Der Graph gehört zu f(x) = a · sin(b · x).</p>'+SG([[a7,2*Math.PI/p7]],{zahl:1,x:[0,p7+2.6],alt:'Sinusgraph mit der Amplitude '+a7+'. Eine ganze Welle reicht von 0 bis '+p7+'.'}),f:[n('a',a7),nr('b',2*Math.PI/p7)],
+   weg:W.T('a','Der höchste Punkt liegt bei '+a7+'.')+W.R('a = '+a7)+W.T('b','Eine ganze Welle reicht von 0 bis '+p7+', also ist p = '+p7+'.')+W.bAus(p7)},
+  {thema:D,t:'Ein Modell aufstellen',rad:1,x:'<p>Ein Vorgang schwankt zwischen '+k8+' und '+g8+'. Die Periodendauer ist T = '+T8+'. Das Modell ist f(t) = a · sin(b · t) + d.</p>',f:[n('Amplitude a',(g8-k8)/2),n('Mittellinie d',(g8+k8)/2),nr('Faktor b',2*Math.PI/T8)],
+   weg:W.T('a')+W.ampl(g8,k8)+W.T('b')+W.mitte(g8,k8)+W.T('c')+W.bAus(T8,0,'T')+W.A('Das Modell ist f(t) = '+(g8-k8)/2+' · sin('+W.pi(2,T8)+' · t) + '+(g8+k8)/2+'.')}]});
+})();
+Mathe.arbeitsblatt({test:true,titel:'Übungstest',thema:'Trigonometrische Funktionen'});
+</script>
+</body>
+</html>

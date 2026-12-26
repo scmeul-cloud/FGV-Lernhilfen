@@ -28,6 +28,16 @@
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Spezifität der Enzyme</p>
   <h1>Spezifität der <mark>Enzyme</mark></h1>
   <p>Viele Menschen vertragen keine Milch, können aber Haushaltszucker problemlos essen. Beides sind Zucker, die im Darm gespalten werden müssen. Warum reicht dafür nicht ein einziges Enzym?</p>
+  <section class="box blatt" id="blatt">
+    <h2>Arbeitsblatt zum Herunterladen</h2>
+    <p>Lade dir zuerst das Arbeitsblatt herunter. Dort stehen die Informationen, der Versuch und die Aufgaben, die du mit dieser Seite bearbeitest.</p>
+    <div class="knoepfe">
+      <a class="btn" href="arbeitsblatt-spezifitaet.pdf" download>Arbeitsblatt: Spezifität der Enzyme</a>
+    </div>
+    <div class="nur-lehrer"><div class="knoepfe">
+      <a class="btn sec" href="arbeitsblatt-spezifitaet-loesungen.pdf" download>Lösungen: Spezifität der Enzyme</a>
+    </div></div>
+  </section>
   <section class="box auftrag" id="aufgaben">
     <h2>Aufgaben</h2>
     <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
@@ -40,6 +50,10 @@
       <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Erkläre an diesem Beispiel den Unterschied zwischen <strong>Substratspezifität</strong> und <strong>Wirkungsspezifität</strong>.</li>
       <li><span class="niveau">●●○</span> Menschen mit Lactoseintoleranz bilden zu wenig Lactase. Erkläre, warum ihre Saccharase das fehlende Enzym nicht ersetzen kann.</li>
       <li><span class="niveau">●●●</span> Die Hexokinase setzt neben Glucose auch Fructose und Mannose um, aber keine Zweifachzucker. Beurteile, ob das Schlüssel-Schloss-Prinzip diesen Befund erklären kann, und begründe, welches Modell besser passt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 4:</strong> Beschreibe, welche Testfelder ihre Farbe ändern, und notiere das Ergebnis in einer Tabelle.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Deute das Ergebnis im Hinblick auf die <strong>Substratspezifität</strong> der Lactase. Erkläre, wozu Glas 5 (Wasser) nötig ist.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 5:</strong> Erkläre mit der Animation, warum die Alkoholdehydrogenase verschiedene Alkohole umsetzt. Verwende den Begriff <strong>Gruppenspezifität</strong>.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 5:</strong> Bei einer Methanolvergiftung kann als Gegenmittel Ethanol gegeben werden. Erkläre, wie das die Bildung giftiger Abbauprodukte bremst.</li>
     </ol>
   </section>
 
@@ -47,6 +61,8 @@
     <button type="button" class="sec" data-teil="1">1 · Schlüssel und Schloss</button>
     <button type="button" class="sec" data-teil="2">2 · Induzierte Passform</button>
     <button type="button" class="sec" data-teil="3">3 · Wirkungs&shy;spezifität</button>
+    <button type="button" class="sec" data-teil="4">4 · Versuch: Lactase</button>
+    <button type="button" class="sec" data-teil="5">5 · Gruppen&shy;spezifität</button>
   </div>
 
   <section data-inhalt="1">
@@ -106,6 +122,40 @@
     <p>Wovon es abhängt, wie schnell ein Enzym arbeitet, untersuchst du auf der Seite <a href="../enzymaktivitaet/index.html">Enzyme mit der Spritzentechnik</a>.</p>
   </section>
 
+  <section data-inhalt="4" hidden>
+    <h2>Was spaltet die Lactase?</h2>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" role="img" aria-label="Fünf Reagenzgläser mit Lactose, Saccharose, Maltose, Milch und Wasser, jeweils mit Lactase. Daneben Teststreifen, deren Farbe sich bei Glucose von gelb nach grün ändert."></canvas></div>
+      <label class="zeit"><span>Zeit</span><input type="range" id="weg4" min="0" max="10" step="0.05" value="0"><output id="wegWert4"></output></label>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play4">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Diesen Versuch könnt ihr im Unterricht selbst durchführen. <strong>Lactase</strong> gibt es als Tablette in der Drogerie. Eine zerkleinerte Tablette wird in Wasser gelöst und zu verschiedenen Zuckerlösungen gegeben. Ob ein Zucker gespalten wurde, zeigt ein <strong>Glucose-Teststreifen</strong>:</p>
+    <p class="formel">Lactose + Wasser → Galactose + Glucose</p>
+    <p>Auch der Teststreifen arbeitet mit Enzymen. Die <strong>Glucose-Oxidase</strong> setzt nur Glucose um, dabei entsteht Wasserstoffperoxid. Ein zweites Enzym, die <strong>Peroxidase</strong>, verändert damit einen Farbstoff. Ungespaltene Zweifachzucker reagieren nicht.</p>
+    <p>Säuglinge bilden viel Lactase, denn Milch ist ihre einzige Nahrung. Bei vielen Menschen nimmt die Menge später ab. Unverdaute Lactose gelangt dann in den Dickdarm und wird dort von Bakterien abgebaut. Dabei entstehen Gase, und es kommt zu Bauchschmerzen. Das nennt man <strong>Lactoseintoleranz</strong>.</p>
+  </section>
+
+  <section data-inhalt="5" hidden>
+    <h2>Ein Enzym für mehrere Alkohole</h2>
+    <div class="film" id="film5">
+      <div class="leinwand"><canvas id="szene5" role="img" aria-label="Alkoholdehydrogenase mit einem Alkohol im aktiven Zentrum. Mit dem Regler ändert sich die Länge der Kohlenstoffkette."></canvas></div>
+      <label class="zeit"><span>C-Atome</span><input type="range" id="kette5" min="1" max="4" step="1" value="2"><output id="ketteWert5"></output></label>
+      <p class="untertitel" id="ut5" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" class="sec" data-vollbild="#film5">Vollbild</button>
+    </div>
+    <p>Viele Enzyme sind nicht auf ein einziges Substrat festgelegt. Sie erkennen nur einen bestimmten Teil des Moleküls. Die <strong>Alkoholdehydrogenase</strong> der Leber bindet die <strong>OH-Gruppe</strong> eines Alkohols. Wie lang die Kohlenstoffkette daran ist, spielt eine geringere Rolle. Das Enzym setzt deshalb eine ganze Stoffgruppe um. Diese Eigenschaft heißt <strong>Gruppenspezifität</strong>.</p>
+    <p>Das kann gefährlich werden. Aus <strong>Ethanol</strong>, dem Alkohol in Getränken, entsteht Ethanal. Aus <strong>Methanol</strong>, das in falsch hergestelltem Schnaps vorkommen kann, bildet dasselbe Enzym <strong>Methanal</strong>. Daraus entsteht <strong>Methansäure</strong>, die den Sehnerv schädigt und lebensgefährlich ist.</p>
+    <h3>Enzyme ordnen und benennen</h3>
+    <p>Nach der Art der Reaktion teilt man Enzyme in Klassen ein. Der Name nennt meist das Substrat, die Reaktion und die Endung <strong>-ase</strong>.</p>
+    <div class="tabelle"><table class="klassen"><tr><th>Klasse</th><th>Reaktion</th><th>Beispiel</th></tr><tr><td>Oxidoreduktasen</td><td>übertragen Elektronen oder Wasserstoff</td><td>Katalase, Alkoholdehydrogenase</td></tr><tr><td>Transferasen</td><td>übertragen Atomgruppen</td><td>Hexokinase</td></tr><tr><td>Hydrolasen</td><td>spalten Bindungen mit Wasser</td><td>Lactase, Amylase, Pepsin</td></tr><tr><td>Lyasen</td><td>spalten Bindungen ohne Wasser</td><td>Pyruvat-Decarboxylase</td></tr><tr><td>Isomerasen</td><td>ordnen Atome im Molekül um</td><td>Glucose-Isomerase</td></tr><tr><td>Ligasen</td><td>verknüpfen Moleküle mithilfe von ATP</td><td>DNA-Ligase</td></tr><tr><td>Translokasen</td><td>transportieren Stoffe durch Membranen</td><td>ATP-Synthase</td></tr></table></div>
+  </section>
+
   <section class="box lehrer nur-lehrer">
     <h2>Lösungen</h2>
     <ol class="aufgaben">
@@ -117,6 +167,10 @@
       <li>Substratspezifität bedeutet, dass ein Enzym nur ein bestimmtes Substrat oder wenige ähnliche Substrate bindet, hier Glucose. Wirkungsspezifität bedeutet, dass ein Enzym mit seinem Substrat nur eine bestimmte Reaktion katalysiert. Alle drei Enzyme setzen Glucose um, jedes aber auf eine andere Weise. Deshalb entstehen drei verschiedene Produkte.</li>
       <li>Saccharase ist substratspezifisch. Lactose besteht aus Galactose und Glucose und passt nicht in das aktive Zentrum der Saccharase. Es entsteht kein Enzym-Substrat-Komplex, die Lactose wird nicht gespalten. Sie gelangt in den Dickdarm und wird dort von Bakterien abgebaut. Das führt zu Blähungen und Durchfall.</li>
       <li>Nach einem starren Schlüssel-Schloss-Prinzip dürfte eigentlich nur ein Substrat genau passen. Fructose und Mannose haben eine etwas andere Form als Glucose, sind ihr aber in Größe und Aufbau ähnlich. Ein bewegliches Enzym kann sich an diese ähnlichen Moleküle anpassen, die induzierte Passform erklärt den Befund also besser. Zweifachzucker sind zu groß. Mit ihnen kann sich das Enzym nicht richtig schließen. Das Schlüssel-Schloss-Prinzip ist deshalb nicht falsch, aber ein stark vereinfachtes Modell.</li>
+      <li>Die Testfelder von Lactose und Milch werden grün, dort ist Glucose vorhanden. Bei Saccharose, Maltose und Wasser bleiben sie gelb.</li>
+      <li>Lactase spaltet nur Lactose in Galactose und Glucose. Saccharose und Maltose passen nicht in das aktive Zentrum, obwohl auch sie Glucose enthalten. Milch enthält Lactose und wird deshalb ebenfalls positiv getestet. Glas 5 zeigt, dass die Lactase-Lösung selbst keine Glucose enthält, die das Ergebnis verfälschen würde.</li>
+      <li>Alle Alkohole besitzen eine OH-Gruppe. Nur dieser Teil wird im aktiven Zentrum erkannt. Der Kohlenwasserstoffrest ragt heraus, seine Länge spielt nur eine kleine Rolle. Das Enzym setzt deshalb eine ganze Gruppe ähnlicher Substrate um, es ist gruppenspezifisch.</li>
+      <li>Methanol und Ethanol werden vom selben Enzym umgesetzt und konkurrieren um das aktive Zentrum. Ethanol wird besser gebunden. Ist viel Ethanol vorhanden, sind die meisten aktiven Zentren damit besetzt. Methanol wird nur langsam zu giftigem Methanal und Methansäure abgebaut und kann inzwischen über Niere und Atemluft ausgeschieden werden.</li>
     </ol>
   </section>
 
@@ -126,25 +180,31 @@
     <p><strong>Darstellung:</strong> Die Zucker sind Symbole und keine Molekülmodelle. Fructose liegt in der Saccharose tatsächlich als Fünfring vor. Galactose unterscheidet sich von Glucose nur in der Stellung einer OH-Gruppe am vierten Kohlenstoffatom, der Höcker steht für diesen Unterschied. Der Winkel der Glucosebausteine, die Art der Bindung und die Größenverhältnisse sind nicht wiedergegeben. ATP ist im Verhältnis zu klein gezeichnet.</p>
     <p><strong>Vereinfachungen:</strong> Beim Menschen sitzt die Saccharase zusammen mit der Isomaltase in einem Protein, das auch Maltose spalten kann. Die Aussage „Maltose passt nicht“ gilt also für das aktive Zentrum der Saccharase im Modell, nicht für das gesamte Enzym im Dünndarm. In Hefe spaltet die Invertase Saccharose. Die Hexokinase schließt sich in Wirklichkeit vor allem durch die Bindung der Glucose, die Reihenfolge der Bewegungen ist in der Animation gestreckt. Die Glucose-Isomerase heißt genauer Xylose-Isomerase, ihr natürliches Substrat ist Xylose. Die Umwandlung von Glucose in Fructose ist umkehrbar, es stellt sich ein Gleichgewicht ein.</p>
     <p><strong>Weiterführung:</strong> Als Versuch bietet sich die Spaltung von Saccharose und Lactose durch Invertase aus Hefe mit Glucose-Teststreifen an. Der Teststreifen selbst ist ein Beispiel für beide Formen der Spezifität. Bitte vorher eine eigene Gefährdungsbeurteilung erstellen.</p>
+    <p><strong>Versuch (Teil 4), Material je Gruppe:</strong> 5 Reagenzgläser, Wasserbad 37 °C, Pipetten, 10 Glucose-Teststreifen, Lösungen von Lactose, Saccharose und Maltose (je 4 %), Milch. Eine Lactase-Tablette zerreiben und in 10 ml Leitungswasser lösen. Je 1 ml Zuckerlösung mit 1 ml Lactase-Lösung mischen, nach 5 bis 10 Minuten testen. Vorher alle Zuckerlösungen ohne Lactase prüfen.</p>
+    <p><strong>Hinweis:</strong> Manche Tabletten enthalten Glucose oder andere Zucker als Füllstoff. Die Lactase-Lösung deshalb vorher mit Wasser testen (Glas 5) und ein Produkt ohne Glucose wählen. Käufliche Maltose kann Spuren von Glucose enthalten. Kapseln und Teststreifen gibt es in Drogerie und Apotheke. Lebensmittel aus dem Fachraum dürfen nicht mehr verzehrt werden.</p>
+    <p><strong>Enzymklassen:</strong> Die Translokasen wurden 2018 als siebte Klasse eingeführt, viele Schulbücher nennen nur sechs.</p>
   </section>
 
   <section>
     <h2>Glossar</h2>
     <dl class="glossar">
       <dt>Aktives Zentrum</dt><dd>Bereich eines Enzyms, in dem das Substrat gebunden und umgesetzt wird.</dd>
+      <dt>Alkoholdehydrogenase</dt><dd>Enzym der Leber, das verschiedene Alkohole oxidiert.</dd>
       <dt>ATP und ADP</dt><dd>Adenosintriphosphat und Adenosindiphosphat. ATP ist ein wichtiger Energieträger der Zelle. Gibt es eine Phosphatgruppe ab, entsteht ADP.</dd>
       <dt>Enzym-Substrat-Komplex</dt><dd>Kurzzeitige Verbindung aus Enzym und gebundenem Substrat.</dd>
+      <dt>Glucose-Teststreifen</dt><dd>Papierstreifen mit Enzymen und einem Farbstoff, der sich in Gegenwart von Glucose verfärbt.</dd>
       <dt>Gruppenspezifität</dt><dd>Eigenschaft eines Enzyms, mehrere Substrate mit einer gemeinsamen Bindung oder Atomgruppe umzusetzen.</dd>
       <dt>Hexokinase</dt><dd>Enzym, das eine Phosphatgruppe von ATP auf Glucose überträgt.</dd>
       <dt>Induzierte Passform</dt><dd>Modell, nach dem ein Enzym seine Form bei der Bindung des Substrats verändert, sodass beide genau zusammenpassen.</dd>
       <dt>Lactase</dt><dd>Enzym, das Milchzucker in Galactose und Glucose spaltet.</dd>
+      <dt>Lactoseintoleranz</dt><dd>Unverträglichkeit von Milchzucker, weil zu wenig Lactase vorhanden ist.</dd>
       <dt>Lactose</dt><dd>Milchzucker, Zweifachzucker aus Galactose und Glucose.</dd>
       <dt>Maltose</dt><dd>Malzzucker, Zweifachzucker aus zwei Glucose-Bausteinen.</dd>
       <dt>Saccharase</dt><dd>Enzym, das Saccharose in Glucose und Fructose spaltet.</dd>
       <dt>Saccharose</dt><dd>Haushaltszucker, Zweifachzucker aus Glucose und Fructose.</dd>
       <dt>Schlüssel-Schloss-Prinzip</dt><dd>Modell, nach dem ein Substrat in das aktive Zentrum passt wie ein Schlüssel in ein Schloss.</dd>
-      <dt>Substrat</dt><dd>Stoff, der von einem Enzym gebunden und umgesetzt wird.</dd>
       <dt>Substratspezifität</dt><dd>Eigenschaft eines Enzyms, nur ein bestimmtes Substrat oder wenige ähnliche Substrate umzusetzen.</dd>
+      <dt>Substrat</dt><dd>Stoff, der von einem Enzym gebunden und umgesetzt wird.</dd>
       <dt>Wirkungsspezifität</dt><dd>Eigenschaft eines Enzyms, mit seinem Substrat nur eine bestimmte Reaktion zu katalysieren.</dd>
       <dt>Zweifachzucker</dt><dd>Zucker aus zwei verbundenen Einfachzuckern, auch Disaccharid genannt.</dd>
     </dl>
@@ -159,6 +219,7 @@
 <script src="../../../../assets/app.js"></script>
 <script src="../../../../assets/szene.js"></script>
 <script src="../bausteine.js"></script>
+<script src="../versuche.js"></script>
 <script src="spezifitaet.js"></script>
 </body>
 </html>

@@ -162,5 +162,26 @@ const teil3 = (() => {
   };
 })();
 
-teileStarten({1: teil1, 2: teil2, 3: teil3});
+/* ====================================================================== Teil 4: Katalase und Braunstein im Reagenzglas
+   0 bis 60 s: Reaktion, ab 60 s frische Kartoffel in Glas B, ab 80 s frische Wasserstoffperoxid-Lösung in Glas B */
+const teil4 = (() => {
+  const P = [198, 224, 246, 0.32], lup = new Lupe(790, 280, 150, [[-0.36, 0.34, 0.3, -0.3], [0.4, -0.12, 0.3, 0.5]], 7);
+  const stueck = (x0, y0, w, f, dreh) => (ctx, x, y) => { ctx.save(); ctx.translate(x + x0, y + y0); ctx.rotate(dreh); const g = ctx.createLinearGradient(-w, -w, w, w); g.addColorStop(0, f[0]); g.addColorStop(1, f[1]); ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect(-w/2, -w/2, w, w, 4); ctx.fill(); ctx.strokeStyle = 'rgba(90,70,20,0.5)'; ctx.lineWidth = 1; ctx.stroke(); ctx.restore(); };
+  const roh = stueck(-3, -20, 24, ['#fdf3c4', '#d9bb62'], 0.3), neu = stueck(4, -46, 22, ['#fff8d6', '#e4c872'], -0.4), gek = stueck(1, -19, 24, ['#f3ecd2', '#cbbd91'], -0.2);
+  const pulver = (ctx, x, y) => { const w = wuerfel(3); for (let i = 0; i < 90; i++){ ctx.fillStyle = i % 3 ? '#2a2422' : '#4a403b'; ctx.beginPath(); ctx.arc(x + (w() - 0.5)*40, y - 4 - w()*12, 2 + w()*1.6, 0, 7); ctx.fill(); } };
+  const st = t => t < 1 ? 0 : t < 60 ? Math.exp(-t/16) : t < 81 ? 0 : 0.95*Math.exp(-(t - 81)/16);                       // Gasentwicklung in Glas B
+  const schaum = t => t < 60 ? 74*glatt(t/16)*(t > 34 ? lerp(1, 0.35, glatt((t - 34)/26)) : 1) : t < 81 ? lerp(26, 12, (t - 60)/21) : lerp(12, 78, glatt((t - 81)/14));
+  const G = [
+    {name: 'A', inhalt: ['H₂O₂', 'ohne Zusatz'], bild: () => ({farbe: P})},
+    {name: 'B', inhalt: ['H₂O₂', 'rohe Kartoffel'], bild: t => ({farbe: P, truebe: 0.12, rate: st(t)*2.4, schaum: schaum(t), fuell: t > 81 ? 112 : 92, koerper: (c, x, y) => { roh(c, x, y); if (t > 60) neu(c, x, y - 120*(1 - glatt((t - 60)/1.6))); }})},
+    {name: 'C', inhalt: ['H₂O₂', 'gekochte Kartoffel'], bild: () => ({farbe: P, truebe: 0.06, koerper: gek})},
+    {name: 'D', inhalt: ['H₂O₂', 'Braunstein'], bild: t => ({farbe: P, rate: t < 1 ? 0 : 1.7*Math.exp(-t/26), schaum: 10*glatt(t/6)*(1 - 0.7*glatt((t - 40)/30)), koerper: pulver})}];
+  return versuch({nr: 4, ende: 100, tempo: 7, einheit: t => t < 60 ? Math.round(t) + ' s' : t < 80 ? 'Zusatz 1' : 'Zusatz 2', stufen: [[1, 'In jedem Glas sind 3 ml Wasserstoffperoxid-Lösung (3 %). Die Zusätze werden gleichzeitig hineingegeben.'], [25, 'In Glas B entsteht sofort Schaum. In Glas D steigen viele Bläschen auf. In A und C ist nichts zu sehen.'], [60, 'Die Gasentwicklung lässt nach und hört schließlich auf.'], [80, 'Zusatz 1: Ein frisches Stück Kartoffel wird in Glas B gegeben. Es geschieht fast nichts.'], [99.9, 'Zusatz 2: Frische Wasserstoffperoxid-Lösung wird in Glas B gegeben. Es schäumt wieder.'], [100, 'Das Substrat war verbraucht, das Enzym nicht. Mit neuem Substrat läuft die Reaktion sofort weiter.']], zeichnen(ctx, t, dt){
+    gestell(ctx, {x: 34, y: 400, w: 560}, G, t, dt);
+    lup.soll = Math.round(14*(t < 60 ? Math.exp(-t/20) : t < 81 ? 0 : Math.exp(-(t - 81)/22))); lup.rate = t < 0.5 ? 0 : 5*st(t); lup.schritt(dt); lup.zeichnen(ctx, 34 + 140*1.5, 374); legende(ctx, 690, 462);
+    Szene.schild(ctx, 640, 100, 'Glas B: Katalase aus der Kartoffel', '#ffd7ae');
+  }});
+})();
+
+teileStarten({1: teil1, 2: teil2, 3: teil3, 4: teil4});
 }

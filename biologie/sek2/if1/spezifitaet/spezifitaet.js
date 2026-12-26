@@ -217,5 +217,37 @@ const teil3 = (() => {
   };
 })();
 
-teileStarten({1: teil1, 2: teil2, 3: teil3});
+/* ====================================================================== Teil 4: Lactase und Glucose-Teststreifen */
+const teil4 = (() => {
+  const KL = [214, 230, 244, 0.34], MI = [246, 244, 236, 0.97];
+  const G = [['1', 'Lactose', KL], ['2', 'Saccharose', KL], ['3', 'Maltose', KL], ['4', 'Milch', MI], ['5', 'Wasser', KL]].map(([name, z, farbe], i) => ({name, inhalt: [z, '+ Lactase'], bild: () => ({farbe, truebe: i === 3 ? 1 : 0.1})}));
+  const GELB = [240, 214, 60], GRUEN = [28, 122, 84], zu = t => 1 - Math.exp(-t/3.2), wert = (i, t) => i === 0 ? zu(t) : i === 3 ? 0.92*zu(t) : 0;
+  return versuch({nr: 4, ende: 10, tempo: 0.9, einheit: t => zahl(t, 1) + ' min', stufen: [[0.05, 'In allen Gläsern ist Lactase. Zu Beginn zeigt kein Teststreifen Glucose an, alle Testfelder sind gelb.'], [3, 'Die Gläser stehen bei 37 °C. In regelmäßigen Abständen wird mit einem Teststreifen geprüft.'], [9.9, 'Bei Lactose und bei Milch wird das Testfeld grün. Es ist Glucose entstanden.'], [99, 'Bei Saccharose, Maltose und Wasser bleibt das Testfeld gelb. Lactase spaltet nur Lactose.']], zeichnen(ctx, t, dt){
+    gestell(ctx, {x: 34, y: 400, w: 570}, G, t, dt);
+    ctx.fillStyle = 'rgba(8,20,35,0.6)'; ctx.beginPath(); ctx.roundRect(636, 66, 300, 352, 8); ctx.fill(); text(ctx, 'Teststreifen für Glucose', 656, 92, {px: 16});
+    G.forEach((g, i) => { const y = 132 + i*46, f = mischfarbe(GELB, GRUEN, wert(i, t)).map(Math.round); ctx.fillStyle = '#f7f6f1'; ctx.beginPath(); ctx.roundRect(656, y - 12, 156, 24, 3); ctx.fill(); ctx.fillStyle = `rgb(${f})`; ctx.fillRect(784, y - 11, 24, 22); ctx.strokeStyle = 'rgba(0,0,0,0.25)'; ctx.lineWidth = 1; ctx.strokeRect(784, y - 11, 24, 22); text(ctx, `${g.name}  ${g.inhalt[0]}`, 664, y + 1, {px: 14, farbe: '#26323f'}); text(ctx, wert(i, t) > 0.08 ? 'Glucose' : 'keine Glucose', 824, y + 1, {px: 13, farbe: wert(i, t) > 0.08 ? '#a9e6c4' : '#cbd8e6'}); });
+    const sk = ctx.createLinearGradient(656, 0, 912, 0); sk.addColorStop(0, `rgb(${GELB})`); sk.addColorStop(1, `rgb(${GRUEN})`); ctx.fillStyle = sk; ctx.fillRect(656, 368, 256, 14); text(ctx, 'keine', 656, 398, {px: 12}); text(ctx, 'viel Glucose', 912, 398, {px: 12, aus: 'right'});
+  }});
+})();
+
+/* ====================================================================== Teil 5: Gruppenspezifität der Alkoholdehydrogenase */
+const teil5 = (() => {
+  const ctx = leinwand('szene5'), r5 = $('kette5'), NAMEN = ['Methanol', 'Ethanol', '1-Propanol', '1-Butanol'], AUS = ['Methanal', 'Ethanal', 'Propanal', 'Butanal'];
+  const TASCHE = [[-46, -10], [-40, 18], [-34, 40], [-14, 58], [16, 58], [34, 40], [40, 18], [46, -10]], EX = 300, EY = 400;
+  let n = 2, uhr = 0;
+  const ui = () => { n = +r5.value; uhr = 0; $('ketteWert5').textContent = n; $('ut5').textContent = `${NAMEN[n - 1]} hat ${n === 1 ? 'ein Kohlenstoffatom' : n + ' Kohlenstoffatome'}. Die OH-Gruppe passt in das aktive Zentrum, der Rest der Kette ragt heraus.`; };
+  r5.addEventListener('input', ui); ui();
+  const KOHLE = ['#9aa3ad', '#4c545e', '#15181c'];
+  return dt => {
+    uhr += dt; hintergrund(ctx); modellEnzym(ctx, EX, EY, {s: 1.25, kontur: TASCHE, name: 'Alkohol-'}); text(ctx, 'dehydrogenase', EX - 38, EY + 163, {aus: 'center', px: 23, farbe: '#17240a'});
+    const y = EY + 34 - 215*(1 - glatt(uhr/1.6)) + Math.sin(uhr*2)*1.5, x = EX, C = i => [x + (i % 2 ? 17 : -13), y - 46 - i*42];
+    linie(ctx, [[x, y], ...Array.from({length: n}, (_, i) => C(i))], '#d5dde6', 7); linie(ctx, [[x, y], [x + 26, y + 16]], '#d5dde6', 6);
+    for (let i = 0; i < n; i++){ const [a, b] = C(i), s = i % 2 ? 1 : -1, h = [[a + s*27, b - 9], [a + s*22, b + 17]]; if (i === n - 1) h.push([a - s*4, b - 31]); for (const q of h){ linie(ctx, [[a, b], q], '#d5dde6', 5); kugel(ctx, ...q, 10.5, F_H); } kugel(ctx, a, b, 19, KOHLE); text(ctx, 'C', a, b + 1, {aus: 'center', px: 16, farbe: '#fff'}); }
+    kugel(ctx, x + 26, y + 16, 11, F_H); kugel(ctx, x, y, 19, F_O); text(ctx, 'O', x, y + 1, {aus: 'center', px: 16, farbe: '#fff'}); text(ctx, 'H', x + 26, y + 17, {aus: 'center', px: 11, farbe: '#26323f'});
+    if (uhr > 1.5){ Szene.marke(ctx, x + 26, y + 16, 470, EY + 10, 'OH-Gruppe (polar), wird erkannt', true, W); const [a, b] = C(n - 1); Szene.marke(ctx, a + 14, b, 470, Math.max(80, b - 6), 'Kohlenwasserstoffrest (unpolar)', true, W); }
+    ctx.fillStyle = 'rgba(8,20,35,0.6)'; ctx.beginPath(); ctx.roundRect(560, 440, 380, 112, 8); ctx.fill(); text(ctx, 'Alkoholdehydrogenase', 750, 466, {aus: 'center', px: 15, farbe: '#c4e486'}); text(ctx, `${NAMEN[n - 1]} + NAD⁺`, 750, 496, {aus: 'center', px: 17}); text(ctx, `→ ${AUS[n - 1]} + NADH + H⁺`, 750, 526, {aus: 'center', px: 17, farbe: '#ffd7ae'});
+  };
+})();
+
+teileStarten({1: teil1, 2: teil2, 3: teil3, 4: teil4, 5: teil5});
 }

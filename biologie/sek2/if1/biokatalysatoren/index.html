@@ -28,6 +28,16 @@
   <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Enzyme als Biokatalysatoren</p>
   <h1>Enzyme als <mark>Biokatalysatoren</mark></h1>
   <p>Papier brennt, aber es entzündet sich nicht von selbst. Zucker enthält viel Energie, trotzdem bleibt er in der Dose jahrelang unverändert. In deinen Zellen wird er dagegen bei 37 °C in kurzer Zeit abgebaut. Möglich machen das die Enzyme.</p>
+  <section class="box blatt" id="blatt">
+    <h2>Arbeitsblatt zum Herunterladen</h2>
+    <p>Lade dir zuerst das Arbeitsblatt herunter. Dort stehen die Informationen, der Versuch und die Aufgaben, die du mit dieser Seite bearbeitest.</p>
+    <div class="knoepfe">
+      <a class="btn" href="arbeitsblatt-biokatalysatoren.pdf" download>Arbeitsblatt: Enzyme als Biokatalysatoren</a>
+    </div>
+    <div class="nur-lehrer"><div class="knoepfe">
+      <a class="btn sec" href="arbeitsblatt-biokatalysatoren-loesungen.pdf" download>Lösungen: Enzyme als Biokatalysatoren</a>
+    </div></div>
+  </section>
   <section class="box auftrag" id="aufgaben">
     <h2>Aufgaben</h2>
     <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
@@ -40,6 +50,9 @@
       <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Lass die Reaktion mit 0, 1, 2 und 4 Enzymmolekülen ablaufen. Beschreibe die Kurven im Diagramm.</li>
       <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Begründe mit deinen Beobachtungen, welche dieser Aussagen richtig sind: a) Enzyme werden bei der Reaktion verbraucht. b) Mehr Enzym liefert am Ende mehr Produkt. c) Mehr Enzym macht die Reaktion schneller.</li>
       <li><span class="niveau">●●●</span> Zeichne ein beschriftetes Energiediagramm für den Abbau eines Stoffes ohne und mit Enzym. Trage ein: Ausgangsstoffe, Produkte, beide Aktivierungsenergien und die Reaktionsenergie. Erkläre anschließend den Begriff <strong>Biokatalysator</strong>.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 4:</strong> Stelle vor dem Start eine Vermutung auf, in welchen Gläsern Gas entsteht. Beschreibe danach deine Beobachtungen.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Erkläre die Unterschiede zwischen den Gläsern B und C sowie zwischen B und D.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 4:</strong> Deute, was nach Zusatz 1 und nach Zusatz 2 in Glas B geschieht. Leite daraus ab, welcher Stoff verbraucht wurde und welcher nicht.</li>
     </ol>
   </section>
 
@@ -47,6 +60,7 @@
     <button type="button" class="sec" data-teil="1">1 · Aktivierungs&shy;energie</button>
     <button type="button" class="sec" data-teil="2">2 · Ohne und mit Enzym</button>
     <button type="button" class="sec" data-teil="3">3 · Enzyme werden nicht verbraucht</button>
+    <button type="button" class="sec" data-teil="4">4 · Versuch: Katalase im Glas</button>
   </div>
 
   <section data-inhalt="1">
@@ -101,6 +115,22 @@
     <p>Wie ein Enzym sein Substrat erkennt, erfährst du auf der Seite <a href="../spezifitaet/index.html">Spezifität der Enzyme</a>.</p>
   </section>
 
+  <section data-inhalt="4" hidden>
+    <h2>Katalase und Braunstein im Vergleich</h2>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" role="img" aria-label="Vier Reagenzgläser mit Wasserstoffperoxid-Lösung: ohne Zusatz, mit roher Kartoffel, mit gekochter Kartoffel und mit Braunstein."></canvas></div>
+      <label class="zeit"><span>Zeit</span><input type="range" id="weg4" min="0" max="100" step="0.5" value="0"><output id="wegWert4"></output></label>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play4">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Diesen Versuch könnt ihr im Unterricht selbst durchführen. Rohe Kartoffeln enthalten <strong>Katalase</strong>. An der Schnittfläche kommt sie mit dem <strong>Wasserstoffperoxid</strong> in Kontakt, und es entsteht <strong>Sauerstoff</strong>. Der Schaum bildet sich, weil Proteine aus der Kartoffel die Gasblasen festhalten.</p>
+    <p><strong>Braunstein</strong> (Mangandioxid) ist ein schwarzes Pulver und kein Enzym. Auch er beschleunigt den Zerfall. Solche <strong>anorganischen Katalysatoren</strong> nutzt man in der Technik, zum Beispiel <strong>Platin</strong> im Abgaskatalysator von Autos. Enzyme sind meist viel wirksamer und arbeiten schon bei Körpertemperatur. Dafür sind sie empfindlich: Kocht man die Kartoffel, ist die Wirkung verloren.</p>
+    <p>Auch in der Küche nutzt man, dass wenig Enzym genügt. <strong>Lab</strong> enthält das Enzym <strong>Chymosin</strong>. Einige Tropfen reichen aus, um mehrere Liter Milch zu Käse gerinnen zu lassen, denn jedes Enzymmolekül spaltet nacheinander sehr viele Moleküle des Milchproteins <strong>Casein</strong>.</p>
+  </section>
+
   <section class="box lehrer nur-lehrer">
     <h2>Lösungen</h2>
     <ol class="aufgaben">
@@ -112,6 +142,9 @@
       <li>Ohne Enzym bleibt die Kurve bei null. Mit einem Enzymmolekül steigt sie langsam an, mit zwei steiler, mit vier am steilsten. Alle Kurven mit Enzym laufen auf denselben Endwert von 20 umgesetzten Molekülen zu. Gegen Ende werden sie flacher, weil nur noch wenig Substrat vorhanden ist.</li>
       <li>a) Falsch: Die Zahl der Enzymmoleküle ist am Ende so groß wie am Anfang. b) Falsch: Der Endwert ist immer 20, er hängt nur von der Menge des Substrats ab. c) Richtig: Mit mehr Enzymmolekülen sind mehr aktive Zentren vorhanden, die Kurve steigt steiler an.</li>
       <li>Das Diagramm zeigt zwei Kurven mit gemeinsamem Anfang und gemeinsamem Ende. Die Kurve ohne Enzym hat einen hohen Gipfel, die mit Enzym einen niedrigen. Die Aktivierungsenergien reichen jeweils vom Niveau der Ausgangsstoffe bis zum Gipfel, die Reaktionsenergie vom Niveau der Ausgangsstoffe bis zum Niveau der Produkte. Ein Biokatalysator ist ein Stoff in Lebewesen, der die Aktivierungsenergie einer Reaktion herabsetzt, sie dadurch beschleunigt und nach der Reaktion unverändert vorliegt.</li>
+      <li>Gas entsteht in Glas B (rohe Kartoffel) mit viel Schaum und in Glas D (Braunstein) mit vielen Bläschen. In A und C ist nichts zu sehen.</li>
+      <li>Glas B enthält aktive Katalase aus den Kartoffelzellen, sie zerlegt Wasserstoffperoxid schnell in Wasser und Sauerstoff. In Glas C ist die Katalase durch das Kochen denaturiert. Braunstein in Glas D ist ein anorganischer Katalysator. Er wirkt ebenfalls, aber meist langsamer, und er verliert seine Wirkung durch Kochen nicht. Beide Katalysatoren senken die Aktivierungsenergie.</li>
+      <li>Nach Zusatz 1 (frische Kartoffel) geschieht fast nichts, obwohl neues Enzym dazukommt. Das Substrat Wasserstoffperoxid ist also verbraucht. Nach Zusatz 2 (frisches Wasserstoffperoxid) schäumt es sofort wieder. Die Katalase ist demnach noch vorhanden und wirksam, sie wurde nicht verbraucht.</li>
     </ol>
   </section>
 
@@ -121,6 +154,8 @@
     <p><strong>Werte:</strong> 75 kJ/mol ohne Katalysator und 23 kJ/mol mit Katalase aus der Leber sind verbreitete Lehrbuchwerte (Tabelle nach Moelwyn-Hughes, Physical Chemistry). In der Literatur findet man für Katalase auch kleinere Werte. Die Energien gelten je Mol H₂O₂, die Reaktionsgleichung ist für zwei Moleküle geschrieben. Dargestellt ist vereinfacht „Energie“, genauer wären Enthalpie und freie Enthalpie zu unterscheiden.</p>
     <p><strong>Teil 2:</strong> Der Unterschied ist im Modell stark verkleinert. Rechnet man mit der Arrhenius-Gleichung und gleichem Vorfaktor, ergibt sich bei 37 °C aus 75 und 23 kJ/mol ein Faktor von mehreren Hundert Millionen. In der Animation würde ohne Enzym dann nie ein Molekül umgesetzt. Der Regler endet bei 40 °C, weil die Denaturierung hier noch nicht behandelt wird.</p>
     <p><strong>Grenzen des Modells:</strong> Der Übergangszustand in Teil 1 ist eine Veranschaulichung, der tatsächliche Zerfall verläuft in mehreren Schritten. Mit Enzym gibt es mehrere kleine Energieberge, hier ist nur der höchste gezeichnet. Der genaue Ablauf im aktiven Zentrum ist auf der Seite <a href="../enzymaktivitaet/index.html#teil2">Enzyme mit der Spritzentechnik, Teil 2</a> zu sehen. In Teil 3 ist die Geschwindigkeit stark verlangsamt.</p>
+    <p><strong>Versuch (Teil 4), Material je Gruppe:</strong> 4 große Reagenzgläser, Wasserstoffperoxid-Lösung 3 %, rohe und gekochte Kartoffelwürfel (Kantenlänge etwa 1 cm), Braunstein, Spatel, Pinzette, Stoppuhr. Je Glas 3 ml Lösung verwenden, die Gläser höchstens zu einem Fünftel füllen. Bei schwacher Reaktion den Würfel zerdrücken.</p>
+    <p><strong>Sicherheit:</strong> Schutzbrille tragen. Braunstein ist gesundheitsschädlich (H302, H332) und wird als Spatelspitze ausgegeben, Reste kommen in den Behälter für Schwermetallsalze. Nicht verschließen, keine Zündquellen. Bitte vorher eine eigene Gefährdungsbeurteilung erstellen.</p>
   </section>
 
   <section>
@@ -129,9 +164,11 @@
       <dt>Aktives Zentrum</dt><dd>Bereich eines Enzyms, meist eine Tasche, in dem das Substrat gebunden und umgesetzt wird.</dd>
       <dt>Aktivierungsenergie</dt><dd>Mindestenergie, die Teilchen aufbringen müssen, damit eine Reaktion ablaufen kann.</dd>
       <dt>Biokatalysator</dt><dd>Katalysator in Lebewesen. Die meisten Biokatalysatoren sind Enzyme.</dd>
+      <dt>Braunstein</dt><dd>Mangandioxid (MnO₂), ein anorganischer Katalysator für den Zerfall von Wasserstoffperoxid.</dd>
+      <dt>Chymosin</dt><dd>Enzym aus dem Lab, das ein Milchprotein spaltet und Milch gerinnen lässt.</dd>
       <dt>Energiediagramm</dt><dd>Darstellung der Energie der Teilchen im Verlauf einer Reaktion.</dd>
-      <dt>Enzym</dt><dd>Biokatalysator, meist ein Protein, der eine bestimmte chemische Reaktion beschleunigt.</dd>
       <dt>Enzym-Substrat-Komplex</dt><dd>Kurzzeitige Verbindung aus Enzym und gebundenem Substrat.</dd>
+      <dt>Enzym</dt><dd>Biokatalysator, meist ein Protein, der eine bestimmte chemische Reaktion beschleunigt.</dd>
       <dt>Exotherm</dt><dd>Eigenschaft einer Reaktion, bei der Wärme frei wird.</dd>
       <dt>Katalase</dt><dd>Enzym, das Wasserstoffperoxid in Wasser und Sauerstoff zerlegt.</dd>
       <dt>Katalysator</dt><dd>Stoff, der eine Reaktion beschleunigt, indem er die Aktivierungsenergie herabsetzt. Er liegt nach der Reaktion unverändert vor.</dd>
@@ -152,6 +189,7 @@
 <script src="../../../../assets/app.js"></script>
 <script src="../../../../assets/szene.js"></script>
 <script src="../bausteine.js"></script>
+<script src="../versuche.js"></script>
 <script src="biokat.js"></script>
 </body>
 </html>

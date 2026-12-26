@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Regulation der Enzymaktivität · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Regulation der Enzymaktivität für die Einführungsphase Biologie: allosterische Enzyme, positive und negative Effektoren, Phosphofructokinase im Muskel, Substratinduktion und Endprodukthemmung. Mit Modellversuch, Arbeitsblatt als PDF, Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Regulation der Enzymaktivität</p>
+  <h1><mark>Regulation</mark> der Enzymaktivität</h1>
+  <p>Beim Sprint brauchen deine Muskeln in kurzer Zeit sehr viel Energie, beim Schlafen nur wenig. Die Zelle passt ihren Stoffwechsel ständig an. Dafür bremst oder beschleunigt sie einzelne Enzyme.</p>
+  <section class="box blatt" id="blatt">
+    <h2>Arbeitsblatt zum Herunterladen</h2>
+    <p>Lade dir zuerst das Arbeitsblatt herunter. Dort stehen die Informationen, der Versuch und die Aufgaben, die du mit dieser Seite bearbeitest.</p>
+    <div class="knoepfe">
+      <a class="btn" href="arbeitsblatt-regulation.pdf" download>Arbeitsblatt: Regulation der Enzymaktivität</a>
+    </div>
+    <div class="nur-lehrer"><div class="knoepfe">
+      <a class="btn sec" href="arbeitsblatt-regulation-loesungen.pdf" download>Lösungen: Regulation der Enzymaktivität</a>
+    </div></div>
+  </section>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Beschreibe, wie sich das aktive Zentrum verändert, wenn ein <strong>positiver Effektor</strong> und wenn ein <strong>negativer Effektor</strong> bindet.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Vergleiche die Wirkung eines negativen Effektors mit der <a href="../hemmung/index.html#teil2">nichtkompetitiven Hemmung</a>.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Stelle nacheinander Ruhe, Gehen, Joggen und Sprint ein. Notiere, welcher Effektor gebunden ist und wie schnell der Glucoseabbau läuft.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Beschreibe die drei gestrichelten Kurven und erkläre, warum sich die Geschwindigkeit bei gleicher Substratkonzentration so stark unterscheidet.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 3:</strong> Erkläre die <strong>Substratinduktion</strong> und die <strong>Endprodukthemmung</strong> an der Stoffwechselkette.</li>
+      <li><span class="niveau">●●●</span> Führt den <strong>Modellversuch</strong> auf dem Arbeitsblatt durch. Beurteile anschließend, welche Eigenschaften einer echten Zelle das Modell zeigt und welche nicht.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Allosterisches Enzym</button>
+    <button type="button" class="sec" data-teil="2">2 · Phospho&shy;fructokinase im Muskel</button>
+    <button type="button" class="sec" data-teil="3">3 · Regelung einer Stoffwechselkette</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Ein Enzym mit Schaltern</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" role="img" aria-label="Enzym mit aktivem Zentrum und zwei regulatorischen Zentren. Positiver und negativer Effektor binden nacheinander und verändern die Form des aktiven Zentrums."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="12.5" step="0.05" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Manche Enzyme haben außer dem <strong>aktiven Zentrum</strong> noch weitere Bindungsstellen, die <strong>regulatorischen Zentren</strong>. Dort können bestimmte Stoffe binden, die <strong>Effektoren</strong>. Sie werden nicht umgesetzt, verändern aber die <strong>Raumstruktur</strong> des ganzen Enzyms. Solche Enzyme heißen <strong>allosterische Enzyme</strong>.</p>
+    <p>Ein <strong>positiver Effektor</strong> bringt das aktive Zentrum in eine Form, in der das Substrat besonders gut bindet. Das Enzym arbeitet schneller. Ein <strong>negativer Effektor</strong> bewirkt das Gegenteil. Weil sich die Effektoren wieder lösen, kann die Zelle ein Enzym in kurzer Zeit an- und abschalten.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Wie der Muskel Nachschub regelt</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" role="img" aria-label="Muskelzelle mit den Anteilen von ATP, ADP und AMP, dem Enzym Phosphofructokinase und den Kurven der Reaktionsgeschwindigkeit bei steigender Belastung."></canvas></div>
+      <label class="zeit"><span>Belastung</span><input type="range" id="weg2" min="0" max="100" step="1" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Muskelzellen gewinnen Energie, indem sie <strong>Glucose</strong> in vielen Schritten abbauen. Dabei entsteht <strong>ATP</strong>. Einen der ersten Schritte katalysiert die <strong>Phosphofructokinase</strong>. Sie bestimmt, wie schnell der gesamte Abbau läuft, und ist deshalb ein <strong>Schlüsselenzym</strong>.</p>
+    <p>Ist viel ATP vorhanden, bindet es an ein regulatorisches Zentrum und hemmt das Enzym. Es wäre sinnlos, noch mehr Glucose abzubauen. Bei Belastung wird ATP zu <strong>ADP</strong> und <strong>AMP</strong> umgesetzt. Diese Stoffe wirken als positive Effektoren und treiben den Abbau an. Der Energiemangel schaltet also selbst den Nachschub ein.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Vom Ausgangsstoff bis zum Endprodukt</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" role="img" aria-label="Drei Enzyme hintereinander wandeln Stoff A über B und C in das Endprodukt D um. A aktiviert Enzym 1, D hemmt Enzym 1."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="12.5" step="0.05" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>In einer <strong>Stoffwechselkette</strong> ist das Produkt des einen Enzyms das Substrat des nächsten. Es genügt, das erste Enzym zu regulieren. Alle folgenden Schritte passen sich dann von selbst an, weil sie mehr oder weniger Substrat erhalten.</p>
+    <p>Bei der <strong>Substratinduktion</strong> aktiviert der Ausgangsstoff das Enzym, das ihn verarbeitet. Bei der <strong>Endprodukthemmung</strong> bremst das Endprodukt das erste Enzym der Kette. So stellt die Zelle nicht mehr her, als sie braucht, und verschwendet weder Stoffe noch Energie. Eine solche Rückwirkung nennt man <strong>negative Rückkopplung</strong>.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Beim positiven Effektor nimmt das aktive Zentrum die Form an, die genau zum Substrat passt. Das Substrat bindet gut und wird schnell umgesetzt. Beim negativen Effektor verformt sich das aktive Zentrum so, dass das Substrat schlechter bindet. Die Aktivität sinkt.</li>
+      <li>Gemeinsam ist beiden: Der Stoff bindet nicht im aktiven Zentrum, sondern an einer anderen Stelle, und die Raumstruktur ändert sich. Ein negativer Effektor ist ein zelleigener Stoff, dessen Konzentration vom Zustand der Zelle abhängt. Er dient der Regulation. Bei der Phosphofructokinase lässt sich seine Wirkung zudem durch viel Substrat weitgehend ausgleichen, bei der rein nichtkompetitiven Hemmung nicht.</li>
+      <li>Ruhe: ATP ist gebunden, der Abbau läuft sehr langsam. Gehen: ATP löst sich, der Abbau wird schneller. Joggen: AMP ist gebunden, der Abbau läuft schnell. Sprint: AMP ist gebunden, der Abbau läuft am schnellsten.</li>
+      <li>Mit AMP steigt die Kurve schon bei wenig Substrat steil an, ohne Effektor später, mit ATP erst bei viel höherer Konzentration. Alle Kurven nähern sich bei sehr viel Substrat dem gleichen Höchstwert. Die Effektoren verändern, wie gut das Substrat bindet. Bei der markierten Konzentration ist mit AMP deshalb ein großer Teil der Enzyme besetzt, mit ATP nur ein kleiner.</li>
+      <li>Substratinduktion: Viel A bindet am regulatorischen Zentrum von Enzym 1 und aktiviert es. A wird schneller verarbeitet. Endprodukthemmung: Viel D bindet an Enzym 1 und hemmt es. Es entsteht weniger B, dadurch auch weniger C und D. Wird D verbraucht, löst es sich vom Enzym, und die Kette läuft wieder an.</li>
+      <li>Gut dargestellt sind die Reihenfolge der Schritte, das Ansammeln des Endprodukts und das Abschalten durch Rückkopplung. Nicht dargestellt sind die Zufallsbewegung der Teilchen, die Raumstruktur, die ständige Bindung und Ablösung der Effektoren und die sehr große Zahl von Enzymen. In der Zelle wird die Kette außerdem selten ganz an- oder ausgeschaltet, meist wird sie nur schneller oder langsamer.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, Schwerpunkt „Enzyme: Kinetik, Regulation“.</p>
+    <p><strong>Praktischer Teil:</strong> Die Regulation einer Stoffwechselkette lässt sich mit Schulmitteln kaum im Reagenzglas zeigen. Deshalb enthält das Arbeitsblatt einen Modellversuch mit farbigen Perlen oder Spielsteinen. Je Gruppe werden 4 Lernende, etwa 30 Steine in vier Farben und eine Stoppuhr gebraucht.</p>
+    <p><strong>Vereinfachungen:</strong> Teil 2 ist ein Rechenmodell, keine Messung. In echten Muskelzellen sinkt der ATP-Gehalt bei Belastung nur wenig, der Gehalt an AMP steigt dagegen auf ein Vielfaches. Gerade deshalb ist AMP ein empfindliches Signal. Die Phosphofructokinase besteht außerdem aus vier Untereinheiten und wird von weiteren Stoffen reguliert, zum Beispiel von Citrat und Fructose-2,6-bisphosphat.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>ADP, AMP</dt><dd>Adenosindiphosphat und Adenosinmonophosphat. Sie entstehen, wenn ATP Phosphatgruppen abgibt.</dd>
+      <dt>Allosterisches Enzym</dt><dd>Enzym mit regulatorischem Zentrum, dessen Aktivität durch Effektoren verändert wird.</dd>
+      <dt>ATP</dt><dd>Adenosintriphosphat, wichtigster Energieüberträger der Zelle.</dd>
+      <dt>Effektor</dt><dd>Stoff, der an einem regulatorischen Zentrum bindet und die Aktivität des Enzyms verändert.</dd>
+      <dt>Endprodukthemmung</dt><dd>Hemmung des ersten Enzyms einer Stoffwechselkette durch ihr Endprodukt.</dd>
+      <dt>Negative Rückkopplung</dt><dd>Regelung, bei der ein Ergebnis die eigene Ursache abschwächt.</dd>
+      <dt>Phosphofructokinase</dt><dd>Schlüsselenzym im Abbau der Glucose.</dd>
+      <dt>Regulatorisches Zentrum</dt><dd>Bindungsstelle für Effektoren außerhalb des aktiven Zentrums.</dd>
+      <dt>Schlüsselenzym</dt><dd>Enzym, das die Geschwindigkeit einer ganzen Stoffwechselkette bestimmt.</dd>
+      <dt>Stoffwechselkette</dt><dd>Folge von Reaktionen, bei der jedes Produkt das Substrat des nächsten Enzyms ist.</dd>
+      <dt>Substratinduktion</dt><dd>Aktivierung eines Enzyms durch sein Substrat.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../versuche.js"></script>
+<script src="regulation.js"></script>
+</body>
+</html>

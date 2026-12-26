@@ -290,5 +290,21 @@ const teil6 = messreihe({nr: 6, enzyme: [[-0.42, -0.34, 0.24, -0.5], [0.4, -0.38
   kurvenNotiz: (ctx, X, Y, th, D, a) => { if (!a) return; text(ctx, 'ohne Hemmstoff', X(0.3), Y(20.8), {px: 13, farbe: '#c4e486'}); const p = th[a === 1 ? 120 : 130]; text(ctx, ['', 'kompetitiv', 'allosterisch', 'mit Kupfer-Ionen'][a], X(p[0]), Y(p[1]) + (a === 3 ? -13 : 19), {aus: 'center', px: 13, farbe: ['', '#dcb4f7', '#8deadb', '#dbe3ea'][a]}); }
 });
 
-teileStarten({1: teil1, 2: teil2, 3: teil3, 4: teil4, 5: teil5, 6: teil6}, () => { gasblasen.length = 0; });
+/* ====================================================================== Teil 7: Pepsin verdaut Eiklar */
+const teil7 = (() => {
+  const EI = [226, 232, 236, 0.4], trueb = (k, t) => 1 - k*glatt(t/17), G = [
+    {name: 'A', inhalt: ['Pepsin', 'Salzsäure'], bild: t => ({farbe: EI, truebe: 0.95*trueb(0.96, t)})}, {name: 'B', inhalt: ['Pepsin', 'Wasser'], bild: t => ({farbe: EI, truebe: 0.95*trueb(0.05, t)})},
+    {name: 'C', inhalt: ['kein Pepsin', 'Salzsäure'], bild: t => ({farbe: EI, truebe: 0.95*trueb(0.07, t)})}, {name: 'D', inhalt: ['Pepsin (gekocht)', 'Salzsäure'], bild: t => ({farbe: EI, truebe: 0.95*trueb(0.07, t)})}];
+  const A = ['#ffd0b8', '#e0764a', '#7c3315'], B = ['#c3e0ff', '#4d97e0', '#1b4f8c'], C = ['#fff0b8', '#f2b632', '#8a5a08'];
+  return versuch({nr: 7, ende: 20, tempo: 2, einheit: t => Math.round(t) + ' min', stufen: [[0.1, 'Alle Gläser enthalten trübes, geronnenes Eiklar und stehen im Wasserbad bei 37 °C.'], [6, 'Noch sehen alle Gläser ähnlich aus.'], [14, 'Glas A wird langsam klarer. Pepsin zerlegt die Proteine in kurze, lösliche Ketten.'], [99, 'Nur Glas A ist klar. Pepsin braucht eine saure Umgebung und muss seine Raumstruktur behalten haben.']], zeichnen(ctx, t, dt){
+    gestell(ctx, {x: 34, y: 400, w: 540}, G, t, dt); const z = performance.now()/1000;
+    lupenkreis(ctx, 778, 280, 158, c => {                // Peptidketten werden an drei Stellen gespalten
+      for (let k = 0; k < 3; k++){ const y0 = 196 + k*84, s = [0, 1, 2].map(i => glatt((t - 3 - i*3.6 - k*1.3)/2.4)); let vor = null;
+        for (let i = 0; i < 16; i++){ const g = Math.floor(i/4), x = 640 + i*19 + (g > 0 ? s[0]*(g > 0) *8 : 0) + (g > 1 ? s[1]*8 : 0) + (g > 2 ? s[2]*8 : 0), y = y0 + Math.sin(i*0.8 + z*0.7 + k)*10 + (g % 2 ? 1 : -1)*(s[Math.min(2, g)] || 0)*16; const p = [x, y]; if (vor && !(i % 4 === 0 && s[g - 1] > 0.3)) linie(c, [vor, p], '#dfe8f2', 3); vor = p; kugel(c, x, y, 9, [A, B, C][(i*7 + k) % 3]); } }
+      const q = (t*0.35) % 1, b = enzymBild(40, 0); c.save(); c.translate(664 + 230*Math.abs(2*q - 1), 196 + 84*Math.min(2, Math.floor(t/6.7)) - 36); c.rotate(Math.PI); c.drawImage(b, -b.g, -b.g, 2*b.g, 2*b.g); c.restore(); }, [34 + 67, 370]);
+    Szene.schild(ctx, 650, 458, 'Glas A: Pepsin spaltet Peptidbindungen', '#ffd7ae');
+  }});
+})();
+
+teileStarten({1: teil1, 2: teil2, 3: teil3, 4: teil4, 5: teil5, 6: teil6, 7: teil7}, () => { gasblasen.length = 0; });
 }

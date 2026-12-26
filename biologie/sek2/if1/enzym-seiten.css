@@ -19,3 +19,11 @@ body{--chem:var(--bio)}
 .wahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:calc(var(--k)/2);margin:0 0 calc(var(--k)/2)}
 .wahl button{line-height:1.35;height:100%}
 .stand{font-weight:600}
+.box.blatt{box-shadow:4px 4px 0 var(--gelb)}
+.box.blatt>h2:first-child{margin-top:0}
+.box.blatt .knoepfe{margin-bottom:0}
+.box.blatt .nur-lehrer{margin-top:calc(var(--k)/2)}
+.box.blatt .btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.sec{background:var(--bg2);color:var(--ink)}
+.abb{display:block;width:100%;max-width:720px;height:auto;background:#fff;border:2px solid var(--line);border-radius:3px;margin:0 0 var(--k)}
+.tabelle .klassen td{text-align:left;white-space:normal}

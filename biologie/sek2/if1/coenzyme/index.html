@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Coenzyme und Cofaktoren · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zu Coenzymen und Cofaktoren für die Einführungsphase Biologie: Metall-Ionen und Coenzyme, NAD+ und NADH als Wasserstoffüberträger, Alkoholdehydrogenase, Experiment von Harden und Young mit Hefe und Dialyse, Schulversuch mit Hefe und Methylenblau. Mit Arbeitsblatt als PDF, Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Coenzyme und Cofaktoren</p>
+  <h1><mark>Coenzyme</mark> und Cofaktoren</h1>
+  <p>Wer zu wenig Vitamin B1 aufnimmt, wird müde und kann sich schlecht konzentrieren. Dabei liefert das Vitamin selbst keine Energie. Es wird aber gebraucht, damit bestimmte Enzyme überhaupt arbeiten können.</p>
+  <section class="box blatt" id="blatt">
+    <h2>Arbeitsblatt zum Herunterladen</h2>
+    <p>Lade dir zuerst das Arbeitsblatt herunter. Dort stehen die Informationen, der Versuch und die Aufgaben, die du mit dieser Seite bearbeitest.</p>
+    <div class="knoepfe">
+      <a class="btn" href="arbeitsblatt-coenzyme.pdf" download>Arbeitsblatt: Coenzyme und Cofaktoren</a>
+    </div>
+    <div class="nur-lehrer"><div class="knoepfe">
+      <a class="btn sec" href="arbeitsblatt-coenzyme-loesungen.pdf" download>Lösungen: Coenzyme und Cofaktoren</a>
+    </div></div>
+  </section>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Beschreibe die fünf Schritte der Reaktion an der Alkoholdehydrogenase. Nenne Enzym, Substrat, Coenzym, Metall-Ion und Produkte.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Vergleiche, was mit dem <strong>Enzym</strong> und was mit dem <strong>Coenzym</strong> bei der Reaktion geschieht. Erkläre damit die Bezeichnung <strong>Cosubstrat</strong>.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Erkläre den Kreislauf von <strong>NAD⁺</strong> und <strong>NADH</strong>. Begründe, warum eine Zelle mit wenig NAD⁺ auskommt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 3:</strong> Beobachte die sechs Gläser. Notiere in einer Tabelle, in welchen Gläsern Kohlenstoffdioxid entsteht.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 3:</strong> Werte die Beobachtungen aus. Leite ab, welche Eigenschaften der Stoff im <strong>Dialysat</strong> hat (Größe, Verhalten beim Kochen) und welche Eigenschaften der Stoff in der <strong>Innenlösung</strong> hat.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 4:</strong> Erkläre, warum sich Glas A entfärbt, Glas C aber nicht. Gib an, welche Aufgabe das Methylenblau übernimmt.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 4:</strong> Erkläre, warum Glas B sich trotz fehlender Glucose langsam entfärbt und warum das Blau beim Schütteln zurückkehrt.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Cofaktoren am Enzym</button>
+    <button type="button" class="sec" data-teil="2">2 · NAD⁺ und NADH</button>
+    <button type="button" class="sec" data-teil="3">3 · Versuch: Hefe-Extrakt</button>
+    <button type="button" class="sec" data-teil="4">4 · Versuch: Methylen&shy;blau</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Manche Enzyme brauchen Helfer</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" role="img" aria-label="Alkoholdehydrogenase mit einem Zink-Ion. Ethanol und das Coenzym binden nebeneinander im aktiven Zentrum, Wasserstoff wird übertragen."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg1" min="0" max="11.5" step="0.05" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Viele Enzyme bestehen nicht nur aus Protein. Sie benötigen zusätzlich einen <strong>Cofaktor</strong>. Ohne ihn bleibt das Enzym unwirksam. Man unterscheidet zwei Gruppen. Zur ersten gehören <strong>Metall-Ionen</strong>, zum Beispiel Eisen-, Zink-, Kupfer- oder Magnesium-Ionen. Sie halten die Raumstruktur stabil oder helfen dabei, das Substrat im aktiven Zentrum zu binden. Bei der <strong>Alkoholdehydrogenase</strong> aus der Leber ist es ein Zink-Ion, bei der Katalase ein Eisen-Ion.</p>
+    <p>Zur zweiten Gruppe gehören kleine organische Moleküle, die <strong>Coenzyme</strong>. Ein Coenzym lagert sich zusammen mit dem Substrat an das Enzym an und nimmt an der Reaktion teil. Es übernimmt Elektronen, Wasserstoff oder ganze Atomgruppen vom Substrat oder gibt sie an das Substrat ab. Anders als das Enzym geht ein Coenzym also verändert aus der Reaktion hervor. Man nennt es deshalb auch <strong>Cosubstrat</strong>. In einer zweiten Reaktion erhält es seine ursprüngliche Form zurück.</p>
+    <p>Der Körper kann viele Coenzyme nur aus <strong>Vitaminen</strong> herstellen. Aus Vitamin B1 entsteht ein Coenzym, das beim Abbau von Glucose gebraucht wird. Fehlt das Vitamin, läuft dieser Abbau langsamer. Die Zellen gewinnen weniger Energie, und man fühlt sich müde.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>NAD⁺ transportiert Wasserstoff</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" role="img" aria-label="Zwei Enzyme, zwischen denen das Coenzym hin- und herwandert. Beladen heißt es NADH, unbeladen NAD⁺."></canvas></div>
+      <label class="zeit"><span>Kreislauf</span><input type="range" id="weg2" min="0" max="10" step="0.05" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Ein besonders wichtiges Coenzym heißt <strong>NAD⁺</strong> (Nicotinamid-Adenin-Dinucleotid). Es ist ein Transporter für <strong>Wasserstoff</strong> und <strong>Elektronen</strong>. Beim Abbau von Glucose nimmt es beides auf und wird dadurch <strong>reduziert</strong>:</p>
+    <p class="formel">NAD⁺ + 2 H⁺ + 2 e⁻ → NADH + H⁺</p>
+    <p>NADH wandert zu einem anderen Enzym. Dort gibt es Wasserstoff und Elektronen wieder ab, es wird <strong>oxidiert</strong>. In Muskelzellen kann <strong>Pyruvat</strong> den Wasserstoff aufnehmen, dabei entsteht <strong>Lactat</strong>. Danach liegt wieder NAD⁺ vor und kann erneut beladen werden. Weil sich dieser Kreislauf ständig wiederholt, genügt eine kleine Menge des Coenzyms.</p>
+    <p>Ähnlich arbeiten die Coenzyme <strong>NADP⁺</strong> und <strong>FAD</strong>. Andere Coenzyme übertragen keine Elektronen, sondern Atomgruppen. Das bekannteste ist <strong>ATP</strong>. Es überträgt eine Phosphatgruppe und damit Energie auf andere Moleküle. Mehr dazu findest du auf der Seite <a href="../energieumwandlung/index.html">Energieumwandlung in der Zelle</a>.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Wie man die Coenzyme entdeckte</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" role="img" aria-label="Sechs Reagenzgläser mit Filtrat, Innenlösung, Dialysat und Mischungen daraus. In drei Gläsern entsteht Schaum."></canvas></div>
+      <label class="zeit"><span>Zeit</span><input type="range" id="weg3" min="0" max="20" step="0.1" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Arthur Harden und William Young untersuchten um 1905, wie Hefe Zucker vergärt. Sie zerstörten Hefezellen und filtrierten den Brei. Das <strong>Filtrat</strong> enthielt keine lebenden Zellen mehr und bildete trotzdem aus Glucose <strong>Kohlenstoffdioxid</strong> und Ethanol. Die nötigen Stoffe mussten also in der Flüssigkeit gelöst sein.</p>
+    <img class="abb" src="../bilder/dialyse.svg" alt="Hefe wird mit Sand zerrieben und filtriert. Das Filtrat kommt in einen Dialyseschlauch, der in Wasser hängt. Kleine Moleküle wandern in das Wasser, große bleiben im Schlauch.">
+    <p>Danach füllten sie das Filtrat in einen Schlauch, dessen Wand nur kleine Moleküle durchlässt. Dieses Trennverfahren heißt <strong>Dialyse</strong>. Große Moleküle bleiben in der <strong>Innenlösung</strong>, kleine wandern nach außen in das <strong>Dialysat</strong>. Jede Lösung für sich allein ist wirkungslos. Erst wenn man sie mischt, beginnt die Gärung wieder. Welche Rolle das Kochen spielt, zeigen die Gläser 5 und 6.</p>
+  </section>
+
+  <section data-inhalt="4" hidden>
+    <h2>Hefe entfärbt Methylenblau</h2>
+    <div class="film" id="film4">
+      <div class="leinwand"><canvas id="szene4" role="img" aria-label="Vier Reagenzgläser mit Hefe und Methylenblau unter einer Ölschicht. Zwei Gläser entfärben sich nach und nach."></canvas></div>
+      <label class="zeit"><span>Zeit</span><input type="range" id="weg4" min="0" max="20" step="0.1" value="0"><output id="wegWert4"></output></label>
+      <p class="untertitel" id="ut4" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play4">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film4">Vollbild</button>
+    </div>
+    <p>Diesen Versuch könnt ihr im Unterricht selbst durchführen. Der Farbstoff <strong>Methylenblau</strong> ist blau. Nimmt er Wasserstoff auf, wird er farblos. Er zeigt also an, ob in den Hefezellen Wasserstoff übertragen wird. Enzyme, die Wasserstoff von einem Stoff abspalten, heißen <strong>Dehydrogenasen</strong>. Sie arbeiten mit NAD⁺ als Coenzym. Das entstandene NADH gibt den Wasserstoff in diesem Versuch über weitere Zwischenschritte an das Methylenblau ab.</p>
+    <p>Eine dünne Schicht Speiseöl hält den <strong>Sauerstoff</strong> der Luft fern. Sauerstoff würde das farblose Methylenblau sofort wieder in die blaue Form überführen. Genau das geschieht am Ende des Versuchs, wenn man die Gläser schüttelt.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Enzym: Alkoholdehydrogenase, Substrat: Ethanol, Coenzym: NAD⁺, Metall-Ion: Zn²⁺, Produkte: Ethanal und NADH + H⁺. Ablauf: Ethanol bindet, ohne Coenzym geschieht nichts. NAD⁺ bindet neben dem Ethanol. Wasserstoff wird auf das Coenzym übertragen. Ethanal und NADH + H⁺ werden frei. NADH wird in einer anderen Reaktion wieder zu NAD⁺.</li>
+      <li>Das Enzym liegt nach der Reaktion unverändert vor. Das Coenzym hat Wasserstoff und Elektronen aufgenommen und ist zu NADH + H⁺ geworden. Es wird also wie ein Substrat umgesetzt, deshalb spricht man von einem Cosubstrat.</li>
+      <li>NAD⁺ nimmt an einem Enzym des Glucoseabbaus Wasserstoff und Elektronen auf und wird zu NADH + H⁺ reduziert. An einem zweiten Enzym gibt NADH beides an Pyruvat ab und wird zu NAD⁺ oxidiert. Dabei entsteht Lactat. Weil NAD⁺ immer wieder neu entsteht, kann dasselbe Molekül sehr oft benutzt werden. Eine kleine Menge genügt.</li>
+      <li>Kohlenstoffdioxid entsteht in Glas 1 (Filtrat), Glas 4 (Innenlösung und Dialysat) und Glas 5 (Innenlösung und gekochtes Dialysat). In Glas 2, 3 und 6 entsteht keines.</li>
+      <li>Glas 2 und 3 zeigen, dass weder die großen noch die kleinen Moleküle allein genügen. Glas 4 zeigt, dass beide zusammen wirken. Der Stoff im Dialysat ist klein genug für die Poren und bleibt nach dem Kochen wirksam (Glas 5). Er ist kein Protein, sondern enthält Coenzyme und Ionen. Der Stoff in der Innenlösung ist groß und wird durch Kochen unwirksam (Glas 6). Es handelt sich um Enzyme, also Proteine, die denaturieren.</li>
+      <li>In Glas A bauen Enzyme der Hefe die Glucose ab. Dabei wird Wasserstoff auf NAD⁺ übertragen, das NADH gibt ihn an Methylenblau weiter. Das Methylenblau wird reduziert und farblos. In Glas C sind die Enzyme durch das Kochen denaturiert, es wird kein Wasserstoff übertragen. Methylenblau dient als künstlicher Wasserstoffakzeptor und zeigt die Reaktion durch den Farbwechsel an.</li>
+      <li>Die Hefezellen enthalten gespeicherte Nährstoffe, zum Beispiel Glykogen. Auch bei deren Abbau entsteht NADH, aber langsamer. Beim Schütteln gelangt Sauerstoff in die Lösung. Er entzieht dem farblosen Methylenblau Wasserstoff, es wird oxidiert und wieder blau.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie, Schwerpunkte Enzyme und Energieumwandlung (Redoxreaktionen, ATP-ADP-System). Teil 3 eignet sich zur Auswertung eines historischen Experiments, Teil 4 als Schülerversuch.</p>
+    <p><strong>Material je Gruppe (Teil 4):</strong> 4 Reagenzgläser im Gestell, Wasserbad 37 °C, Pipetten, Stoppuhr, Hefesuspension (Richtwert: 10 g frische Backhefe in 100 ml Wasser), davon ein Teil 5 Minuten gekocht und abgekühlt, Glucose-Lösung 5 %, Methylenblau-Lösung 0,02 %, Speiseöl.</p>
+    <p><strong>Durchführung:</strong> Je 5 ml Hefesuspension (Glas D: Wasser) mit 2 ml Glucose-Lösung (Glas B: Wasser) und 5 Tropfen Methylenblau mischen, vorsichtig mit etwa 1 cm Öl überschichten, nicht mehr bewegen. Alle zwei Minuten beobachten. Die Zeiten hängen stark von Hefe und Farbstoffmenge ab, deshalb ist ein Vorversuch nötig. Entfärbt sich Glas B zu schnell, hilft es, die Hefesuspension vorher eine Stunde zu belüften.</p>
+    <p><strong>Sicherheit:</strong> Methylenblau färbt Haut und Kleidung stark, das Pulver ist gesundheitsschädlich beim Verschlucken. Schutzbrille und Handschuhe tragen. Bitte vorher eine eigene Gefährdungsbeurteilung erstellen.</p>
+    <p><strong>Vereinfachungen:</strong> In Teil 1 bindet in Wirklichkeit zuerst das Coenzym und dann das Ethanol. In der Animation ist die Reihenfolge vertauscht, damit die Wirkung des Coenzyms sichtbar wird. Übertragen werden genau genommen ein Hydrid-Ion auf NAD⁺ und ein Proton in die Lösung. In Teil 3 sind die sechs Gläser ein vereinfachtes Modell des historischen Experiments. Hefe-Extrakt benötigt außerdem Phosphat. Methylenblau kann den Wasserstoff auch von anderen Überträgern als NADH erhalten.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Coenzym</dt><dd>Kleines organisches Molekül, das mit einem Enzym zusammenarbeitet und bei der Reaktion verändert wird.</dd>
+      <dt>Cofaktor</dt><dd>Zusätzlicher Stoff, den ein Enzym für seine Wirkung braucht: ein Metall-Ion oder ein Coenzym.</dd>
+      <dt>Cosubstrat</dt><dd>Andere Bezeichnung für ein Coenzym, das wie ein Substrat umgesetzt wird.</dd>
+      <dt>Dehydrogenase</dt><dd>Enzym, das Wasserstoff von einem Stoff abspaltet und auf ein Coenzym überträgt.</dd>
+      <dt>Dialysat</dt><dd>Lösung außerhalb des Dialyseschlauchs mit den kleinen Molekülen.</dd>
+      <dt>Dialyse</dt><dd>Trennverfahren, bei dem kleine Moleküle durch eine Membran wandern und große zurückbleiben.</dd>
+      <dt>Methylenblau</dt><dd>Blauer Farbstoff, der durch Aufnahme von Wasserstoff farblos wird.</dd>
+      <dt>NAD⁺ und NADH</dt><dd>Unbeladene und beladene Form eines Coenzyms, das Wasserstoff und Elektronen transportiert.</dd>
+      <dt>Oxidation</dt><dd>Abgabe von Elektronen, oft zusammen mit Wasserstoff.</dd>
+      <dt>Reduktion</dt><dd>Aufnahme von Elektronen, oft zusammen mit Wasserstoff.</dd>
+      <dt>Vitamin</dt><dd>Lebenswichtiger Stoff, den der Körper nicht oder nicht ausreichend selbst herstellen kann.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../versuche.js"></script>
+<script src="coenzyme.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Enzyme in Haushalt und Industrie · Interaktive Übungen</title>
+<meta name="claude:search" content="Interaktive Übung zur Anwendung von Enzymen für die Einführungsphase Biologie: Pektinase bei der Saftherstellung, Protease, Lipase und Amylase im Waschmittel, PETase gegen Plastikmüll, Extremozyme und PCR. Mit Schulversuchen, Arbeitsblatt als PDF, Aufgaben, Lehrerlösungen und Glossar.">
+<meta name="theme-color" content="#fdfcf7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NW-Übungen">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="icon" href="../../../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../../assets/icons/icon-180.png">
+<link rel="stylesheet" href="../../../../assets/style.css">
+<link rel="stylesheet" href="../enzym-seiten.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="home" href="../../../../index.html"><img src="../../../../assets/icons/icon-192.png" alt="">Interaktive Übungen</a>
+    <div class="modus"><span class="badge" data-modus-text>Schülermodus</span><button type="button" data-modus-knopf>Lehrermodus</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="crumbs" style="margin:0;padding-top:var(--k)"><a href="../../../../index.html">Start</a> › <a href="../../../stufe.html">Biologie</a> › <a href="../../../sek2.html">Sekundarstufe II</a> › Enzyme in Haushalt und Industrie</p>
+  <h1>Enzyme in <mark>Haushalt und Industrie</mark></h1>
+  <p>Enzyme stecken im Waschmittel, in lactosefreier Milch und in der Saftherstellung. Sie wirken schon in kleinen Mengen, arbeiten sehr gezielt und brauchen oft keine hohen Temperaturen. Zwei dieser Anwendungen kannst du selbst im Versuch prüfen.</p>
+  <section class="box blatt" id="blatt">
+    <h2>Arbeitsblatt zum Herunterladen</h2>
+    <p>Lade dir zuerst das Arbeitsblatt herunter. Dort stehen die Informationen, der Versuch und die Aufgaben, die du mit dieser Seite bearbeitest.</p>
+    <div class="knoepfe">
+      <a class="btn" href="arbeitsblatt-anwendungen.pdf" download>Arbeitsblatt: Enzyme in Haushalt und Industrie</a>
+    </div>
+    <div class="nur-lehrer"><div class="knoepfe">
+      <a class="btn sec" href="arbeitsblatt-anwendungen-loesungen.pdf" download>Lösungen: Enzyme in Haushalt und Industrie</a>
+    </div></div>
+  </section>
+  <section class="box auftrag" id="aufgaben">
+    <h2>Aufgaben</h2>
+    <p>Die Punkte zeigen den Schwierigkeitsgrad: <span class="niveau">●○○</span> leicht, <span class="niveau">●●○</span> mittel, <span class="niveau">●●●</span> schwer.</p>
+    <ol class="aufgaben">
+      <li><span class="niveau">●○○</span> <strong>Teil 1:</strong> Lies für beide Messzylinder nach 5, 10, 20 und 30 Minuten das Volumen ab. Berechne, um wie viel Prozent die <strong>Saftausbeute</strong> mit <strong>Pektinase</strong> höher ist.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 1:</strong> Erkläre die Beobachtung mithilfe der Lupe. Begründe, warum auch der Ansatz B die gleiche Menge Flüssigkeit zugesetzt bekommt.</li>
+      <li><span class="niveau">●○○</span> <strong>Teil 2:</strong> Beschreibe den Verlauf der drei Kurven und nenne jeweils das <strong>Temperaturoptimum</strong>.</li>
+      <li><span class="niveau">●●○</span> <strong>Teil 2:</strong> Leite eine Empfehlung ab: Bei welcher Temperatur sollte man ein T-Shirt mit allen drei Flecken waschen?</li>
+      <li><span class="niveau">●●○</span> Führt den Versuch mit <strong>Pektinase</strong> oder den Versuch mit <strong>Waschmitteln und Gelatine</strong> nach dem Arbeitsblatt durch und wertet ihn aus.</li>
+      <li><span class="niveau">●●●</span> <strong>Teil 3:</strong> Erkläre, wozu das Bakterium zwei verschiedene Enzyme braucht. Diskutiere, ob solche Enzyme das Problem des Plastikmülls lösen können.</li>
+    </ol>
+  </section>
+
+  <div class="teile" role="group" aria-label="Teil der Übung">
+    <button type="button" class="sec" data-teil="1">1 · Mehr Saft mit Pektinase</button>
+    <button type="button" class="sec" data-teil="2">2 · Enzyme im Waschmittel</button>
+    <button type="button" class="sec" data-teil="3">3 · Enzyme gegen Plastikmüll</button>
+  </div>
+
+  <section data-inhalt="1">
+    <h2>Saft aus Apfelmus</h2>
+    <div class="film" id="film1">
+      <div class="leinwand"><canvas id="szene1" role="img" aria-label="Zwei Trichter mit Apfelmus über Messzylindern, einmal mit Pektinase, einmal mit Wasser, dazu ein Diagramm mit dem Volumen des Safts."></canvas></div>
+      <label class="zeit"><span>Zeit</span><input type="range" id="weg1" min="0" max="30" step="0.1" value="0"><output id="wegWert1"></output></label>
+      <p class="untertitel" id="ut1" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play1">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film1">Vollbild</button>
+    </div>
+    <p>Zwischen den Zellwänden von Früchten liegt <strong>Pektin</strong>. Es hält die Zellen zusammen und bindet viel Wasser. Beim Pressen bleibt deshalb ein Teil des Safts in den Fruchtresten zurück. Das Enzym <strong>Pektinase</strong> spaltet die langen Pektinketten in kurze Stücke. Diese halten das Wasser kaum noch fest, und der Saft läuft ab.</p>
+    <p>In der Lebensmittelindustrie werden viele weitere Enzyme eingesetzt. <strong>Amylasen</strong> und andere Enzyme verwandeln Stärke aus Mais oder Weizen in süßen Sirup. Diesen Vorgang nennt man <strong>Stärkeverzuckerung</strong>. <strong>Lactase</strong> spaltet den Milchzucker in lactosefreier Milch. Gewonnen werden solche Enzyme meist aus Bakterien und Pilzen, die sie in großen Behältern herstellen. Oft sind diese Mikroorganismen <strong>gentechnisch verändert</strong>.</p>
+  </section>
+
+  <section data-inhalt="2" hidden>
+    <h2>Drei Flecken, drei Enzyme</h2>
+    <div class="film" id="film2">
+      <div class="leinwand"><canvas id="szene2" role="img" aria-label="T-Shirt mit Flecken aus Ei, Salatöl und Soße. Ein Diagramm zeigt die Aktivität von Protease, Lipase und Amylase bei verschiedenen Temperaturen."></canvas></div>
+      <label class="zeit"><span>Temperatur</span><input type="range" id="weg2" min="0" max="90" step="1" value="0"><output id="wegWert2"></output></label>
+      <p class="untertitel" id="ut2" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play2">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film2">Vollbild</button>
+    </div>
+    <p>Fett löst sich mit <strong>Tensiden</strong> gut aus dem Stoff. Eiweiß und Stärke haften dagegen fest. Vielen Waschmitteln werden deshalb Enzyme zugesetzt: <strong>Proteasen</strong> zerlegen Proteine, <strong>Lipasen</strong> spalten Fette, und <strong>Amylasen</strong> bauen Stärke ab. Die Bruchstücke sind kleiner und lassen sich leichter auswaschen.</p>
+    <p>Jedes Enzym hat ein eigenes <strong>Temperaturoptimum</strong>. Mit passenden Enzymen wird die Wäsche schon bei niedriger Temperatur sauber, das spart Energie. Bei sehr hoher Temperatur <strong>denaturieren</strong> die Enzyme. Sie werden im Waschpulver mit einer Schutzschicht umhüllt, damit kein Enzymstaub eingeatmet wird. Er könnte <strong>Allergien</strong> auslösen.</p>
+  </section>
+
+  <section data-inhalt="3" hidden>
+    <h2>Ein Bakterium frisst Plastik</h2>
+    <div class="film" id="film3">
+      <div class="leinwand"><canvas id="szene3" role="img" aria-label="Eine Kunststoffkette aus PET wird von PETase in MHET und danach von MHETase in Terephthalsäure und Ethylenglykol gespalten."></canvas></div>
+      <label class="zeit"><span>Ablauf</span><input type="range" id="weg3" min="0" max="12.5" step="0.05" value="0"><output id="wegWert3"></output></label>
+      <p class="untertitel" id="ut3" aria-live="polite"></p>
+    </div>
+    <div class="knoepfe">
+      <button type="button" id="play3">Abspielen</button>
+      <button type="button" class="sec" data-vollbild="#film3">Vollbild</button>
+    </div>
+    <p>Im Jahr 2016 beschrieben Forschende ein Bakterium, das den Kunststoff <strong>PET</strong> abbauen kann (<em>Ideonella sakaiensis</em>). Es nutzt dazu zwei Enzyme nacheinander. Die <strong>PETase</strong> spaltet die Kette in Bruchstücke, die <strong>MHETase</strong> zerlegt diese in die Grundbausteine. In der Natur dauert das sehr lange. Deshalb verändern Fachleute die Enzyme gezielt, damit sie schneller arbeiten und höhere Temperaturen aushalten.</p>
+    <p>Besonders robuste Enzyme heißen <strong>Extremozyme</strong>. Sie stammen aus Lebewesen, die zum Beispiel in heißen Quellen leben. Das bekannteste ist die <strong>Taq-Polymerase</strong>. Sie bleibt auch bei etwa 95 °C wirksam und macht die <strong>Polymerase-Kettenreaktion (PCR)</strong> möglich, mit der man DNA vervielfältigt. Auch in der Medizin sind Enzyme wichtig: Werden Herzmuskelzellen geschädigt, treten Enzyme wie die <strong>Creatinkinase</strong> in das Blut über. Ein erhöhter Wert kann auf einen Herzinfarkt hinweisen.</p>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Lösungen</h2>
+    <ol class="aufgaben">
+      <li>Die Werte stammen aus dem Rechenmodell. Mit Pektinase: etwa 14, 22, 29 und 32 ml. Mit Wasser: etwa 7, 12, 17 und 19 ml. Nach 30 Minuten: (32 − 19) : 19 ≈ 0,68. Die Ausbeute ist um etwa 68 % höher. Im echten Versuch ist der Unterschied je nach Apfelmus oft kleiner.</li>
+      <li>Die Pektinase spaltet die langen Pektinketten in kurze Bruchstücke. Diese binden weniger Wasser, der Saft läuft schneller und vollständiger ab. Der Ansatz B ist die Kontrolle. Bekäme er keine Flüssigkeit, wäre das Volumen in A schon deshalb größer, weil dort Enzymlösung hinzukommt.</li>
+      <li>Alle Kurven steigen zunächst an und fallen nach dem Optimum steil ab. Optimum im Modell: Lipase etwa 38 °C, Protease etwa 55 °C, Amylase etwa 68 °C.</li>
+      <li>Am besten sind 40 bis 50 °C. In diesem Bereich sind alle drei Enzyme deutlich aktiv. Bei 60 °C werden Eiweiß- und Stärkeflecken noch besser entfernt, der Fettfleck kaum noch. Tenside helfen dann beim Fett. Eine niedrigere Temperatur spart zusätzlich Energie.</li>
+      <li>Lösung und Auswertung stehen auf dem Lösungsblatt.</li>
+      <li>Enzyme sind substratspezifisch. Die PETase passt zur langen Kette und spaltet sie in MHET. Die MHETase passt zu diesem kleinen Bruchstück. Für die Enzyme spricht: Es entstehen reine Bausteine, aus denen neues PET hergestellt werden kann, und die Reaktion braucht keine aggressiven Chemikalien. Dagegen spricht: Der Abbau ist noch langsam, er gelingt nur bei PET und nicht bei anderen Kunststoffen, und Müll in der Umwelt muss trotzdem eingesammelt werden. Weniger Plastik zu verbrauchen bleibt wichtig.</li>
+    </ol>
+  </section>
+
+  <section class="box lehrer nur-lehrer">
+    <h2>Hinweise für Lehrkräfte</h2>
+    <p><strong>Kernlehrplan:</strong> Einführungsphase, Inhaltsfeld 1 Zellbiologie. Die Seite eignet sich als Anwendung und Vertiefung am Ende der Reihe.</p>
+    <p><strong>Versuch 1, Pektinase:</strong> Je Gruppe 2 Bechergläser, 2 Trichter mit Kaffeefilter, 2 Messzylinder 100 ml, Wasserbad 40 °C, 100 g Apfelmus ohne Zusätze, flüssiges Antigeliermittel (Pektinase, aus dem Bedarf für die Saft- und Weinherstellung). Zu je 50 g Apfelmus 2 ml Pektinase-Lösung (1 : 1 mit Wasser verdünnt) oder 2 ml Wasser geben, 15 bis 20 Minuten bei 40 °C stehen lassen, dann filtrieren. Manche Sorten Apfelmus enthalten wenig Pektin, deshalb bitte einen Vorversuch machen.</p>
+    <p><strong>Versuch 2, Waschmittel:</strong> Gelatine zubereiten, je 5 ml in Reagenzgläser gießen und im Kühlschrank fest werden lassen. Mit wasserfestem Stift die Oberfläche markieren. Je 3 ml Waschmittellösung zugeben: Waschmittel mit Enzymen, Waschmittel ohne Enzyme (oft Wollwaschmittel, Zutatenliste prüfen), abgekochte Lösung des ersten Waschmittels, Wasser. Bei Raumtemperatur unter 25 °C bis zur nächsten Stunde oder 24 Stunden stehen lassen. Im Wasserbad würde die Gelatine von allein schmelzen.</p>
+    <p><strong>Sicherheit:</strong> Saft und Lebensmittel aus dem Fachraum nicht probieren. Waschmittellösungen reizen Haut und Augen, Schutzbrille tragen. Nur flüssige Waschmittel oder fertige Lösungen ausgeben, damit kein Staub entsteht. Bitte vorher eine eigene Gefährdungsbeurteilung erstellen.</p>
+    <p><strong>Vereinfachungen:</strong> Alle Kurven stammen aus Rechenmodellen. Die Temperaturoptima von Waschmittelenzymen hängen vom Produkt ab.</p>
+  </section>
+
+  <section>
+    <h2>Glossar</h2>
+    <dl class="glossar">
+      <dt>Creatinkinase</dt><dd>Enzym der Muskelzellen. Ein erhöhter Wert im Blut weist auf geschädigte Muskelzellen hin.</dd>
+      <dt>Denaturierung</dt><dd>Verlust der Raumstruktur eines Proteins, zum Beispiel durch Hitze.</dd>
+      <dt>Extremozym</dt><dd>Enzym aus einem Lebewesen in extremer Umgebung. Es bleibt zum Beispiel bei hoher Temperatur wirksam.</dd>
+      <dt>Lipase</dt><dd>Enzym, das Fette spaltet.</dd>
+      <dt>MHET, MHETase</dt><dd>MHET ist ein Bruchstück von PET. Die MHETase zerlegt es in seine zwei Bausteine.</dd>
+      <dt>PCR</dt><dd>Polymerase-Kettenreaktion, Verfahren zum Vervielfältigen von DNA.</dd>
+      <dt>Pektin</dt><dd>Langkettiges Kohlenhydrat in pflanzlichen Zellwänden. Es bindet viel Wasser.</dd>
+      <dt>Pektinase</dt><dd>Enzym, das Pektin spaltet.</dd>
+      <dt>PET, PETase</dt><dd>PET ist ein Kunststoff, zum Beispiel für Flaschen. Die PETase spaltet seine langen Ketten.</dd>
+      <dt>Protease</dt><dd>Enzym, das Proteine spaltet. Auch Pepsin und Trypsin gehören dazu.</dd>
+      <dt>Stärkeverzuckerung</dt><dd>Abbau von Stärke zu süßen Zuckern mithilfe von Enzymen.</dd>
+      <dt>Tensid</dt><dd>Waschaktiver Stoff, der Fett in Wasser verteilt.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>Franziskus-Gymnasium Vossenack · Fachbereich Naturwissenschaften</span>
+    <a href="../../../../impressum.html">Impressum und Datenschutz</a>
+  </div>
+</footer>
+<script src="../../../../assets/app.js"></script>
+<script src="../../../../assets/szene.js"></script>
+<script src="../bausteine.js"></script>
+<script src="../versuche.js"></script>
+<script src="anwendungen.js"></script>
+</body>
+</html>

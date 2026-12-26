@@ -27,3 +27,5 @@ body{--chem:var(--bio)}
 .btn.sec{background:var(--bg2);color:var(--ink)}
 .abb{display:block;width:100%;max-width:720px;height:auto;background:#fff;border:2px solid var(--line);border-radius:3px;margin:0 0 var(--k)}
 .tabelle .klassen td{text-align:left;white-space:normal}
+.lernvideo video{width:100%;display:block;border-radius:6px;background:#0e2947;aspect-ratio:16/9;margin:0 0 calc(var(--k)/2)}
+@media(max-width:600px){.lernvideo{padding-left:calc(var(--k)/2);padding-right:calc(var(--k)/2)}}
